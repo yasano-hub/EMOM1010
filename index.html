@@ -796,6 +796,50 @@
       animation: nodePulse 1s infinite;
     }
 
+    .set-seg.extended {
+      border: 1px solid rgba(6, 182, 212, 0.65);
+    }
+
+    .set-seg.extended.done {
+      background: var(--cyan);
+      box-shadow: 0 0 8px rgba(6, 182, 212, 0.55);
+    }
+
+    .hud-extend-bar {
+      display: grid;
+      grid-template-columns: auto 1fr 1fr;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 9px;
+      border-radius: 12px;
+      background: rgba(13, 19, 28, 0.88);
+      border: 1px solid rgba(6, 182, 212, 0.28);
+    }
+
+    .hud-extend-bar.final-surge {
+      border-color: rgba(245, 158, 11, 0.55);
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.14);
+    }
+
+    .extend-btn {
+      height: 34px;
+      border-radius: 9px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      background: var(--cyan-dim);
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      color: var(--cyan);
+      cursor: pointer;
+    }
+
+    .hud-extend-bar.final-surge .extend-btn {
+      background: var(--amber-dim);
+      border-color: rgba(245, 158, 11, 0.5);
+      color: var(--amber);
+    }
+
     .chrono-wrap {
       position: relative;
       width: 248px;
@@ -1300,7 +1344,7 @@
         { id: 'mc-plus2',   title: '限界突破 ＋2レップ', desc: '最終セットだけ規定回数に＋2回上乗せして絞り出す！' }
       ];
 
-      // 42 Curated Daily Quotes (21 Real Athletes + 21 Sports Manga with character names)
+      // 72 Curated Daily Quotes (Original 42 + 30 Humorous/Eccentric Athlete & Sports Manga Quotes)
       const DAILY_QUOTES = [
         { text: '練習は不可能を可能にする。毎日の積み重ねだけが限界の壁を壊す。', source: '室伏広治' },
         { text: '小さいことを重ねることが、とんでもないところに行くただ一つの道。', source: 'イチロー' },
@@ -1343,7 +1387,38 @@
         { text: '昨日までの自分を超えていく。それ以外に強くなる道はない。', source: 'テニスの王子様 / 手塚国光' },
         { text: '才能がないなら、誰よりも走って誰よりもぶら下がるだけだ。', source: 'DAYS / 柄本つくし' },
         { text: '息が切れてからが本当の勝負だ。己の肉体を燃やし尽くせ！', source: '灼熱カバディ / 宵越竜也' },
-        { text: '小さな体でも、誰よりも鍛え抜いた背中は誰にも負けない！', source: '火ノ丸相撲 / 潮火ノ丸' }
+        { text: '小さな体でも、誰よりも鍛え抜いた背中は誰にも負けない！', source: '火ノ丸相撲 / 潮火ノ丸' },
+
+        { text: '何も言えねぇ。', source: '北島康介' },
+        { text: 'チョー気持ちいい！', source: '北島康介' },
+        { text: '俺か、俺以外か。', source: 'ローランド（帝京高校サッカー部出身）' },
+        { text: 'ライオンは自分を人間と比べたりしない。', source: 'ズラタン・イブラヒモビッチ' },
+        { text: '自分が完璧すぎて、笑わずにはいられない。', source: 'ズラタン・イブラヒモビッチ' },
+        { text: '俺は王として来て、伝説として去る。', source: 'ズラタン・イブラヒモビッチ' },
+        { text: '何事もあきらめるな。人生はギブアップだ！', source: '長嶋茂雄' },
+        { text: '開幕10試合を7勝4敗でいきたい。', source: '長嶋茂雄' },
+        { text: '球がスッとくるだろ、そこをグーッと構えて腰をガッとする、あとはバッといってガーンと打つんだ。', source: '長嶋茂雄' },
+        { text: '考えるな、感じろ！理屈を並べている暇があったらまず鉄棒にぶら下がれ！', source: 'ブルース・リー' },
+        { text: '蝶のように舞い、蜂のように刺す。俺は自分が偉大だと言う前から偉大だった！', source: 'モハメド・アリ' },
+        { text: '百獣の王ライオンと戦う時は、まず喉元を絞めて主導権を握る！', source: '武井壮' },
+        { text: '打つと見せかけてヒッティングだ！', source: '長嶋茂雄' },
+        { text: '俺のいないワールドカップに価値なんてない。', source: 'ズラタン・イブラヒモビッチ' },
+        { text: '最近ちょっと疲労の疲れが目立つな。だがそこを超えていく！', source: '長嶋茂雄' },
+        { text: '俺様の美技に酔いな！', source: 'テニスの王子様 / 跡部景吾' },
+        { text: 'まだまだだね。', source: 'テニスの王子様 / 越前リョーマ' },
+        { text: 'ワシの波動球は百八式まであるぞ。', source: 'テニスの王子様 / 石田銀' },
+        { text: 'データは嘘をつかないよ。…この広背筋のパンプもね。', source: 'テニスの王子様 / 乾貞治' },
+        { text: 'おい、誰か早く119番しろ…！このトレーニング、あと数分で限界突破現場になるぞ！！', source: 'テニスの王子様 / 観客' },
+        { text: 'デカァァァァァいッ説明不要！！', source: 'グラップラー刃牙 / 最大トーナメント実況' },
+        { text: 'ぜんッ―――ぜん効かねぇなァ〜〜〜〜！', source: 'グラップラー刃牙 / 範馬刃牙' },
+        { text: 'ボクシングには蹴り技がない……そんなふうに考えていた時期が俺にもありました。', source: 'グラップラー刃牙 / 範馬刃牙' },
+        { text: 'オレの懸垂は後退のネジをはずしてあるんだよ……！', source: 'グラップラー刃牙 / 愚地独歩' },
+        { text: '食い散らかすぞァ！！！', source: 'ハイキュー!! / 木兎光太郎' },
+        { text: 'つまり俺は今生まれたということ…？', source: 'ハイキュー!! / 田中龍之介' },
+        { text: '天才ですから。', source: 'SLAM DUNK / 桜木花道' },
+        { text: 'フンフンフンフンフン！！（ディフェンスの鬼）', source: 'SLAM DUNK / 桜木花道' },
+        { text: '筋肉が…喜んでいやがる……！！', source: 'ダンベル何キロ持てる？ / 街雄鳴造' },
+        { text: 'ナイスバルク！！仕上がってるよ！切れてるよ！！', source: 'ダンベル何キロ持てる？ / 街雄鳴造' }
       ];
 
       // 30 Mutually-Compatible Daily Quests across 3 Locked Slots
@@ -1711,20 +1786,24 @@
         }
 
         const prep = config.mode === 'max' ? 0 : (typeof state.prepSeconds === 'number' ? state.prepSeconds : 10);
+        const initSets = config.baseSets || config.sets || 10;
+        const initMixed = Array.isArray(config.mixed) ? config.mixed.slice(0, initSets) : null;
 
         session = {
           mode: config.mode || 'emom',
           sessionStartDateKey: sessionStartDateKey,
           title: config.title,
           reps: config.reps || 8,
-          sets: config.sets || 10,
+          baseSets: initSets,
+          sets: initSets,
+          addedSets: 0,
           interval: config.interval || 60,
-          mixed: config.mixed || null,
+          mixed: initMixed,
           vest: !!config.vest,
           rare: !!config.rare || (config.interval && config.interval < 60),
           isFree: !!config.isFree,
           stageId: config.stageId || null,
-          durationMin: config.durationMin || Math.max(1, Math.round(((config.sets || 10) * (config.interval || 60)) / 60)),
+          durationMin: config.durationMin || Math.max(1, Math.round((initSets * (config.interval || 60)) / 60)),
           prepRemaining: prep,
           currentSet: 1,
           secInSet: 0,
@@ -1738,9 +1817,9 @@
           mode: session.mode,
           title: session.title,
           reps: session.reps,
-          sets: session.sets,
+          sets: initSets,
           interval: session.interval,
-          mixed: session.mixed,
+          mixed: initMixed,
           vest: session.vest,
           rare: session.rare,
           isFree: session.isFree,
@@ -1752,6 +1831,28 @@
         pulseFeedback(prep === 0 ? 'go' : 'tick');
         clearInterval(timerHandle);
         timerHandle = setInterval(tickWorkout, 1000);
+        render();
+      }
+
+      function extendActiveSets(addCount) {
+        if (!session || session.mode === 'max' || addCount <= 0) return;
+        const prevSets = session.sets;
+        const lastRepCount = session.mixed && session.mixed.length > 0
+          ? session.mixed[session.mixed.length - 1]
+          : session.reps;
+
+        if (session.mixed) {
+          for (let i = 0; i < addCount; i++) {
+            session.mixed.push(lastRepCount);
+          }
+        }
+
+        session.sets = prevSets + addCount;
+        session.addedSets = (session.addedSets || 0) + addCount;
+        session.durationMin = Math.max(1, Math.round((session.sets * session.interval) / 60));
+
+        pulseFeedback('go');
+        showBanner('EXTEND +' + addCount + (addCount === 1 ? ' SET' : ' SETS') + '（合計 ' + session.sets + 'セット）');
         render();
       }
 
@@ -1834,14 +1935,23 @@
       // 6. COMPLETION, DISCARD & RECORDING
       // =========================================================
       function openCompletionModal(snap, wasFullComplete) {
+        const baseSets = snap.baseSets || snap.sets;
+        const addedSets = snap.addedSets || 0;
         const completedSets = wasFullComplete
           ? snap.sets
           : (snap.prepRemaining > 0 ? 0 : Math.max(0, snap.currentSet - 1));
 
         let baseReps = 0;
+        let scheduledBaseReps = 0;
         for (let i = 0; i < completedSets; i++) {
           baseReps += snap.mixed ? (snap.mixed[i] || snap.reps) : snap.reps;
         }
+        for (let i = 0; i < baseSets; i++) {
+          scheduledBaseReps += snap.mixed ? (snap.mixed[i] || snap.reps) : snap.reps;
+        }
+
+        const extendedBonusReps = wasFullComplete ? Math.max(0, baseReps - scheduledBaseReps) : 0;
+        const displayTitle = addedSets > 0 ? snap.title + ' [+' + addedSets + '延長]' : snap.title;
 
         let adjust = 0;
         let isStrict = true;
@@ -1849,17 +1959,20 @@
 
         const renderModal = () => {
           const finalReps = Math.max(0, baseReps + adjust);
+          const totalBonusReps = Math.max(0, extendedBonusReps + adjust);
           document.getElementById('modalRoot').innerHTML = `
             <div class="modal-backdrop">
               <div class="modal-sheet">
                 <div class="hud-label">
                   <span>${wasFullComplete ? 'SESSION COMPLETE' : 'SESSION STOPPED'}</span>
-                  <span class="mono">${completedSets}/${snap.sets} SETS</span>
+                  <span class="mono">${completedSets}/${snap.sets} SETS${addedSets > 0 ? ' (+' + addedSets + ' 延長)' : ''}</span>
                 </div>
-                <h3 style="margin:6px 0 4px;font-size:16px;font-weight:800;">${snap.title}</h3>
+                <h3 style="margin:6px 0 4px;font-size:16px;font-weight:800;">${displayTitle}</h3>
                 <p style="margin:0 0 12px;font-size:12px;color:var(--muted);">
                   ${wasFullComplete
-                    ? '完走おめでとうございます！ラスト増量や未達分があれば実測回数へ調整できます。'
+                    ? (addedSets > 0
+                        ? '延長 +' + addedSets + 'セット（+' + extendedBonusReps + '回）を含め完走！実測回数への微調整も可能です。'
+                        : '完走おめでとうございます！ラスト増量や未達分があれば実測回数へ調整できます。')
                     : 'セット途中で終了しました（完了済み ' + completedSets + 'セット＝' + baseReps + '回を自動計算）。'}
                 </p>
 
@@ -1874,6 +1987,7 @@
                   </div>
                   <div style="font-size:11px;color:var(--muted);margin-top:6px;">
                     予定基準: ${baseReps}回 ${adjust !== 0 ? '(' + (adjust > 0 ? '+' : '') + adjust + '回 調整)' : ''}
+                    ${totalBonusReps > 0 ? ' · ボーナス +' + totalBonusReps + '回' : ''}
                   </div>
                 </div>
 
@@ -1921,10 +2035,12 @@
             if (finalReps > 0) {
               recordLog({
                 date: snap.sessionStartDateKey || todayStr(),
-                title: snap.title,
+                title: displayTitle,
                 reps: finalReps,
                 targetReps: snap.reps,
                 sets: completedSets || 1,
+                baseSets: baseSets,
+                addedSets: addedSets,
                 interval: snap.interval || 60,
                 vest: snap.vest,
                 strict: isStrict,
@@ -1933,7 +2049,7 @@
                 microDone: microDone,
                 rare: snap.rare,
                 isFree: snap.isFree,
-                bonusReps: Math.max(0, adjust),
+                bonusReps: totalBonusReps,
                 stageId: snap.stageId
               });
             }
@@ -2292,14 +2408,25 @@
           : '00:' + String(rem).padStart(2, '0');
 
         const fireRipple = (!isMax && rem <= 3 && rem > 0);
+        const baseSets = session.baseSets || session.sets;
+        const addedSets = session.addedSets || 0;
+        const isFinalSurge = !isMax && !isPrep && (session.sets - session.currentSet) <= 1;
+
+        let plannedTotalReps = 0;
+        if (!isMax) {
+          for (let i = 0; i < session.sets; i++) {
+            plannedTotalReps += session.mixed ? (session.mixed[i] || session.reps) : session.reps;
+          }
+        }
 
         let segHtml = '';
         if (!isMax) {
-          const cols = Math.min(session.sets, 15);
+          const cols = Math.min(session.sets, 18);
           segHtml = '<div class="set-segments" style="grid-template-columns:repeat(' + cols + ',1fr);">';
           for (let i = 1; i <= session.sets; i++) {
             const st = i < session.currentSet ? 'done' : (i === session.currentSet && !isPrep ? 'active' : '');
-            segHtml += '<div class="set-seg ' + st + '"></div>';
+            const ext = i > baseSets ? 'extended' : '';
+            segHtml += '<div class="set-seg ' + st + ' ' + ext + '"></div>';
           }
           segHtml += '</div>';
         }
@@ -2311,12 +2438,17 @@
                 ${wakeLockActive ? '● AWAKE LOCK' : '○ TAP FOR AWAKE'}
               </span>
               <span class="mono" style="font-size:11px;color:var(--muted);">
-                ${isMax ? 'TARGET ' + (state.maxRecord + 1) + ' REPS' : 'SET ' + String(session.currentSet).padStart(2, '0') + ' / ' + String(session.sets).padStart(2, '0')}
+                ${isMax
+                  ? 'TARGET ' + (state.maxRecord + 1) + ' REPS'
+                  : 'SET ' + String(session.currentSet).padStart(2, '0') + ' / ' + String(session.sets).padStart(2, '0') + (addedSets > 0 ? ' (+' + addedSets + ')' : '')}
               </span>
             </div>
 
-            <div style="font-size:13px;font-weight:800;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-              ${session.title}
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div style="font-size:13px;font-weight:800;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                ${session.title}
+              </div>
+              ${!isMax ? '<span class="mono" style="font-size:10px;color:var(--cyan);white-space:nowrap;">計' + plannedTotalReps + '回</span>' : ''}
             </div>
 
             <div class="hud-stage-card ${cardCls}">
@@ -2359,6 +2491,21 @@
                 <button type="button" class="cond-pill ${session.microAccepted ? 'active' : ''}" id="btnHudMicro" style="padding:7px 10px;white-space:nowrap;">
                   ${session.microAccepted ? '達成 ✓' : '挑戦中'}
                 </button>
+              </div>
+            ` : ''}
+
+            ${!isMax ? `
+              <div class="hud-extend-bar ${isFinalSurge ? 'final-surge' : ''}">
+                <div style="padding-left:2px;">
+                  <div class="mono" style="font-size:9.5px;font-weight:800;color:${isFinalSurge ? 'var(--amber)' : 'var(--cyan)'};">
+                    ${isFinalSurge ? '★ OVERDRIVE' : 'EXTEND SETS'}
+                  </div>
+                  <div class="mono" style="font-size:9px;color:var(--muted);">
+                    ${addedSets > 0 ? '延長中 +' + addedSets + 'セット' : '追い込み延長'}
+                  </div>
+                </div>
+                <button type="button" class="extend-btn" id="btnExtend1">+1 SET</button>
+                <button type="button" class="extend-btn" id="btnExtend3">+3 SETS</button>
               </div>
             ` : ''}
 
@@ -3387,6 +3534,12 @@
             render();
           };
         }
+
+        const ext1Btn = document.getElementById('btnExtend1');
+        if (ext1Btn) ext1Btn.onclick = () => extendActiveSets(1);
+
+        const ext3Btn = document.getElementById('btnExtend3');
+        if (ext3Btn) ext3Btn.onclick = () => extendActiveSets(3);
 
         document.getElementById('btnPause').onclick = () => {
           session.paused = !session.paused;
