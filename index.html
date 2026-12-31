@@ -36,8 +36,22 @@
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
-    html, body { margin: 0; padding: 0; background-color: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100dvh; overflow-x: hidden; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
     body {
       background-image:
         radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.07), transparent 55%),
@@ -47,205 +61,1159 @@
       padding-top: calc(var(--safe-top) + 60px);
       padding-bottom: calc(var(--safe-bottom) + 84px);
     }
-    body.hud-locked { padding-bottom: calc(var(--safe-bottom) + 20px); }
-    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 
+    body.hud-locked {
+      padding-bottom: calc(var(--safe-bottom) + 20px);
+    }
+
+    .mono {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top Cockpit Header */
     .topbar {
-      position: fixed; top: 0; left: 0; right: 0;
-      height: calc(var(--safe-top) + 54px); padding: var(--safe-top) 7px 0;
-      background: rgba(7, 9, 11, 0.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 5px; z-index: 40;
-    }
-    .brand { display: flex; align-items: center; gap: 5px; min-width: 0; flex: 1 1 auto; cursor: pointer; }
-    .emblem {
-      width: 24px; height: 24px; border-radius: 7px;
-      background: linear-gradient(145deg, #18202c, #0b0e14);
-      border: 1px solid rgba(16, 185, 129, 0.45); box-shadow: 0 0 12px rgba(16, 185, 129, 0.18);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .brand-title { font-family: var(--mono); font-weight: 800; font-size: 9.5px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .brand-sub { font-family: var(--mono); font-size: 7.5px; color: var(--emerald); display: block; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .top-actions { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
-    .hdr-pill {
-      height: 25px; padding: 0 4.5px; border-radius: 6px; background: var(--surface-2);
-      border: 1px solid var(--border-hi); color: var(--text); font-family: var(--mono); font-size: 8px; font-weight: 800;
-      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; white-space: nowrap;
-    }
-    .hdr-pill.guide { border-color: rgba(6, 182, 212, 0.45); color: var(--cyan); background: rgba(6, 182, 212, 0.08); }
-    .hdr-pill.bgm-on { border-color: rgba(139, 92, 246, 0.6); color: #c4b5fd; background: rgba(139, 92, 246, 0.16); }
-    .hdr-pill.muted { color: var(--dim); border-color: var(--border); }
-    .log-quick-btn {
-      height: 25px; padding: 0 6px; border-radius: 6px;
-      background: linear-gradient(180deg, rgba(16, 185, 129, 0.25), rgba(16, 185, 129, 0.1));
-      border: 1px solid rgba(16, 185, 129, 0.5); color: var(--emerald); font-family: var(--mono); font-weight: 800; font-size: 9px; cursor: pointer; white-space: nowrap;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--safe-top) + 54px);
+      padding: var(--safe-top) 7px 0;
+      background: rgba(7, 9, 11, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      z-index: 40;
     }
 
-    .container { max-width: 520px; margin: 0 auto; padding: 8px 14px; display: flex; flex-direction: column; gap: 12px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+      flex: 1 1 auto;
+      cursor: pointer;
+    }
+
+    .emblem {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: linear-gradient(145deg, #18202c, #0b0e14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 9.5px;
+      letter-spacing: 0.005em;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-family: var(--mono);
+      font-size: 7.5px;
+      color: var(--emerald);
+      letter-spacing: 0.02em;
+      display: block;
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .hdr-pill {
+      height: 25px;
+      padding: 0 4.5px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-hi);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .hdr-pill.guide {
+      border-color: rgba(6, 182, 212, 0.45);
+      color: var(--cyan);
+      background: rgba(6, 182, 212, 0.08);
+    }
+
+    .hdr-pill.bgm-on {
+      border-color: rgba(139, 92, 246, 0.6);
+      color: #c4b5fd;
+      background: rgba(139, 92, 246, 0.16);
+    }
+
+    .hdr-pill.muted {
+      color: var(--dim);
+      border-color: var(--border);
+    }
+
+    .log-quick-btn {
+      height: 25px;
+      padding: 0 6px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.25), rgba(16, 185, 129, 0.1));
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: var(--emerald);
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 8px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Cards & Labels */
     .card {
       background: linear-gradient(180deg, rgba(19, 25, 34, 0.94), rgba(12, 16, 22, 0.98));
-      border: 1px solid var(--border); border-radius: 16px; padding: 14px; position: relative;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      position: relative;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
-    .hud-label { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 
+    .hud-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    /* Daily Quote LED Ticker */
     .quote-ticker {
       background: linear-gradient(90deg, rgba(13, 19, 28, 0.97), rgba(9, 13, 19, 0.99));
-      border: 1px solid rgba(6, 182, 212, 0.34); border-radius: 12px; padding: 8px 10px;
-      display: flex; align-items: center; gap: 9px; overflow: hidden; cursor: pointer;
+      border: 1px solid rgba(6, 182, 212, 0.34);
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      overflow: hidden;
+      cursor: pointer;
     }
-    .quote-badge { font-family: var(--mono); font-size: 9px; font-weight: 800; color: var(--cyan); background: var(--cyan-dim); border: 1px solid rgba(6, 182, 212, 0.42); padding: 3px 7px; border-radius: 6px; white-space: nowrap; flex-shrink: 0; }
-    .ticker-viewport { flex: 1; overflow: hidden; position: relative; }
-    .ticker-track { display: inline-flex; width: max-content; animation: telopScroll 28s linear infinite; }
-    .quote-ticker:active .ticker-track { animation-play-state: paused; }
-    .ticker-item { font-size: 11.5px; font-weight: 700; color: #e2e8f0; white-space: nowrap; padding-right: 52px; }
-    .ticker-item span { color: var(--cyan); font-weight: 800; margin-left: 6px; }
-    @keyframes telopScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-    .hero-grid { display: grid; grid-template-columns: 120px 1fr; gap: 10px; align-items: center; margin-top: 6px; }
-    .arc-wrap { position: relative; width: 120px; height: 76px; display: flex; align-items: flex-end; justify-content: center; }
-    .arc-center { position: absolute; bottom: 4px; text-align: center; }
-    .arc-pct { font-family: var(--mono); font-size: 15px; font-weight: 800; color: var(--emerald); line-height: 1; }
-    .arc-sub { font-family: var(--mono); font-size: 8px; color: var(--muted); margin-top: 2px; }
-    .hero-reps { font-family: var(--mono); font-size: 27px; font-weight: 800; line-height: 1.05; color: #ffffff; }
-    .hero-reps small { font-size: 11px; font-weight: 600; color: var(--muted); margin-left: 4px; }
-    .hero-meta { font-size: 11px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-    .hero-meta span b { color: var(--text); font-family: var(--mono); }
-    .mass-chip { display: inline-block; margin-top: 5px; font-size: 10px; font-weight: 700; color: var(--cyan); background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.28); padding: 2px 7px; border-radius: 6px; }
+    .quote-badge {
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      background: var(--cyan-dim);
+      border: 1px solid rgba(6, 182, 212, 0.42);
+      padding: 3px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
 
-    .telemetry-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--border); }
-    .t-badge { background: rgba(7, 9, 11, 0.72); border: 1px solid var(--border); border-radius: 11px; padding: 8px 9px; }
-    .t-badge-k { font-family: var(--mono); font-size: 9px; color: var(--muted); }
-    .t-badge-v { font-family: var(--mono); font-size: 16px; font-weight: 800; color: var(--text); margin-top: 2px; }
-    .t-badge-s { font-size: 10px; color: var(--emerald); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ticker-viewport {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+      mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    }
 
-    .cond-pill { padding: 8px 6px; border-radius: 9px; background: rgba(7, 9, 11, 0.78); border: 1px solid var(--border); color: var(--muted); font-size: 11px; font-weight: 700; text-align: center; cursor: pointer; }
-    .cond-pill.active { background: var(--emerald-dim); border-color: rgba(16, 185, 129, 0.55); color: var(--emerald); }
+    .ticker-track {
+      display: inline-flex;
+      width: max-content;
+      animation: telopScroll 28s linear infinite;
+    }
+
+    .quote-ticker:active .ticker-track {
+      animation-play-state: paused;
+    }
+
+    .ticker-item {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      white-space: nowrap;
+      padding-right: 52px;
+    }
+
+    .ticker-item span {
+      color: var(--cyan);
+      font-weight: 800;
+      margin-left: 6px;
+    }
+
+    @keyframes telopScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Hero Telemetry Card */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 10px;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .arc-wrap {
+      position: relative;
+      width: 120px;
+      height: 76px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .arc-center {
+      position: absolute;
+      bottom: 4px;
+      text-align: center;
+    }
+
+    .arc-pct {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--emerald);
+      line-height: 1;
+    }
+
+    .arc-sub {
+      font-family: var(--mono);
+      font-size: 8px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .hero-reps {
+      font-family: var(--mono);
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1.05;
+      color: #ffffff;
+    }
+
+    .hero-reps small {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+
+    .hero-meta {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .hero-meta span b {
+      color: var(--text);
+      font-family: var(--mono);
+    }
+
+    .mass-chip {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.28);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border);
+    }
+
+    .t-badge {
+      background: rgba(7, 9, 11, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 9px;
+    }
+
+    .t-badge-k {
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--muted);
+    }
+
+    .t-badge-v {
+      font-family: var(--mono);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .t-badge-s {
+      font-size: 10px;
+      color: var(--emerald);
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Buttons & Pills */
+    .cond-pill {
+      padding: 8px 6px;
+      border-radius: 9px;
+      background: rgba(7, 9, 11, 0.78);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .cond-pill.active {
+      background: var(--emerald-dim);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: var(--emerald);
+    }
 
     .btn-primary {
-      width: 100%; margin-top: 11px; height: 46px; border-radius: 12px; border: none;
-      background: linear-gradient(180deg, #10b981, #059669); color: #03140d;
-      font-family: var(--sans); font-weight: 900; font-size: 13px; cursor: pointer;
-      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.28); display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%;
+      margin-top: 11px;
+      height: 46px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(180deg, #10b981, #059669);
+      color: #03140d;
+      font-family: var(--sans);
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
-    .btn-primary.amber { background: linear-gradient(180deg, #f59e0b, #d97706); color: #180e00; }
-    .btn-primary:disabled { opacity: 0.55; cursor: default; }
-    .mini-link { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); color: var(--muted); border-radius: 8px; padding: 8px; font-size: 11px; font-weight: 700; cursor: pointer; text-align: center; }
 
-    .roadmap-track-11 { display: grid; grid-template-columns: repeat(11, 1fr); gap: 3px; margin-top: 10px; align-items: center; }
-    .rm-node { display: flex; flex-direction: column; align-items: center; gap: 3px; }
-    .rm-dot { width: 100%; height: 8px; border-radius: 3px; background: #1b222e; border: 1px solid rgba(255, 255, 255, 0.06); }
-    .rm-dot.done { background: var(--emerald); border-color: var(--emerald); }
-    .rm-dot.current { background: var(--cyan); border-color: #ffffff; box-shadow: 0 0 10px rgba(6, 182, 212, 0.75); animation: nodePulse 1.6s infinite; }
-    @keyframes nodePulse { 0%, 100% { opacity: 1; transform: scaleY(1); } 50% { opacity: 0.65; transform: scaleY(1.25); } }
-    .rm-lbl { font-family: var(--mono); font-size: 7.5px; color: var(--dim); }
-    .rm-node.current .rm-lbl { color: var(--cyan); font-weight: 800; }
+    .btn-primary.amber {
+      background: linear-gradient(180deg, #f59e0b, #d97706);
+      color: #180e00;
+    }
 
-    .shortcut-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .tactical-tile { background: linear-gradient(155deg, #161d28, #0d1117); border: 1px solid var(--border-hi); border-radius: 14px; padding: 12px; text-align: left; cursor: pointer; position: relative; overflow: hidden; }
-    .tile-tag { font-family: var(--mono); font-size: 9px; font-weight: 800; color: var(--emerald); }
-    .tactical-tile.cyan .tile-tag { color: var(--cyan); }
-    .tile-title { font-size: 13px; font-weight: 800; color: #ffffff; margin-top: 4px; }
-    .tile-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .tile-inline-link { margin-top: 8px; display: inline-block; font-family: var(--mono); font-size: 9.5px; font-weight: 700; color: var(--emerald); text-decoration: underline; text-underline-offset: 2px; }
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
 
+    .mini-link {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    /* 11-Stage Roadmap Track (0-10) */
+    .roadmap-track-11 {
+      display: grid;
+      grid-template-columns: repeat(11, 1fr);
+      gap: 3px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .rm-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .rm-dot {
+      width: 100%;
+      height: 8px;
+      border-radius: 3px;
+      background: #1b222e;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .rm-dot.done {
+      background: var(--emerald);
+      border-color: var(--emerald);
+    }
+
+    .rm-dot.current {
+      background: var(--cyan);
+      border-color: #ffffff;
+      box-shadow: 0 0 10px rgba(6, 182, 212, 0.75);
+      animation: nodePulse 1.6s infinite;
+    }
+
+    @keyframes nodePulse {
+      0%, 100% { opacity: 1; transform: scaleY(1); }
+      50% { opacity: 0.65; transform: scaleY(1.25); }
+    }
+
+    .rm-lbl {
+      font-family: var(--mono);
+      font-size: 7.5px;
+      color: var(--dim);
+    }
+
+    .rm-node.current .rm-lbl {
+      color: var(--cyan);
+      font-weight: 800;
+    }
+
+    /* Dual Tactical Shortcuts */
+    .shortcut-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .tactical-tile {
+      background: linear-gradient(155deg, #161d28, #0d1117);
+      border: 1px solid var(--border-hi);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tile-tag {
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 800;
+      color: var(--emerald);
+    }
+
+    .tactical-tile.cyan .tile-tag {
+      color: var(--cyan);
+    }
+
+    .tile-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 4px;
+    }
+
+    .tile-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .tile-inline-link {
+      margin-top: 8px;
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--emerald);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Bottom Navigation */
     .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; height: calc(var(--safe-bottom) + 64px); padding-bottom: var(--safe-bottom);
-      background: rgba(7, 9, 11, 0.96); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); z-index: 40;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--safe-bottom) + 64px);
+      padding-bottom: var(--safe-bottom);
+      background: rgba(7, 9, 11, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 40;
     }
-    .bottom-nav.hidden { display: none; }
-    .nav-btn { background: none; border: none; color: var(--dim); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-family: var(--mono); font-size: 10px; font-weight: 700; cursor: pointer; }
-    .nav-btn.active { color: var(--emerald); }
 
-    .hud-screen { display: flex; flex-direction: column; gap: 10px; padding-top: 2px; }
-    .hud-top-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .awake-pill { font-family: var(--mono); font-size: 9px; font-weight: 800; padding: 4px 8px; border-radius: 99px; background: var(--emerald-dim); border: 1px solid rgba(16, 185, 129, 0.35); color: var(--emerald); cursor: pointer; white-space: nowrap; }
-    .awake-pill.off { background: var(--amber-dim); border-color: rgba(245, 158, 11, 0.4); color: var(--amber); }
+    .bottom-nav.hidden {
+      display: none;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--dim);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--emerald);
+    }
+
+    /* ULTRA-FOCUS ACTIVE HUD */
+    .hud-screen {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    .hud-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .awake-pill {
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 99px;
+      background: var(--emerald-dim);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--emerald);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .awake-pill.off {
+      background: var(--amber-dim);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: var(--amber);
+    }
 
     .hud-stage-card {
       background: radial-gradient(circle at 50% 35%, rgba(16, 185, 129, 0.09), rgba(11, 15, 21, 0.98) 70%);
-      border: 1px solid var(--border-hi); border-radius: 22px; padding: 14px 12px; display: flex; flex-direction: column; align-items: center; position: relative; overflow: hidden;
+      border: 1px solid var(--border-hi);
+      border-radius: 22px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
     }
-    .hud-stage-card.phase-standby { background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.06), rgba(11, 15, 21, 0.98) 70%); border-color: rgba(16, 185, 129, 0.55); }
-    .hud-stage-card.phase-ready { background: radial-gradient(circle at 50% 35%, rgba(245, 158, 11, 0.13), rgba(11, 15, 21, 0.98) 70%); border-color: rgba(245, 158, 11, 0.48); }
-    .hud-stage-card.phase-rest { background: radial-gradient(circle at 50% 35%, rgba(6, 182, 212, 0.1), rgba(11, 15, 21, 0.98) 70%); border-color: rgba(6, 182, 212, 0.38); }
 
-    .phase-chip { font-family: var(--mono); font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; padding: 4px 12px; border-radius: 99px; background: var(--emerald-dim); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.42); }
-    .phase-standby .phase-chip { background: rgba(255, 255, 255, 0.09); color: #f8fafc; border-color: rgba(255, 255, 255, 0.28); }
-    .phase-ready .phase-chip { background: var(--amber-dim); color: var(--amber); border-color: rgba(245, 158, 11, 0.45); }
-    .phase-rest .phase-chip { background: var(--cyan-dim); color: var(--cyan); border-color: rgba(6, 182, 212, 0.42); }
+    .hud-stage-card.phase-standby {
+      background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.06), rgba(11, 15, 21, 0.98) 70%);
+      border-color: rgba(16, 185, 129, 0.55);
+    }
 
-    .hud-extend-bar { display: grid; grid-template-columns: auto 1fr 1fr; align-items: center; gap: 7px; padding: 7px 9px; border-radius: 12px; background: rgba(13, 19, 28, 0.88); border: 1px solid rgba(6, 182, 212, 0.28); }
-    .extend-btn { height: 34px; border-radius: 9px; font-family: var(--mono); font-size: 11px; font-weight: 800; background: var(--cyan-dim); border: 1px solid rgba(6, 182, 212, 0.45); color: var(--cyan); cursor: pointer; }
+    .hud-stage-card.phase-ready {
+      background: radial-gradient(circle at 50% 35%, rgba(245, 158, 11, 0.13), rgba(11, 15, 21, 0.98) 70%);
+      border-color: rgba(245, 158, 11, 0.48);
+    }
 
-    .chrono-wrap { position: relative; width: 256px; height: 256px; margin: 10px 0 4px; display: flex; align-items: center; justify-content: center; }
-    .ripple-ring { position: absolute; inset: 14px; border-radius: 50%; border: 2px solid var(--emerald); opacity: 0; pointer-events: none; }
-    .ripple-ring.fire { animation: sonarPing 0.75s cubic-bezier(0.16, 1, 0.3, 1); }
-    @keyframes sonarPing { 0% { transform: scale(0.92); opacity: 0.85; } 100% { transform: scale(1.14); opacity: 0; } }
-    .chrono-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; padding: 0 38px; text-align: center; }
-    .athlete-stage { width: 92px; height: 54px; margin-bottom: -2px; }
-    .chrono-time { font-family: var(--mono); font-size: 42px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: #ffffff; }
-    .chrono-target { font-family: var(--mono); font-size: 9.5px; font-weight: 800; color: var(--emerald); margin-top: 6px; max-width: 162px; line-height: 1.3; }
+    .hud-stage-card.phase-rest {
+      background: radial-gradient(circle at 50% 35%, rgba(6, 182, 212, 0.1), rgba(11, 15, 21, 0.98) 70%);
+      border-color: rgba(6, 182, 212, 0.38);
+    }
+
+    .phase-chip {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      padding: 4px 12px;
+      border-radius: 99px;
+      background: var(--emerald-dim);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.42);
+    }
+
+    .phase-standby .phase-chip {
+      background: rgba(255, 255, 255, 0.09);
+      color: #f8fafc;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .phase-ready .phase-chip {
+      background: var(--amber-dim);
+      color: var(--amber);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .phase-rest .phase-chip {
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      border-color: rgba(6, 182, 212, 0.42);
+    }
+
+    .hud-extend-bar {
+      display: grid;
+      grid-template-columns: auto 1fr 1fr;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 9px;
+      border-radius: 12px;
+      background: rgba(13, 19, 28, 0.88);
+      border: 1px solid rgba(6, 182, 212, 0.28);
+    }
+
+    .extend-btn {
+      height: 34px;
+      border-radius: 9px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--cyan-dim);
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      color: var(--cyan);
+      cursor: pointer;
+    }
+
+    .chrono-wrap {
+      position: relative;
+      width: 256px;
+      height: 256px;
+      margin: 10px 0 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ripple-ring {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--emerald);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .ripple-ring.fire {
+      animation: sonarPing 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes sonarPing {
+      0% { transform: scale(0.92); opacity: 0.85; }
+      100% { transform: scale(1.14); opacity: 0; }
+    }
+
+    .chrono-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      padding: 0 38px;
+      text-align: center;
+    }
+
+    .athlete-stage {
+      width: 92px;
+      height: 54px;
+      margin-bottom: -2px;
+    }
+
+    .chrono-time {
+      font-family: var(--mono);
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+
+    .chrono-target {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--emerald);
+      letter-spacing: 0.02em;
+      margin-top: 6px;
+      max-width: 162px;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
     .phase-standby .chrono-target { color: #e2e8f0; }
     .phase-ready .chrono-target { color: var(--amber); }
     .phase-rest .chrono-target { color: var(--cyan); }
 
-    .hud-controls { display: grid; grid-template-columns: 0.82fr 1fr 0.9fr 1.28fr; gap: 6px; }
-    .hud-btn { height: 46px; border-radius: 12px; font-family: var(--mono); font-weight: 800; font-size: 11px; border: 1px solid var(--border-hi); background: var(--surface-2); color: var(--text); cursor: pointer; padding: 0 4px; }
-    .hud-btn.home-exit { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.14); color: var(--muted); }
-    .hud-btn.warn { border-color: rgba(245, 158, 11, 0.45); color: var(--amber); }
-    .hud-btn.stop { background: var(--red-dim); border-color: rgba(244, 63, 94, 0.5); color: #fb7185; }
-    .hud-btn.go { background: linear-gradient(180deg, #10b981, #059669); border-color: var(--emerald); color: #03140d; box-shadow: 0 6px 20px rgba(16, 185, 129, 0.32); }
-    .hud-btn:disabled { opacity: 0.38; cursor: default; }
+    .hud-controls {
+      display: grid;
+      grid-template-columns: 0.82fr 1fr 0.9fr 1.28fr;
+      gap: 6px;
+    }
 
-    .filter-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .hud-btn {
+      height: 46px;
+      border-radius: 12px;
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 11px;
+      border: 1px solid var(--border-hi);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    .hud-btn.home-exit {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: var(--muted);
+    }
+
+    .hud-btn.warn {
+      border-color: rgba(245, 158, 11, 0.45);
+      color: var(--amber);
+    }
+
+    .hud-btn.stop {
+      background: var(--red-dim);
+      border-color: rgba(244, 63, 94, 0.5);
+      color: #fb7185;
+    }
+
+    .hud-btn.go {
+      background: linear-gradient(180deg, #10b981, #059669);
+      border-color: var(--emerald);
+      color: #03140d;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.32);
+    }
+
+    .hud-btn:disabled {
+      opacity: 0.38;
+      cursor: default;
+    }
+
+    /* Guide Tabs */
+    .guide-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin: 8px 0 10px;
+    }
+
+    .guide-tab-btn {
+      padding: 7px 3px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .guide-tab-btn.active {
+      background: var(--cyan-dim);
+      border-color: rgba(6, 182, 212, 0.55);
+      color: var(--cyan);
+    }
+
+    /* Stage Cards & Top-Right Accordion Button */
+    .filter-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
     .filter-scroll::-webkit-scrollbar { display: none; }
-    .chip { padding: 6px 11px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); font-size: 11px; font-weight: 700; white-space: nowrap; cursor: pointer; }
-    .chip.active { background: var(--emerald-dim); border-color: rgba(16, 185, 129, 0.5); color: var(--emerald); }
-    .chip.secret-active { background: var(--purple-dim); border-color: rgba(139, 92, 246, 0.55); color: #c4b5fd; }
 
-    .stage-card-wrap { border-radius: 13px; background: var(--surface); border: 1px solid var(--border); overflow: hidden; position: relative; }
-    .stage-card-wrap.cleared { border-color: rgba(16, 185, 129, 0.34); background: linear-gradient(160deg, rgba(16, 185, 129, 0.045), var(--surface)); }
-    .stage-card-wrap.recommended { border-color: rgba(6, 182, 212, 0.58); background: linear-gradient(160deg, rgba(6, 182, 212, 0.08), var(--surface)); }
-    .menu-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; cursor: pointer; }
-    .accordion-top-btn { padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(139, 92, 246, 0.5); background: var(--purple-dim); color: #d8b4fe; font-family: var(--mono); font-size: 9.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
-    .substep-drawer { background: rgba(7, 9, 11, 0.78); border-top: 1px solid var(--border); padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 7px; }
-    .substep-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 10px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); }
-    .substep-row.done { border-color: rgba(16, 185, 129, 0.42); background: linear-gradient(145deg, rgba(16, 185, 129, 0.07), var(--surface-2)); }
+    .chip {
+      padding: 6px 11px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
 
-    .badge-tag { display: inline-block; font-family: var(--mono); font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 5px; margin-right: 4px; background: var(--emerald-dim); color: var(--emerald); }
+    .chip.active {
+      background: var(--emerald-dim);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: var(--emerald);
+    }
+
+    .chip.secret-active {
+      background: var(--purple-dim);
+      border-color: rgba(139, 92, 246, 0.55);
+      color: #c4b5fd;
+    }
+
+    .stage-card-wrap {
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .stage-card-wrap.cleared {
+      border-color: rgba(16, 185, 129, 0.34);
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.045), var(--surface));
+    }
+
+    .stage-card-wrap.recommended {
+      border-color: rgba(6, 182, 212, 0.58);
+      background: linear-gradient(160deg, rgba(6, 182, 212, 0.08), var(--surface));
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      cursor: pointer;
+    }
+
+    .accordion-top-btn {
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      background: var(--purple-dim);
+      color: #d8b4fe;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .substep-drawer {
+      background: rgba(7, 9, 11, 0.78);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .substep-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .substep-row.done {
+      border-color: rgba(16, 185, 129, 0.42);
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.07), var(--surface-2));
+    }
+
+    .badge-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      margin-right: 4px;
+      background: var(--emerald-dim);
+      color: var(--emerald);
+    }
+
     .badge-tag.amber { background: var(--amber-dim); color: var(--amber); }
     .badge-tag.cyan { background: var(--cyan-dim); color: var(--cyan); }
     .badge-tag.purple { background: var(--purple-dim); color: #c4b5fd; }
-    .start-sm { padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(16, 185, 129, 0.45); background: var(--emerald-dim); color: var(--emerald); font-family: var(--mono); font-weight: 800; font-size: 11px; cursor: pointer; flex-shrink: 0; }
-    .month-row { display: flex; align-items: center; justify-content: space-between; padding: 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); cursor: pointer; }
-    .trophy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .trophy-card { padding: 11px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
-    .trophy-card.unlocked { border-color: rgba(16, 185, 129, 0.45); background: linear-gradient(160deg, rgba(16, 185, 129, 0.1), var(--surface)); }
-    .trophy-card.secret-locked { border-color: rgba(139, 92, 246, 0.28); background: linear-gradient(160deg, rgba(139, 92, 246, 0.06), var(--surface)); }
-    .trophy-card.secret-unlocked { border-color: rgba(139, 92, 246, 0.65); background: linear-gradient(160deg, rgba(139, 92, 246, 0.18), rgba(245, 158, 11, 0.08), var(--surface)); }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(3, 5, 8, 0.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 60; display: flex; align-items: flex-end; justify-content: center; padding: 12px; padding-bottom: calc(var(--safe-bottom) + 12px); }
-    .modal-backdrop.top-layer { z-index: 75; }
-    .modal-sheet { width: 100%; max-width: 480px; max-height: 88dvh; overflow-y: auto; background: #10151e; border: 1px solid var(--border-hi); border-radius: 20px; padding: 16px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.78); }
-    .form-row { display: flex; flex-direction: column; gap: 5px; margin-bottom: 11px; }
-    .form-row label { font-size: 11px; font-weight: 700; color: var(--muted); }
-    .input-box { height: 40px; border-radius: 10px; background: #07090b; border: 1px solid var(--border-hi); color: #ffffff; padding: 0 11px; font-family: var(--mono); font-size: 14px; width: 100%; }
-    .stepper { display: flex; align-items: center; gap: 8px; }
-    .step-btn { width: 42px; height: 40px; border-radius: 10px; background: var(--surface-3); border: 1px solid var(--border-hi); color: #ffffff; font-family: var(--mono); font-size: 15px; font-weight: 800; cursor: pointer; }
-    .confirm-check-box { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 11px; background: rgba(244, 63, 94, 0.08); border: 1px solid rgba(244, 63, 94, 0.35); margin-bottom: 12px; cursor: pointer; font-size: 12px; font-weight: 700; color: #fecdd3; }
-    .confirm-check-box input { width: 18px; height: 18px; accent-color: var(--red); flex-shrink: 0; }
+    .start-sm {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: var(--emerald-dim);
+      color: var(--emerald);
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 11px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
 
-    .flash-banner { position: fixed; top: calc(var(--safe-top) + 60px); left: 50%; transform: translateX(-50%); z-index: 85; background: #0d241c; border: 1px solid var(--emerald); color: #ffffff; padding: 8px 14px; border-radius: 99px; font-size: 11.5px; font-weight: 800; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.72); white-space: nowrap; max-width: 94vw; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
-    .trophy-popup { position: fixed; top: calc(var(--safe-top) + 62px); left: 50%; transform: translateX(-50%); width: min(92vw, 420px); z-index: 95; background: #10211d; border: 1.5px solid var(--emerald); border-radius: 16px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.82); cursor: pointer; }
-    .trophy-popup.secret { background: #211232; border-color: #a855f7; }
-    .trophy-popup-icon { width: 40px; height: 40px; border-radius: 12px; background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.5); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .del-sm {
+      padding: 9px 9px;
+      border-radius: 10px;
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      background: var(--red-dim);
+      color: #fb7185;
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .month-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .trophy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .trophy-card {
+      padding: 11px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .trophy-card.unlocked {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.1), var(--surface));
+    }
+
+    .trophy-card.secret-locked {
+      border-color: rgba(139, 92, 246, 0.28);
+      background: linear-gradient(160deg, rgba(139, 92, 246, 0.06), var(--surface));
+    }
+
+    .trophy-card.secret-unlocked {
+      border-color: rgba(139, 92, 246, 0.65);
+      background: linear-gradient(160deg, rgba(139, 92, 246, 0.18), rgba(245, 158, 11, 0.08), var(--surface));
+    }
+
+    /* Modals & Non-overlapping Top Banners */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 8, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 60;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+      padding-bottom: calc(var(--safe-bottom) + 12px);
+    }
+
+    .modal-backdrop.top-layer {
+      z-index: 75;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: #10151e;
+      border: 1px solid var(--border-hi);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.78);
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 11px;
+    }
+
+    .form-row label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .input-box {
+      height: 40px;
+      border-radius: 10px;
+      background: #07090b;
+      border: 1px solid var(--border-hi);
+      color: #ffffff;
+      padding: 0 11px;
+      font-family: var(--mono);
+      font-size: 14px;
+      width: 100%;
+      color-scheme: dark;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-btn {
+      width: 42px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--surface-3);
+      border: 1px solid var(--border-hi);
+      color: #ffffff;
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .confirm-check-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: rgba(244, 63, 94, 0.08);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      margin-bottom: 12px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fecdd3;
+    }
+
+    .confirm-check-box input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--red);
+      flex-shrink: 0;
+    }
+
+    .flash-banner {
+      position: fixed;
+      top: calc(var(--safe-top) + 60px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 85;
+      background: #0d241c;
+      border: 1px solid var(--emerald);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 800;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.72);
+      white-space: nowrap;
+      max-width: 94vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+    }
+
+    .trophy-popup {
+      position: fixed;
+      top: calc(var(--safe-top) + 62px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(92vw, 420px);
+      z-index: 95;
+      background: #10211d;
+      border: 1.5px solid var(--emerald);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.82);
+      cursor: pointer;
+    }
+
+    .trophy-popup.secret {
+      background: #211232;
+      border-color: #a855f7;
+    }
+
+    .trophy-popup-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
     .max-result-stage.tier-conquered { border-color: rgba(245, 158, 11, 0.85) !important; }
     .max-result-stage.tier-newbest { border-color: rgba(16, 185, 129, 0.8) !important; }
     .max-result-stage.tier-tied { border-color: rgba(245, 158, 11, 0.65) !important; }
   </style>
 </head>
 <body>
+
+  <!-- Top Cockpit Header -->
   <header class="topbar">
     <div class="brand" id="btnBrandProfile" title="体重・レベル再設定">
       <div class="emblem" aria-hidden="true">
@@ -261,6 +1229,7 @@
         <span class="brand-sub" id="topStageTag">STAGE 0/10 · 0 REPS</span>
       </div>
     </div>
+
     <div class="top-actions">
       <button type="button" class="hdr-pill guide" id="btnOpenGuide">GUIDE</button>
       <button type="button" class="hdr-pill" id="btnBgmToggle" title="内蔵BGM切替">BGM:OFF</button>
@@ -269,8 +1238,10 @@
     </div>
   </header>
 
+  <!-- Main Dynamic Viewport -->
   <main class="container" id="appMain"></main>
 
+  <!-- Bottom Tab Bar -->
   <nav class="bottom-nav" id="bottomNav">
     <button type="button" class="nav-btn active" data-tab="home">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
@@ -297,68 +1268,169 @@
   <script>
     (function () {
       'use strict';
+
+      // =========================================================
+      // 1. STORAGE KEY & CLEAN 11-STAGE ROADMAP (Stage 0 - 10)
+      // =========================================================
       const STORAGE_KEY = 'iron_emom_10x10_road_v1';
-      const MASTER_STAGE_ID = 10;
 
       const ROADMAP_STAGES = [
-        { id: 0, code: 'STG 0', short: 'NEG 4×5', tier: '0回層 · 土台作り', name: 'Stage 0: ぶら下がり＆ネガティブ入門', spec: 'ネガティブ懸垂 4回 × 5セット（90秒間隔・計20回）', reps: 4, sets: 5, interval: 90, kind: 'negative', desc: 'ジャンプして顎がバーより上にくる姿勢になり、3〜4秒かけてゆっくり降ろす。10〜15秒のぶら下がりでもOK。' },
-        { id: 1, code: 'STG 1', short: '1×6', tier: '1〜2回層 · 90s EMOM', name: 'Stage 1: 1回EMOM基礎 1×6', spec: '懸垂（不足分ネガティブ）1回 × 6セット（90秒間隔・計6回）', reps: 1, sets: 6, interval: 90, kind: 'mixed', desc: '90秒間隔で自力1回を引き切る。' },
-        { id: 2, code: 'STG 2', short: '2×7', tier: '2〜3回層 · 75s EMOM', name: 'Stage 2: 2回EMOM定着 2×7', spec: 'ストリクト懸垂 2回 × 7セット（75秒間隔・計14回）', reps: 2, sets: 7, interval: 75, kind: 'strict', desc: '休憩を75秒へ短縮。' },
-        { id: 3, code: 'STG 3', short: '3×7', tier: '3〜5回層 · 60s EMOM', name: 'Stage 3: 3回EMOM導入 3×7', spec: 'ストリクト懸垂 3回 × 7セット（60秒間隔・計21回）', reps: 3, sets: 7, interval: 60, kind: 'strict', desc: '標準の60秒間隔EMOMへ突入。' },
-        { id: 4, code: 'STG 4', short: '3×8', tier: '標準EMOM入門', name: 'Stage 4: 標準EMOM入門 3×8', spec: 'ストリクト懸垂 3回 × 8セット（60秒間隔・計24回）', reps: 3, sets: 8, interval: 60, kind: 'strict', desc: '60秒EMOMの耐久力を作る。' },
-        { id: 5, code: 'STG 5', short: '4×10', tier: 'ボリューム構築', name: 'Stage 5: ボリューム構築 4×10', spec: 'ストリクト懸垂 4回 × 10セット（60秒間隔・計40回）', reps: 4, sets: 10, interval: 60, kind: 'strict', desc: '10セット完走の持久力を構築。' },
-        { id: 6, code: 'STG 6', short: '6×10', tier: '中級突破', name: 'Stage 6: 中級突破 6×10', spec: 'ストリクト懸垂 6回 × 10セット（60秒間隔・計60回）', reps: 6, sets: 10, interval: 60, kind: 'strict', desc: '毎分6回・合計60回。' },
-        { id: 7, code: 'STG 7', short: '7×10', tier: '70回領域', name: 'Stage 7: ヘビークルーザー 7×10', spec: 'ストリクト懸垂 7回 × 10セット（60秒間隔・計70回）', reps: 7, sets: 10, interval: 60, kind: 'strict', desc: '毎分7回・合計70回。', subSteps: [
-          { subId: '7-1', label: '7-1', title: 'Stage 7-1: 計62回', spec: '60秒間隔・計62回', reps: 6, sets: 10, interval: 60, kind: 'strict', repPlan: [6,6,6,6,6,6,6,6,7,7] },
-          { subId: '7-2', label: '7-2', title: 'Stage 7-2: 計65回', spec: '60秒間隔・計65回', reps: 7, sets: 10, interval: 60, kind: 'strict', repPlan: [7,7,7,7,7,6,6,6,6,6] },
-          { subId: '7-3', label: '7-3', title: 'Stage 7-3: 7×10 完走（計70回）', spec: '60秒間隔・計70回', reps: 7, sets: 10, interval: 60, kind: 'strict', repPlan: [7,7,7,7,7,7,7,7,7,7] }
-        ]},
-        { id: 8, code: 'STG 8', short: '8×10', tier: '80回領域', name: 'Stage 8: ゲートキーパー 8×10', spec: 'ストリクト懸垂 8回 × 10セット（60秒間隔・計80回）', reps: 8, sets: 10, interval: 60, kind: 'strict', desc: '毎分8回・合計80回。', subSteps: [
-          { subId: '8-1', label: '8-1', title: 'Stage 8-1: 計74回', spec: '60秒間隔・計74回', reps: 7, sets: 10, interval: 60, kind: 'strict', repPlan: [8,8,7,7,7,7,7,7,8,8] },
-          { subId: '8-2', label: '8-2', title: 'Stage 8-2: 計76回', spec: '60秒間隔・計76回', reps: 8, sets: 10, interval: 60, kind: 'strict', repPlan: [8,8,8,8,8,8,7,7,7,7] },
-          { subId: '8-3', label: '8-3', title: 'Stage 8-3: 8×10 完走（計80回）', spec: '60秒間隔・計80回', reps: 8, sets: 10, interval: 60, kind: 'strict', repPlan: [8,8,8,8,8,8,8,8,8,8] }
-        ]},
-        { id: 9, code: 'STG 9', short: '9×10', tier: '90回領域', name: 'Stage 9: ファイナルアセント 9×10', spec: 'ストリクト懸垂 9回 × 10セット（60秒間隔・計90回）', reps: 9, sets: 10, interval: 60, kind: 'strict', desc: '毎分9回・合計90回。', subSteps: [
-          { subId: '9-1', label: '9-1', title: 'Stage 9-1: 計85回', spec: '60秒間隔・計85回', reps: 9, sets: 10, interval: 60, kind: 'strict', repPlan: [9,9,9,9,9,8,8,8,8,8] },
-          { subId: '9-2', label: '9-2', title: 'Stage 9-2: 計88回', spec: '60秒間隔・計88回', reps: 9, sets: 10, interval: 60, kind: 'strict', repPlan: [9,9,9,9,9,9,9,9,8,8] },
-          { subId: '9-3', label: '9-3', title: 'Stage 9-3: 9×10 完走（計90回）', spec: '60秒間隔・計90回', reps: 9, sets: 10, interval: 60, kind: 'strict', repPlan: [9,9,9,9,9,9,9,9,9,9] }
-        ]},
-        { id: 10, code: 'MASTER', short: '10×10', tier: '100回完全制覇', name: 'Stage 10: 10×10 完全制覇', spec: 'ストリクト懸垂 10回 × 10セット（60秒間隔・計100回）', reps: 10, sets: 10, interval: 60, kind: 'strict', desc: '10分で100回達成！', subSteps: [
-          { subId: '10-1', label: '10-1', title: 'Stage 10-1: 計95回', spec: '60秒間隔・計95回', reps: 10, sets: 10, interval: 60, kind: 'strict', repPlan: [10,10,10,10,10,9,9,9,9,9] },
-          { subId: '10-2', label: '10-2', title: 'Stage 10-2: 計98回', spec: '60秒間隔・計98回', reps: 10, sets: 10, interval: 60, kind: 'strict', repPlan: [10,10,10,10,10,10,10,10,9,9] },
-          { subId: '10-3', label: '10-3', title: 'Stage 10-3: 10×10 完全制覇（計100回）', spec: '60秒間隔・計100回', reps: 10, sets: 10, interval: 60, kind: 'strict', repPlan: [10,10,10,10,10,10,10,10,10,10] }
-        ]}
+        {
+          id: 0, code: 'STG 0', short: 'NEG 4×5',
+          tier: '0回層 · 土台作り',
+          name: 'Stage 0: ぶら下がり＆ネガティブ入門',
+          spec: 'ネガティブ懸垂 4回 × 5セット（90秒間隔・計20回）',
+          reps: 4, sets: 5, interval: 90, kind: 'negative',
+          desc: 'ジャンプや台を使ってアゴがバーより上にくる高さから、3〜4秒かけてゆっくり降りる。まだ引き上がらない場合は10〜15秒のぶら下がり（デッドハング）でもOK。'
+        },
+        {
+          id: 1, code: 'STG 1', short: '1×6',
+          tier: '1〜2回層 · 90s EMOM',
+          name: 'Stage 1: 1回EMOM基礎 1×6',
+          spec: '懸垂（不足分ネガティブ）1回 × 6セット（90秒間隔・計6回）',
+          reps: 1, sets: 6, interval: 90, kind: 'mixed',
+          desc: '90秒間隔で自力1回を引き切る。上がらなくなったらネガティブで完走しよう。'
+        },
+        {
+          id: 2, code: 'STG 2', short: '2×7',
+          tier: '2〜3回層 · 75s EMOM',
+          name: 'Stage 2: 2回EMOM定着 2×7',
+          spec: 'ストリクト懸垂 2回 × 7セット（75秒間隔・計14回）',
+          reps: 2, sets: 7, interval: 75, kind: 'strict',
+          desc: '休憩を75秒へ短縮。反動を使わずボトムから丁寧に2回ずつ積み上げる。'
+        },
+        {
+          id: 3, code: 'STG 3', short: '3×7',
+          tier: '3〜5回層 · 60s EMOM',
+          name: 'Stage 3: 3回EMOM導入 3×7',
+          spec: 'ストリクト懸垂 3回 × 7セット（60秒間隔・計21回）',
+          reps: 3, sets: 7, interval: 60, kind: 'strict',
+          desc: '標準の60秒間隔EMOMへ突入。呼吸とグリップの回復リズムを掴む。'
+        },
+        {
+          id: 4, code: 'STG 4', short: '3×8',
+          tier: '標準EMOM入門 · 単発10回推奨開始点',
+          name: 'Stage 4: 標準EMOM入門 3×8',
+          spec: 'ストリクト懸垂 3回 × 8セット（60秒間隔・計24回）',
+          reps: 3, sets: 8, interval: 60, kind: 'strict',
+          desc: '単発10回引ける人もまずここから60秒EMOMの耐久力を作るのが王道。'
+        },
+        {
+          id: 5, code: 'STG 5', short: '4×10',
+          tier: 'ボリューム構築 · 40回到達',
+          name: 'Stage 5: ボリューム構築 4×10',
+          spec: 'ストリクト懸垂 4回 × 10セット（60秒間隔・計40回）',
+          reps: 4, sets: 10, interval: 60, kind: 'strict',
+          desc: '10セット完走の持久力を構築。毎分4回を崩さずやり切る。'
+        },
+        {
+          id: 6, code: 'STG 6', short: '6×10',
+          tier: '中級突破 · 60回エンジン',
+          name: 'Stage 6: 中級突破 6×10',
+          spec: 'ストリクト懸垂 6回 × 10セット（60秒間隔・計60回）',
+          reps: 6, sets: 10, interval: 60, kind: 'strict',
+          desc: '毎分6回・合計60回。後半セットでも引き上げスピードを落とさない。'
+        },
+        {
+          id: 7, code: 'STG 7', short: '7×10',
+          tier: '70回領域 · 段階選択あり',
+          name: 'Stage 7: ヘビークルーザー 7×10',
+          spec: 'ストリクト懸垂 7回 × 10セット（60秒間隔・計70回）',
+          reps: 7, sets: 10, interval: 60, kind: 'strict',
+          desc: '毎分7回・合計70回。カードタップで即挑戦、右上「段階選択」で細分化も可能。',
+          subSteps: [
+            { subId: '7-1', label: '7-1', title: 'Stage 7-1: 6×10 + 7×2相当（計62回）', spec: '60秒間隔・計62回', reps: 6, sets: 10, interval: 60, kind: 'strict', repPlan: [6,6,6,6,6,6,6,6,7,7] },
+            { subId: '7-2', label: '7-2', title: 'Stage 7-2: 7×5 + 6×5（計65回）', spec: '60秒間隔・計65回', reps: 7, sets: 10, interval: 60, kind: 'strict', repPlan: [7,7,7,7,7,6,6,6,6,6] },
+            { subId: '7-3', label: '7-3', title: 'Stage 7-3: 7×10 完走（計70回）', spec: '60秒間隔・計70回', reps: 7, sets: 10, interval: 60, kind: 'strict', repPlan: [7,7,7,7,7,7,7,7,7,7] }
+          ]
+        },
+        {
+          id: 8, code: 'STG 8', short: '8×10',
+          tier: '80回領域 · 段階選択あり',
+          name: 'Stage 8: ゲートキーパー 8×10',
+          spec: 'ストリクト懸垂 8回 × 10セット（60秒間隔・計80回）',
+          reps: 8, sets: 10, interval: 60, kind: 'strict',
+          desc: '毎分8回・合計80回。握力と広背筋の粘りを極限まで高める。',
+          subSteps: [
+            { subId: '8-1', label: '8-1', title: 'Stage 8-1: 7×6 + 8×4（計74回）', spec: '60秒間隔・計74回', reps: 7, sets: 10, interval: 60, kind: 'strict', repPlan: [8,8,7,7,7,7,7,7,8,8] },
+            { subId: '8-2', label: '8-2', title: 'Stage 8-2: 8×6 + 7×4（計76回）', spec: '60秒間隔・計76回', reps: 8, sets: 10, interval: 60, kind: 'strict', repPlan: [8,8,8,8,8,8,7,7,7,7] },
+            { subId: '8-3', label: '8-3', title: 'Stage 8-3: 8×10 完走（計80回）', spec: '60秒間隔・計80回', reps: 8, sets: 10, interval: 60, kind: 'strict', repPlan: [8,8,8,8,8,8,8,8,8,8] }
+          ]
+        },
+        {
+          id: 9, code: 'STG 9', short: '9×10',
+          tier: '90回領域 · 段階選択あり',
+          name: 'Stage 9: ファイナルアセント 9×10',
+          spec: 'ストリクト懸垂 9回 × 10セット（60秒間隔・計90回）',
+          reps: 9, sets: 10, interval: 60, kind: 'strict',
+          desc: '毎分9回・合計90回。100回完走の直前関門。',
+          subSteps: [
+            { subId: '9-1', label: '9-1', title: 'Stage 9-1: 8×5 + 9×5（計85回）', spec: '60秒間隔・計85回', reps: 9, sets: 10, interval: 60, kind: 'strict', repPlan: [9,9,9,9,9,8,8,8,8,8] },
+            { subId: '9-2', label: '9-2', title: 'Stage 9-2: 9×8 + 8×2（計88回）', spec: '60秒間隔・計88回', reps: 9, sets: 10, interval: 60, kind: 'strict', repPlan: [9,9,9,9,9,9,9,9,8,8] },
+            { subId: '9-3', label: '9-3', title: 'Stage 9-3: 9×10 完走（計90回）', spec: '60秒間隔・計90回', reps: 9, sets: 10, interval: 60, kind: 'strict', repPlan: [9,9,9,9,9,9,9,9,9,9] }
+          ]
+        },
+        {
+          id: 10, code: 'MASTER', short: '10×10',
+          tier: '100回完全制覇 · 最終関門',
+          name: 'Stage 10: 10×10 完全制覇',
+          spec: 'ストリクト懸垂 10回 × 10セット（60秒間隔・計100回）',
+          reps: 10, sets: 10, interval: 60, kind: 'strict',
+          desc: '10分で100回達成！全ステージの頂点。',
+          subSteps: [
+            { subId: '10-1', label: '10-1', title: 'Stage 10-1: 10×5 + 9×5（計95回）', spec: '60秒間隔・計95回', reps: 10, sets: 10, interval: 60, kind: 'strict', repPlan: [10,10,10,10,10,9,9,9,9,9] },
+            { subId: '10-2', label: '10-2', title: 'Stage 10-2: 10×8 + 9×2（計98回）', spec: '60秒間隔・計98回', reps: 10, sets: 10, interval: 60, kind: 'strict', repPlan: [10,10,10,10,10,10,10,10,9,9] },
+            { subId: '10-3', label: '10-3', title: 'Stage 10-3: 10×10 完全制覇（計100回）', spec: '60秒間隔・計100回', reps: 10, sets: 10, interval: 60, kind: 'strict', repPlan: [10,10,10,10,10,10,10,10,10,10] }
+          ]
+        }
       ];
 
+      const MASTER_STAGE_ID = 10;
+
       const ALL_SUBSTEP_IDS = [];
-      ROADMAP_STAGES.forEach(s => { if (Array.isArray(s.subSteps)) s.subSteps.forEach(sub => ALL_SUBSTEP_IDS.push(sub.subId)); });
+      ROADMAP_STAGES.forEach(s => {
+        if (Array.isArray(s.subSteps)) s.subSteps.forEach(sub => ALL_SUBSTEP_IDS.push(sub.subId));
+      });
 
       const LEVEL_PRESETS = [
-        { idx: 0, label: '0回（ぶら下がり・ネガティブから）', sub: 'Stage 0 から開始', estMax: 0 },
-        { idx: 1, label: '1〜2回 連続で引ける', sub: 'Stage 1 から開始', estMax: 2 },
-        { idx: 2, label: '3〜5回 連続で引ける', sub: 'Stage 2 から開始', estMax: 4 },
-        { idx: 3, label: '6〜9回 連続で引ける', sub: 'Stage 3 から開始', estMax: 7 },
-        { idx: 4, label: '10回以上 連続で引ける', sub: 'Stage 4 から開始', estMax: 10 }
+        { idx: 0, label: '0回（ぶら下がり・ネガティブから）', sub: 'Stage 0（90秒間隔）から安全に開始', estMax: 0 },
+        { idx: 1, label: '1〜2回 連続で引ける', sub: 'Stage 1（1×6 / 90秒間隔）から開始', estMax: 2 },
+        { idx: 2, label: '3〜5回 連続で引ける', sub: 'Stage 2（2×7 / 75秒間隔）から開始', estMax: 4 },
+        { idx: 3, label: '6〜9回 連続で引ける', sub: 'Stage 3（3×7 / 60秒間隔）から開始', estMax: 7 },
+        { idx: 4, label: '10回以上 連続で引ける', sub: 'Stage 4（3×8 / 60秒間隔）から開始 · 飛び級自由', estMax: 10 }
       ];
 
       const DAILY_QUOTES = [
         { text: '練習は不可能を可能にする。毎日の積み重ねだけが限界の壁を壊す。', source: '室伏広治' },
         { text: '小さいことを重ねることが、とんでもないところに行くただ一つの道。', source: 'イチロー' },
-        { text: '誰かが練習を休んでいる時、俺はさらに1セット引いている。', source: 'コービー・ブライアント' }
+        { text: '誰かが練習を休んでいる時、俺はさらに1セット引いている。', source: 'コービー・ブライアント' },
+        { text: '限界などただの幻想に過ぎない。恐怖と同じように自分で作り出しているだけだ。', source: 'マイケル・ジョーダン' },
+        { text: '現状維持は後退と同じ。昨日より1ミリでも強い自分を作る。', source: '井上尚弥' },
+        { text: '先入観は可能を不可能にする。自分の天井を自分で決めるな。', source: '大谷翔平' },
+        { text: 'みんなフィニッシュラインばかり見るが、勝負はそこへ至るまでの無数の反復で決まっている。', source: 'ウサイン・ボルト' },
+        { text: 'あきらめたらそこで試合終了ですよ…？', source: 'SLAM DUNK / 安西先生' },
+        { text: '負けたくないことに理由って要る？', source: 'ハイキュー!! / 影山飛雄' },
+        { text: '努力した者が全て報われるとは限らん。しかし！成功した者は皆すべからく努力しておる！！', source: 'はじめの一歩 / 鴨川源二' },
+        { text: 'デカァァァァァいッ説明不要！！', source: 'グラップラー刃牙' },
+        { text: '筋肉が…喜んでいやがる……！！', source: 'ダンベル何キロ持てる？ / 街雄鳴造' }
       ];
 
       const QUEST_POOL = [
-        { id: 'qb-1', tier: 'beg', slot: 1, title: '本日1回以上バーを握って記録する', desc: '1記録で達成', target: 1, metric: 'sessionsToday' },
-        { id: 'qb-2', tier: 'beg', slot: 2, title: 'EMOMタイマーを1セッション完走する', desc: '完走で達成', target: 1, metric: 'fullCompleteToday' },
-        { id: 'qb-3', tier: 'beg', slot: 3, title: '本日総挙上 1.0トン達成', desc: '1,000kg突破', target: 1000, metric: 'kgToday' },
-        { id: 'qm-1', tier: 'mid', slot: 1, title: 'デイリー合計 30レップ達成', desc: '30回以上', target: 30, metric: 'repsToday' },
-        { id: 'qm-2', tier: 'mid', slot: 2, title: '60秒間隔EMOMを1回完走', desc: '完走で達成', target: 1, metric: 'emom60CompleteToday' },
-        { id: 'qm-3', tier: 'mid', slot: 3, title: '本日総挙上 2.5トン達成', desc: '2,500kg突破', target: 2500, metric: 'kgToday' },
-        { id: 'qa-1', tier: 'adv', slot: 1, title: 'デイリー合計 70レップ突破', desc: '70回以上', target: 70, metric: 'repsToday' },
-        { id: 'qa-2', tier: 'adv', slot: 2, title: '10セット以上EMOMを1回完走', desc: '完走で達成', target: 1, metric: 'sets10CompleteToday' },
-        { id: 'qa-3', tier: 'adv', slot: 3, title: '本日総挙上 5.0トン達成', desc: '5,000kg突破', target: 5000, metric: 'kgToday' }
+        { id: 'qb-1', tier: 'beg', slot: 1, title: '本日1回以上バーを握って記録する', desc: 'ネガティブ・手打ちどれでも1記録で達成', target: 1, metric: 'sessionsToday' },
+        { id: 'qb-2', tier: 'beg', slot: 2, title: 'EMOMタイマーを1セッション完走する', desc: '設定セットを最後までやり切る', target: 1, metric: 'fullCompleteToday' },
+        { id: 'qb-3', tier: 'beg', slot: 3, title: '本日総挙上 1.0トン（1,000kg）達成', desc: '体重×回数の合計負荷1,000kg突破', target: 1000, metric: 'kgToday' },
+        { id: 'qm-1', tier: 'mid', slot: 1, title: 'デイリー合計 30レップ達成', desc: '本日合計30回以上を積み上げる', target: 30, metric: 'repsToday' },
+        { id: 'qm-2', tier: 'mid', slot: 2, title: '60秒間隔のEMOMを1回完走する', desc: '標準1分インターバルEMOMを完走', target: 1, metric: 'emom60CompleteToday' },
+        { id: 'qm-3', tier: 'mid', slot: 3, title: '本日総挙上 2.5トン（2,500kg）達成', desc: '体重×回数の合計負荷2,500kg突破', target: 2500, metric: 'kgToday' },
+        { id: 'qa-1', tier: 'adv', slot: 1, title: 'デイリー合計 70レップ突破', desc: '本日合計70回以上の懸垂を記録する', target: 70, metric: 'repsToday' },
+        { id: 'qa-2', tier: 'adv', slot: 2, title: '10セット以上のEMOMを1回完走する', desc: '10セット以上の高密度EMOMを完走', target: 1, metric: 'sets10CompleteToday' },
+        { id: 'qa-3', tier: 'adv', slot: 3, title: '本日総挙上 5.0トン（5,000kg）達成', desc: '体重×回数の合計負荷5,000kg突破', target: 5000, metric: 'kgToday' }
       ];
 
+      // =========================================================
+      // 2. 108 TROPHIES (80 STANDARD + 28 SECRET)
+      //    Strictly activated only after actual records exist!
+      // =========================================================
       function hasActualTrainingRecords(s) {
         const st = s || state;
         if (!st) return false;
@@ -366,179 +1438,586 @@
         const baseDays = (st.importedBaseline && Number(st.importedBaseline.totalDays)) || 0;
         return baseReps > 0 || baseDays > 0 || (Array.isArray(st.logs) && st.logs.length > 0);
       }
-      function isStageCleared(s, stageId) { return !!s && (s.masterCleared || (Array.isArray(s.clearedStages) && s.clearedStages.includes(stageId))); }
+
+      function isStageCleared(s, stageId) {
+        if (!s) return false;
+        if (s.masterCleared) return true;
+        if (Array.isArray(s.clearedStages) && s.clearedStages.includes(stageId)) return true;
+        return false;
+      }
+
       function isStageSkipOnly(s, stageId) {
         if (!isStageCleared(s, stageId)) return false;
-        return !(s.logs || []).some(l => l.stageId === stageId && l.completed && (!l.subStepId || l.subStepId.endsWith('-3')));
+        const direct = (s.logs || []).some(l => l.stageId === stageId && l.completed && (!l.subStepId || l.subStepId.endsWith('-3')));
+        return !direct;
       }
+
       function isSubStepCleared(s, subId) {
         if (!s) return false;
-        if (s.masterCleared || isStageCleared(s, Number(subId.split('-')[0]))) return true;
-        return Array.isArray(s.clearedSubSteps) && s.clearedSubSteps.includes(subId);
+        if (s.masterCleared) return true;
+        const stgNum = Number(subId.split('-')[0]);
+        if (isStageCleared(s, stgNum)) return true;
+        if (Array.isArray(s.clearedSubSteps) && s.clearedSubSteps.includes(subId)) return true;
+        return false;
       }
+
+      function getMaxStreak(s) {
+        const st = s || state;
+        const dates = Array.from(new Set((st.logs || []).map(l => l.date).filter(Boolean))).sort();
+        if (!dates.length) return (st.importedBaseline && st.importedBaseline.totalDays > 0) ? Math.min(7, st.importedBaseline.totalDays) : 0;
+        let best = 1, cur = 1;
+        for (let i = 1; i < dates.length; i++) {
+          const diff = Math.round((new Date(dates[i] + 'T00:00:00') - new Date(dates[i - 1] + 'T00:00:00')) / 86400000);
+          if (diff === 1) { cur += 1; if (cur > best) best = cur; } else if (diff > 1) { cur = 1; }
+        }
+        return best;
+      }
+
       function getBestSingleDayReps(s) {
         const byDay = {};
         ((s || state).logs || []).forEach(l => { if (l && l.date) byDay[l.date] = (byDay[l.date] || 0) + (Number(l.reps) || 0); });
         return Object.values(byDay).reduce((m, v) => Math.max(m, v), 0);
       }
-      function getMaxStreak(s) {
-        const dates = Array.from(new Set(((s || state).logs || []).map(l => l.date).filter(Boolean))).sort();
-        if (!dates.length) return 0;
-        let best = 1, cur = 1;
-        for (let i = 1; i < dates.length; i++) {
-          const diff = Math.round((new Date(dates[i] + 'T00:00:00') - new Date(dates[i - 1] + 'T00:00:00')) / 86400000);
-          if (diff === 1) { cur += 1; if (cur > best) best = cur; } else if (diff > 1) cur = 1;
-        }
-        return best;
-      }
 
       function buildAllTrophies() {
         const list = [];
-        [1,10,25,50,100,200,300,500,750,1000,1500,2000,3000,4000,5000,6500,8000,10000,12500,15000].forEach(n =>
-          list.push({ id: 'tr-rep-' + n, secret: false, title: n + ' REPS CLUB', desc: '累計' + n + '回達成', check: s => getTotalReps(s) >= n })
-        );
-        ROADMAP_STAGES.forEach(stg =>
-          list.push({ id: 'tr-stg-' + stg.id, secret: false, title: 'STAGE ' + stg.id + ' CONQUERED', desc: stg.name + ' 突破', check: s => isStageCleared(s, stg.id) })
-        );
-        [1,2,3,5,7,8,10,12,15,18,20,22,25,28,30].forEach(m =>
-          list.push({ id: 'tr-max-' + m, secret: false, title: 'MAX ' + m, desc: '連続' + m + '回達成', check: s => (s.maxRecord || 0) >= m })
-        );
-        [500,1000,2500,5000,10000,20000,35000,50000,75000,100000,150000,200000].forEach(kg =>
-          list.push({ id: 'tr-ton-' + kg, secret: false, title: (kg/1000) + 'T LIFTER', desc: '累計挙上' + kg + 'kg', check: s => getTotalLiftedKg(s) >= kg })
-        );
-        [1,3,7,14,30,60,100,150,200,300,365].forEach(d =>
-          list.push({ id: 'tr-day-' + d, secret: false, title: d + ' DAYS', desc: d + '日稼働', check: s => getTotalDays(s) >= d })
-        );
+        const repSteps = [
+          [1,'FIRST GRIP','最初の1回を記録'],[10,'10 REPS SPARK','累計10回達成'],[25,'25 REPS WARMUP','累計25回達成'],[50,'50 REPS STEP','累計50回達成'],
+          [100,'100 REPS CLUB','累計100回突破'],[200,'200 REPS ENGINE','累計200回達成'],[300,'300 REPS SPARTAN','累計300回達成'],[500,'500 REPS SOLID','累計500回突破'],
+          [750,'750 REPS GRINDER','累計750回達成'],[1000,'1,000 REPS IRON','累計1,000回達成'],[1500,'1,500 REPS STEEL','累計1,500回達成'],[2000,'2,000 REPS TITAN','累計2,000回突破'],
+          [3000,'3,000 REPS BEAST','累計3,000回達成'],[4000,'4,000 REPS FORTRESS','累計4,000回達成'],[5000,'5,000 REPS MONOLITH','累計5,000回突破'],[6500,'6,500 REPS COLOSSUS','累計6,500回達成'],
+          [8000,'8,000 REPS OVERLORD','累計8,000回突破'],[10000,'10,000 REPS LEGEND','累計10,000回達成'],[12500,'12,500 REPS MYTHIC','累計12,500回突破'],[15000,'15,000 REPS IMMORTAL','累計15,000回達成']
+        ];
+        repSteps.forEach(([n, title, desc]) => list.push({ id: 'tr-rep-' + n, secret: false, title, desc, check: s => getTotalReps(s) >= n }));
+
+        ROADMAP_STAGES.forEach(stg => {
+          list.push({
+            id: 'tr-stg-' + stg.id,
+            secret: false,
+            title: stg.id === MASTER_STAGE_ID ? 'ROAD MASTER 10×10' : 'STAGE ' + stg.id + ' CONQUERED',
+            desc: stg.name + ' を突破（飛び級含む）',
+            check: s => isStageCleared(s, stg.id)
+          });
+        });
+
+        const maxSteps = [
+          [1,'FIRST STRICT PULL','連続1回達成'],[2,'DOUBLE PULL','連続2回達成'],[3,'TRIPLE THREAT','連続3回達成'],[5,'HIGH FIVE MAX','連続5回達成'],
+          [7,'LUCKY SEVEN MAX','連続7回達成'],[8,'OCTANE PULLER','連続8回達成'],[10,'DOUBLE DIGITS 10','連続10回達成'],[12,'DOZEN KING','連続12回達成'],
+          [15,'FIFTEEN ELITE','連続15回達成'],[18,'EIGHTEEN FURY','連続18回達成'],[20,'TWENTY CENTURION','連続20回達成'],[22,'TWENTY-TWO PEAK','連続22回達成'],
+          [25,'QUARTER CENTURY 25','連続25回達成'],[28,'TWENTY-EIGHT APEX','連続28回達成'],[30,'THIRTY GODLIKE','連続30回達成']
+        ];
+        maxSteps.forEach(([m, title, desc]) => list.push({ id: 'tr-max-' + m, secret: false, title, desc, check: s => (s.maxRecord || 0) >= m }));
+
+        const tonSteps = [
+          [500,'HALF TON LIFTER','累計挙上0.5t'],[1000,'1 TON KEI-CAR','累計挙上1.0t'],[2500,'2.5 TON SUV','累計挙上2.5t'],[5000,'5 TON ELEPHANT','累計挙上5.0t'],
+          [10000,'10 TON TRUCK','累計挙上10t'],[20000,'20 TON TANK','累計挙上20t'],[35000,'35 TON WHALE','累計挙上35t'],[50000,'50 TON LOCOMOTIVE','累計挙上50t'],
+          [75000,'75 TON SHUTTLE','累計挙上75t'],[100000,'100 TON BLUE WHALE','累計挙上100t'],[150000,'150 TON CRUISER','累計挙上150t'],[200000,'200 TON JUMBO JET','累計挙上200t']
+        ];
+        tonSteps.forEach(([kg, title, desc]) => list.push({ id: 'tr-ton-' + kg, secret: false, title, desc, check: s => getTotalLiftedKg(s) >= kg }));
+
+        const daySteps = [
+          [1,'DAY ONE','1日稼働'],[3,'3 DAYS HABIT','3日稼働'],[7,'1 WEEK WARRIOR','7日稼働'],[14,'2 WEEKS SOLID','14日稼働'],
+          [30,'30 DAYS IRON WILL','30日稼働'],[60,'60 DAYS DISCIPLINE','60日稼働'],[100,'100 DAYS CENTURION','100日稼働'],[150,'150 DAYS VETERAN','150日稼働'],
+          [200,'200 DAYS TITAN','200日稼働'],[300,'300 DAYS IMMORTAL','300日稼働'],[365,'365 DAYS ETERNAL','365日稼働']
+        ];
+        daySteps.forEach(([d, title, desc]) => list.push({ id: 'tr-day-' + d, secret: false, title, desc, check: s => getTotalDays(s) >= d }));
+
         list.push(
+          { id: 'tr-neg-1', secret: false, title: 'NEGATIVE PIONEER', desc: 'ネガティブ懸垂を記録', check: s => (s.logs || []).some(l => l.kind === 'negative') },
+          { id: 'tr-neg-50', secret: false, title: 'GRAVITY BRAKE 50', desc: 'ネガティブ累計50回', check: s => (s.logs || []).filter(l => l.kind === 'negative').reduce((a,b)=>a+(b.reps||0),0) >= 50 },
+          { id: 'tr-neg-150', secret: false, title: 'ECCENTRIC MASTER 150', desc: 'ネガティブ累計150回', check: s => (s.logs || []).filter(l => l.kind === 'negative').reduce((a,b)=>a+(b.reps||0),0) >= 150 },
           { id: 'tr-emom-1', secret: false, title: 'CLOCKWORK FIRST', desc: 'EMOM初完走', check: s => (s.logs || []).some(l => !l.isQuick && !l.isMaxChallenge && l.completed) },
-          { id: 'tr-dv-30', secret: false, title: 'DAILY 30', desc: '1日30回達成', check: s => getBestSingleDayReps(s) >= 30 },
-          { id: 'tr-dv-50', secret: false, title: 'DAILY 50', desc: '1日50回達成', check: s => getBestSingleDayReps(s) >= 50 },
-          { id: 'tr-dv-80', secret: false, title: 'DAILY 80', desc: '1日80回達成', check: s => getBestSingleDayReps(s) >= 80 },
-          { id: 'tr-dv-100', secret: false, title: 'CENTURY DAY', desc: '1日100回達成', check: s => getBestSingleDayReps(s) >= 100 }
+          { id: 'tr-emom-10', secret: false, title: 'CLOCKWORK 10', desc: 'EMOM10回完走', check: s => (s.logs || []).filter(l => !l.isQuick && !l.isMaxChallenge && l.completed).length >= 10 },
+          { id: 'tr-emom-30', secret: false, title: 'METRONOME 30', desc: 'EMOM30回完走', check: s => (s.logs || []).filter(l => !l.isQuick && !l.isMaxChallenge && l.completed).length >= 30 },
+          { id: 'tr-dv-30', secret: false, title: 'DAILY 30 SURGE', desc: '1日30回達成', check: s => getBestSingleDayReps(s) >= 30 },
+          { id: 'tr-dv-50', secret: false, title: 'DAILY 50 HALF-TON', desc: '1日50回達成', check: s => getBestSingleDayReps(s) >= 50 },
+          { id: 'tr-dv-80', secret: false, title: 'DAILY 80 STORM', desc: '1日80回達成', check: s => getBestSingleDayReps(s) >= 80 },
+          { id: 'tr-dv-100', secret: false, title: 'CENTURY IN A DAY', desc: '1日100回達成', check: s => getBestSingleDayReps(s) >= 100 },
+          { id: 'tr-dv-120', secret: false, title: 'OVER 100 CLUB', desc: '1日120回達成', check: s => getBestSingleDayReps(s) >= 120 }
         );
-        for (let i = list.length; i < 108; i++) {
-          list.push({ id: 'sec-' + i, secret: true, title: 'SECRET #' + (i + 1), desc: '隠し条件達成', check: s => getTotalReps(s) >= 999999 });
-        }
-        return list.slice(0, 108);
+
+        // 28 Secret Trophies
+        const secrets = [
+          ['sec-05','SECRET: 夜明けの鉄棒番長','05時台に記録', s => (s.logs||[]).some(l => l.time && l.time.startsWith('05:'))],
+          ['sec-00','SECRET: 真夜中の重力反逆者','00時台に記録', s => (s.logs||[]).some(l => l.time && l.time.startsWith('00:'))],
+          ['sec-03','SECRET: 丑三つ時の背筋鬼','02〜03時台に記録', s => (s.logs||[]).some(l => l.time && (l.time.startsWith('02:')||l.time.startsWith('03:')))],
+          ['sec-12','SECRET: 昼休みの鉄棒紳士','12時台に記録', s => (s.logs||[]).some(l => l.time && l.time.startsWith('12:'))],
+          ['sec-ny','SECRET: 元旦初引き','1月1日に記録', s => (s.logs||[]).some(l => l.date && l.date.endsWith('-01-01'))],
+          ['sec-eve','SECRET: 大晦日煩悩懸垂','12月31日に記録', s => (s.logs||[]).some(l => l.date && l.date.endsWith('-12-31'))],
+          ['sec-108','SECRET: 煩悩払い108','1日108回以上', s => getBestSingleDayReps(s) >= 108],
+          ['sec-77','SECRET: ラッキーセブン突破','累計77回以上を達成', s => getTotalReps(s) >= 77],
+          ['sec-111','SECRET: トリプルワン111','1日111回以上', s => getBestSingleDayReps(s) >= 111],
+          ['sec-777','SECRET: フィーバー777','累計777回到達', s => getTotalReps(s) >= 777],
+          ['sec-ext','SECRET: もう1セットの悪魔','延長を使って完走', s => (s.logs||[]).some(l => l.title && l.title.includes('延長'))],
+          ['sec-over100','SECRET: 10×10の向こう側','1セッション100回超', s => (s.logs||[]).some(l => !l.isQuick && l.completed && l.reps > 100)],
+          ['sec-vest','SECRET: 重力増加装置','+5kgベストで記録', s => (s.logs||[]).some(l => l.vest)],
+          ['sec-vest100','SECRET: 精神と時の部屋','+5kg累計100回', s => (s.logs||[]).filter(l=>l.vest).reduce((a,b)=>a+(b.reps||0),0) >= 100],
+          ['sec-fast','SECRET: 高速インターバル','45秒以下EMOM完走', s => (s.logs||[]).some(l => !l.isQuick && l.completed && (l.interval||60) <= 45)],
+          ['sec-dbl','SECRET: ダブルヘッダー','1日2回記録', s => { const c={}; (s.logs||[]).forEach(l=>c[l.date]=(c[l.date]||0)+1); return Object.values(c).some(v=>v>=2); }],
+          ['sec-tpl','SECRET: トリプルヘッダー','1日3回記録', s => { const c={}; (s.logs||[]).forEach(l=>c[l.date]=(c[l.date]||0)+1); return Object.values(c).some(v=>v>=3); }],
+          ['sec-s3','SECRET: 三日坊主突破','3日連続', s => getMaxStreak(s) >= 3],
+          ['sec-s7','SECRET: 7日連続パーフェクト','7日連続', s => getMaxStreak(s) >= 7],
+          ['sec-s14','SECRET: 14日ノンストップ','14日連続', s => getMaxStreak(s) >= 14],
+          ['sec-s30','SECRET: 30日連続の狂気','30日連続', s => getMaxStreak(s) >= 30],
+          ['sec-m5','SECRET: 限界測定マニア','MAX挑戦5回', s => (s.logs||[]).filter(l=>l.isMaxChallenge).length >= 5],
+          ['sec-cp3','SECRET: マイプリセット職人','マイプリセット保存またはフリーEMOM完走', s => (s.customPresets||[]).length >= 1 || (s.logs||[]).some(l=>l.isFree && l.completed)],
+          ['sec-chime','SECRET: 禅の鐘','CHIMEで記録', s => s.sfxMode === 'chime' && (s.logs||[]).length >= 1],
+          ['sec-mute','SECRET: 無音の暗殺者','MUTEでEMOM完走', s => s.sfxMode === 'mute' && (s.logs||[]).some(l=>!l.isQuick && l.completed)],
+          ['sec-zero','SECRET: 0回からの下剋上','0回開始→Stage4以上クリア', s => (s.profile && s.profile.initialLevel === 0) && isStageCleared(s, 4)],
+          ['sec-150','SECRET: 1日150回の超新星','1日150回達成', s => getBestSingleDayReps(s) >= 150],
+          ['sec-all','SECRET: 鉄棒神','トロフィー107個制覇', s => (s.unlockedTrophies||[]).length >= 107]
+        ];
+        secrets.forEach(([id, title, desc, check]) => list.push({ id, secret: true, title, desc, check }));
+        return list;
       }
+
       const TROPHIES = buildAllTrophies();
 
-      function dateToKey(d) { return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+      // =========================================================
+      // 3. DATE, SEEDED RNG & ZERO-BASELINE STORAGE
+      // =========================================================
+      function dateToKey(d) {
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
       function todayStr() { return dateToKey(new Date()); }
+
       function seededRand(seedStr) {
         let h = 2166136261 >>> 0;
         for (let i = 0; i < seedStr.length; i++) { h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619); }
-        return () => { h += 0x6D2B79F5; let t = Math.imul(h ^ (h >>> 15), 1 | h); t ^= t + Math.imul(t ^ (t >>> 7), 61 | t); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+        return function () {
+          h += 0x6D2B79F5;
+          let t = Math.imul(h ^ (h >>> 15), 1 | h);
+          t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
       }
-      function getDailyQuote(d) { const r = seededRand('q-' + (d || todayStr())); return DAILY_QUOTES[Math.floor(r() * DAILY_QUOTES.length)]; }
-      function getTierKey(idx) { return idx <= 3 ? 'beg' : (idx <= 6 ? 'mid' : 'adv'); }
-      function pickDailyQuests(d, idx) {
-        const tier = getTierKey(idx || 0), r = seededRand('qp-' + (d || todayStr()) + '-' + tier), res = [];
-        [1,2,3].forEach(slot => { const pool = QUEST_POOL.filter(q => q.tier === tier && q.slot === slot); if (pool.length) res.push(pool[Math.floor(r() * pool.length)].id); });
+
+      function getDailyQuote(dateKey) {
+        const rng = seededRand('road-quote-v3-' + (dateKey || todayStr()));
+        return DAILY_QUOTES[Math.floor(rng() * DAILY_QUOTES.length)] || DAILY_QUOTES[0];
+      }
+
+      function getTierKey(stageIdx) {
+        if (stageIdx <= 3) return 'beg';
+        if (stageIdx <= 6) return 'mid';
+        return 'adv';
+      }
+
+      function pickDailyQuests(dateKey, stageIdx) {
+        const tier = getTierKey(stageIdx || 0);
+        const rng = seededRand('road-quests-v3-' + (dateKey || todayStr()) + '-' + tier);
+        const res = [];
+        [1, 2, 3].forEach(slot => {
+          const pool = QUEST_POOL.filter(q => q.tier === tier && q.slot === slot);
+          if (pool.length) res.push(pool[Math.floor(rng() * pool.length)].id);
+        });
         return res;
       }
+
       function defaultState() {
         const t = todayStr();
         return {
+          schemaVersion: 6,
           onboardingCompleted: false,
           profile: { weightKg: 65, initialLevel: 0, weeklyGoal: 3, currentStageIdx: 0 },
-          clearedStages: [], clearedSubSteps: [], masterCleared: false, maxRecord: 0,
-          prepSeconds: 10, sfxMode: 'beep', bgmMode: 'off',
+          clearedStages: [],
+          clearedSubSteps: [],
+          masterCleared: false,
+          maxRecord: 0,
+          prepSeconds: 10,
+          sfxMode: 'beep',
+          bgmMode: 'off',
           importedBaseline: { totalReps: 0, totalDays: 0, months: [] },
-          logs: [], unlockedTrophies: [], questDate: t, questTier: 'beg', dailyQuestIds: pickDailyQuests(t, 0)
+          logs: [],
+          customPresets: [],
+          unlockedTrophies: [],
+          questDate: t,
+          questTier: 'beg',
+          dailyQuestIds: pickDailyQuests(t, 0)
         };
       }
+
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return defaultState();
-          const p = JSON.parse(raw), m = Object.assign(defaultState(), p);
-          m.profile = Object.assign(defaultState().profile, p.profile || {});
-          if (!Array.isArray(m.logs)) m.logs = [];
-          if (!Array.isArray(m.clearedStages)) m.clearedStages = [];
-          if (!Array.isArray(m.clearedSubSteps)) m.clearedSubSteps = [];
-          if (!Array.isArray(m.unlockedTrophies)) m.unlockedTrophies = [];
-          return m;
-        } catch (e) { return defaultState(); }
-      }
-      let state = loadState(), trophyFilter = 'ALL', expandedRoadmapStageId = state.profile.currentStageIdx >= 7 ? state.profile.currentStageIdx : null;
-      function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
-
-      function getTotalReps(s) { const st = s || state; return ((st.importedBaseline && Number(st.importedBaseline.totalReps)) || 0) + (st.logs || []).reduce((a,b) => a + (Number(b.reps)||0), 0); }
-      function getTotalDays(s) { const st = s || state; return ((st.importedBaseline && Number(st.importedBaseline.totalDays)) || 0) + new Set((st.logs || []).map(l => l.date)).size; }
-      function getTotalLiftedKg(s) { const st = s || state; const bw = Number(st.profile && st.profile.weightKg) || 65; return getTotalReps(st) * bw; }
-      function getTodayStats(s) {
-        const st = s || state, dKey = todayStr(), logs = (st.logs || []).filter(l => l.date === dKey), bw = Number(st.profile && st.profile.weightKg) || 65;
-        return {
-          sessionsToday: logs.length, repsToday: logs.reduce((a,b) => a + (Number(b.reps)||0), 0),
-          kgToday: logs.reduce((a,l) => a + (Number(l.reps)||0) * bw, 0),
-          fullCompleteToday: logs.filter(l => !l.isQuick && !l.isMaxChallenge && l.completed).length,
-          sets10CompleteToday: logs.filter(l => !l.isQuick && !l.isMaxChallenge && l.completed && (l.sets||1) >= 10).length,
-          emom60CompleteToday: logs.filter(l => !l.isQuick && !l.isMaxChallenge && l.completed && (l.interval||60) <= 60).length
-        };
-      }
-      function getNextRecommendedSubStep(stg) {
-        if (!stg || !Array.isArray(stg.subSteps)) return null;
-        for (const sub of stg.subSteps) if (!isSubStepCleared(state, sub.subId)) return sub;
-        return stg.subSteps[stg.subSteps.length - 1];
-      }
-
-      // Strict EMOM session importer for PullUpTracker JSON
-      function parseIsoMs(iso) { const ms = Date.parse(iso || ''); return Number.isFinite(ms) ? ms : NaN; }
-      function formatJstFromMs(ms) {
-        const jst = new Date(ms + 9 * 3600 * 1000);
-        return {
-          date: jst.getUTCFullYear() + '-' + String(jst.getUTCMonth()+1).padStart(2,'0') + '-' + String(jst.getUTCDate()).padStart(2,'0'),
-          time: String(jst.getUTCHours()).padStart(2,'0') + ':' + String(jst.getUTCMinutes()).padStart(2,'0')
-        };
-      }
-      function detectEmomSessions(activeEntries) {
-        const sorted = activeEntries.map(e => ({ id: e.id || '', reps: Number(e.reps)||0, ms: parseIsoMs(e.timestamp) })).filter(x => x.reps > 0 && Number.isFinite(x.ms)).sort((a,b) => a.ms - b.ms);
-        const sessions = []; let cur = [];
-        for (const item of sorted) {
-          if (!cur.length) { cur.push(item); continue; }
-          const gapSec = (item.ms - cur[cur.length - 1].ms) / 1000;
-          if (gapSec >= 40 && gapSec <= 120) cur.push(item);
-          else { sessions.push(cur); cur = [item]; }
+          const parsed = JSON.parse(raw);
+          const merged = Object.assign(defaultState(), parsed);
+          merged.profile = Object.assign(defaultState().profile, parsed.profile || {});
+          merged.importedBaseline = Object.assign(defaultState().importedBaseline, parsed.importedBaseline || {});
+          if (!Array.isArray(merged.logs)) merged.logs = [];
+          if (!Array.isArray(merged.clearedStages)) merged.clearedStages = [];
+          if (!Array.isArray(merged.clearedSubSteps)) merged.clearedSubSteps = [];
+          if (!Array.isArray(merged.customPresets)) merged.customPresets = [];
+          if (!Array.isArray(merged.unlockedTrophies)) merged.unlockedTrophies = [];
+          if (merged.profile.currentStageIdx > MASTER_STAGE_ID) merged.profile.currentStageIdx = MASTER_STAGE_ID;
+          const t = todayStr();
+          const tier = getTierKey(merged.profile.currentStageIdx);
+          if (merged.questDate !== t || merged.questTier !== tier || !Array.isArray(merged.dailyQuestIds) || merged.dailyQuestIds.length !== 3) {
+            merged.questDate = t; merged.questTier = tier; merged.dailyQuestIds = pickDailyQuests(t, merged.profile.currentStageIdx);
+          }
+          return merged;
+        } catch (e) {
+          return defaultState();
         }
-        if (cur.length) sessions.push(cur);
-        return sessions;
       }
-      function evaluateStageFromEmomSessions(sessions) {
-        let highestClearedStage = -1;
-        const clearedSubSteps = new Set();
-        const defs = [
-          { subId: '7-1', stageId: 7, sets: 10, minAvg: 6, minTotal: 62 },
-          { subId: '7-2', stageId: 7, sets: 10, minAvg: 6.5, minTotal: 65 },
-          { subId: '7-3', stageId: 7, sets: 10, minAvg: 7, minTotal: 70 },
-          { subId: '8-1', stageId: 8, sets: 10, minAvg: 7.4, minTotal: 74 },
-          { subId: '8-2', stageId: 8, sets: 10, minAvg: 7.6, minTotal: 76 },
-          { subId: '8-3', stageId: 8, sets: 10, minAvg: 8, minTotal: 80 },
-          { subId: '9-1', stageId: 9, sets: 10, minAvg: 8.5, minTotal: 85 },
-          { subId: '9-2', stageId: 9, sets: 10, minAvg: 8.8, minTotal: 88 },
-          { subId: '9-3', stageId: 9, sets: 10, minAvg: 9, minTotal: 90 },
-          { subId: '10-1', stageId: 10, sets: 10, minAvg: 9.5, minTotal: 95 },
-          { subId: '10-2', stageId: 10, sets: 10, minAvg: 9.8, minTotal: 98 },
-          { subId: '10-3', stageId: 10, sets: 10, minAvg: 10, minTotal: 100 }
-        ];
-        sessions.forEach(sess => {
-          const sets = sess.length; if (sets < 5) return;
-          const total = sess.reduce((a,b) => a + b.reps, 0), avg = total / sets, minReps = sess.reduce((m,b) => Math.min(m,b.reps), Infinity);
-          if (sets >= 5 && minReps >= 4 && total >= 20) highestClearedStage = Math.max(highestClearedStage, 0);
-          if (sets >= 6 && minReps >= 1 && total >= 6) highestClearedStage = Math.max(highestClearedStage, 1);
-          if (sets >= 7 && minReps >= 2 && total >= 14) highestClearedStage = Math.max(highestClearedStage, 2);
-          if (sets >= 7 && minReps >= 3 && total >= 21) highestClearedStage = Math.max(highestClearedStage, 3);
-          if (sets >= 8 && minReps >= 3 && total >= 24) highestClearedStage = Math.max(highestClearedStage, 4);
-          if (sets >= 10 && minReps >= 4 && total >= 40) highestClearedStage = Math.max(highestClearedStage, 5);
-          if (sets >= 10 && minReps >= 6 && total >= 60) highestClearedStage = Math.max(highestClearedStage, 6);
-          defs.forEach(def => {
-            if (sets >= def.sets && avg >= def.minAvg && total >= def.minTotal) {
-              clearedSubSteps.add(def.subId);
-              if (def.subId.endsWith('-3')) highestClearedStage = Math.max(highestClearedStage, def.stageId);
+
+      let state = loadState();
+      let trophyFilter = 'ALL';
+      let expandedRoadmapStageId = state.profile.currentStageIdx >= 7 ? state.profile.currentStageIdx : null;
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      // =========================================================
+      // 4. TELEMETRY & MASS
+      // =========================================================
+      function getTotalReps(s) {
+        const st = s || state;
+        return ((st.importedBaseline && Number(st.importedBaseline.totalReps)) || 0) + (st.logs || []).reduce((a, b) => a + (Number(b.reps) || 0), 0);
+      }
+      function getTotalDays(s) {
+        const st = s || state;
+        return ((st.importedBaseline && Number(st.importedBaseline.totalDays)) || 0) + new Set((st.logs || []).map(l => l.date)).size;
+      }
+      function getTotalLiftedKg(s) {
+        const st = s || state;
+        const bw = Number(st.profile && st.profile.weightKg) || 65;
+        const baseKg = ((st.importedBaseline && Number(st.importedBaseline.totalReps)) || 0) * bw;
+        const addKg = (st.logs || []).reduce((a, l) => a + (Number(l.reps) || 0) * (bw + (l.vest ? 5 : 0)), 0);
+        return baseKg + addKg;
+      }
+      function getMassComparisonLabel(kg) {
+        if (kg <= 0) return 'まずは1回で重力を超えよう';
+        if (kg < 1200) return '累計 ' + (kg / 1000).toFixed(2) + 't（軽自動車1台分クラス）';
+        if (kg < 50000) return '累計 ' + (kg / 1000).toFixed(1) + 't（大型トラック級）';
+        return '累計 ' + (kg / 1000).toFixed(1) + 't（大型機クラス）';
+      }
+      function getTodayStats(s) {
+        const st = s || state;
+        const dKey = todayStr();
+        const logs = (st.logs || []).filter(l => l.date === dKey);
+        const bw = Number(st.profile && st.profile.weightKg) || 65;
+        return {
+          sessionsToday: logs.length,
+          repsToday: logs.reduce((a, b) => a + (Number(b.reps) || 0), 0),
+          kgToday: logs.reduce((a, l) => a + (Number(l.reps) || 0) * (bw + (l.vest ? 5 : 0)), 0),
+          fullCompleteToday: logs.filter(l => !l.isQuick && !l.isMaxChallenge && l.completed).length,
+          sets10CompleteToday: logs.filter(l => !l.isQuick && !l.isMaxChallenge && l.completed && (l.sets || 1) >= 10).length,
+          emom60CompleteToday: logs.filter(l => !l.isQuick && !l.isMaxChallenge && l.completed && (l.interval || 60) <= 60).length
+        };
+      }
+      function getNextRecommendedSubStep(stageObj) {
+        if (!stageObj || !Array.isArray(stageObj.subSteps)) return null;
+        for (let i = 0; i < stageObj.subSteps.length; i++) {
+          if (!isSubStepCleared(state, stageObj.subSteps[i].subId)) return stageObj.subSteps[i];
+        }
+        return stageObj.subSteps[stageObj.subSteps.length - 1];
+      }
+
+      // =========================================================
+      // 5. WEB AUDIO API: CLICK SFX & SYNTH BGM
+      // =========================================================
+      let audioCtx = null, bgmTimer = null, bgmStep = 0;
+      function getAudioCtx() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+      function playUiClick(variant) {
+        if (state.sfxMode === 'mute') return;
+        const ctx = getAudioCtx(); if (!ctx) return;
+        const now = ctx.currentTime, osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.type = variant === 'confirm' ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(variant === 'confirm' ? 760 : 540, now);
+        gain.gain.setValueAtTime(0.06, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        osc.start(now); osc.stop(now + 0.06);
+      }
+      function playBeep(type) {
+        if (state.sfxMode === 'mute') return;
+        const ctx = getAudioCtx(); if (!ctx) return;
+        const now = ctx.currentTime, osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        const isChime = state.sfxMode === 'chime';
+        if (type === 'tick') { osc.type = isChime ? 'sine' : 'square'; osc.frequency.setValueAtTime(isChime ? 880 : 660, now); gain.gain.setValueAtTime(0.11, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12); osc.start(now); osc.stop(now + 0.13); }
+        else if (type === 'go') { osc.type = 'triangle'; osc.frequency.setValueAtTime(1046.5, now); osc.frequency.setValueAtTime(1318.5, now + 0.08); gain.gain.setValueAtTime(0.2, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35); osc.start(now); osc.stop(now + 0.36); }
+        else if (type === 'win' || type === 'trophy') { osc.type = 'triangle'; [523,659,784,1046].forEach((f,i)=>osc.frequency.setValueAtTime(f, now+i*0.08)); gain.gain.setValueAtTime(0.2, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48); osc.start(now); osc.stop(now + 0.5); }
+      }
+      function pulseFeedback(kind) {
+        playBeep(kind || 'tick');
+        if (navigator.vibrate) try { navigator.vibrate(kind === 'go' ? [45,30,70] : 25); } catch (e) {}
+      }
+      function stopBgm() { if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; } }
+      function startBgm(mode) {
+        stopBgm();
+        if (!mode || mode === 'off') return;
+        const ctx = getAudioCtx(); if (!ctx) return;
+        bgmStep = 0;
+        const isDrive = mode === 'drive';
+        const notes = isDrive ? [110,110,130.8,110,146.8,146.8,164.8,130.8] : [220,261.6,329.6,392,329.6,261.6,196,246.9];
+        const playStep = () => {
+          if (state.bgmMode === 'off') { stopBgm(); return; }
+          const c = getAudioCtx(); if (!c || c.state !== 'running') return;
+          const now = c.currentTime, osc = c.createOscillator(), gain = c.createGain();
+          osc.type = isDrive ? 'sawtooth' : 'sine';
+          osc.frequency.setValueAtTime(notes[bgmStep % 8], now);
+          gain.gain.setValueAtTime(0.025, now); gain.gain.exponentialRampToValueAtTime(0.0008, now + (isDrive ? 0.15 : 0.36));
+          osc.connect(gain); gain.connect(c.destination); osc.start(now); osc.stop(now + (isDrive ? 0.16 : 0.38));
+          bgmStep += 1;
+        };
+        playStep();
+        bgmTimer = setInterval(playStep, isDrive ? 190 : 320);
+      }
+
+      // =========================================================
+      // 6. WORKOUT ENGINE (STANDBY -> MANUAL START -> RESET STANDBY)
+      // =========================================================
+      let currentTab = 'home', quoteExpanded = false, wakeLockObj = null, wakeLockActive = false;
+      let session = null, timerHandle = null;
+
+      function getTargetRepsForSet(sess, n) {
+        if (!sess) return 5;
+        if (Array.isArray(sess.repPlan) && sess.repPlan.length) return sess.repPlan[Math.min(sess.repPlan.length - 1, Math.max(0, n - 1))];
+        return sess.reps || 5;
+      }
+      function getPlannedTotalReps(sess) {
+        if (!sess || sess.mode === 'max') return 0;
+        let sum = 0;
+        for (let i = 1; i <= sess.sets; i++) sum += getTargetRepsForSet(sess, i);
+        return sum;
+      }
+      async function requestWakeLock() {
+        if ('wakeLock' in navigator) {
+          try { wakeLockObj = await navigator.wakeLock.request('screen'); wakeLockActive = true; wakeLockObj.addEventListener('release', () => { wakeLockActive = false; if (session) render(); }); } catch (e) { wakeLockActive = false; }
+        }
+      }
+      function releaseWakeLock() { if (wakeLockObj) { wakeLockObj.release().catch(() => {}); wakeLockObj = null; wakeLockActive = false; } }
+
+      function startWorkout(config) {
+        getAudioCtx(); requestWakeLock();
+        const prep = config.mode === 'max' ? 0 : (typeof state.prepSeconds === 'number' ? state.prepSeconds : 10);
+        const initSets = config.baseSets || config.sets || 10;
+        session = {
+          mode: config.mode || 'emom',
+          kind: config.kind || 'strict',
+          sessionStartDateKey: todayStr(),
+          title: config.title,
+          reps: config.reps || 5,
+          repPlan: Array.isArray(config.repPlan) ? config.repPlan.slice() : null,
+          baseSets: initSets, sets: initSets, addedSets: 0,
+          interval: config.interval || 60,
+          vest: !!config.vest, isFree: !!config.isFree, isDemo: !!config.isDemo,
+          stageId: typeof config.stageId === 'number' ? config.stageId : null,
+          subStepId: config.subStepId || null,
+          durationMin: config.durationMin || Math.max(1, Math.round((initSets * (config.interval || 60)) / 60)),
+          prepRemaining: prep, currentSet: 1, secInSet: 0, elapsedMax: 0,
+          standby: true, paused: false
+        };
+        clearInterval(timerHandle); timerHandle = null;
+        render();
+      }
+
+      function beginStandbySession() {
+        if (!session || !session.standby) return;
+        getAudioCtx(); requestWakeLock();
+        session.standby = false; session.paused = false;
+        pulseFeedback(session.prepRemaining === 0 ? 'go' : 'tick');
+        clearInterval(timerHandle);
+        timerHandle = setInterval(tickWorkout, 1000);
+        render();
+      }
+
+      function extendActiveSets(addCount) {
+        if (!session || session.mode === 'max') return;
+        const lastRep = getTargetRepsForSet(session, session.sets);
+        if (Array.isArray(session.repPlan)) for (let i = 0; i < addCount; i++) session.repPlan.push(lastRep);
+        session.sets += addCount; session.addedSets += addCount;
+        pulseFeedback('go');
+        showBanner('EXTEND +' + addCount + ' SET');
+        render();
+      }
+
+      function tickWorkout() {
+        if (!session || session.standby || session.paused) return;
+        if (session.mode === 'max') { session.elapsedMax += 1; render(); return; }
+        if (session.prepRemaining > 0) {
+          session.prepRemaining -= 1;
+          if (session.prepRemaining > 0 && session.prepRemaining <= 3) pulseFeedback('tick');
+          else if (session.prepRemaining === 0) pulseFeedback('go');
+          render(); return;
+        }
+        session.secInSet += 1;
+        const rem = session.interval - session.secInSet;
+        if (rem > 0 && rem <= 3) pulseFeedback('tick');
+        if (session.secInSet >= session.interval) {
+          if (session.currentSet >= session.sets) {
+            clearInterval(timerHandle); timerHandle = null; releaseWakeLock(); pulseFeedback('win');
+            const finished = Object.assign({}, session); session = null;
+            openCompletionModal(finished, true); render(); return;
+          }
+          session.currentSet += 1; session.secInSet = 0; pulseFeedback('go');
+        }
+        render();
+      }
+
+      function resetActiveSession() {
+        if (!session) return;
+        const snap = Object.assign({}, session);
+        clearInterval(timerHandle); timerHandle = null;
+        startWorkout(snap);
+        showBanner('STANDBY — STARTで再開できます');
+      }
+
+      function openReturnHomeConfirmModal() {
+        if (!session) return;
+        const wasRunning = !session.standby && !session.paused;
+        if (wasRunning) { session.paused = true; render(); }
+        document.getElementById('modalRoot').innerHTML = `
+          <div class="modal-backdrop" id="homeConfirmBg">
+            <div class="modal-sheet">
+              <div class="hud-label"><span style="color:var(--amber);">CONFIRM EXIT</span><span>誤タップ防止確認</span></div>
+              <h3 style="margin:8px 0 6px;font-size:16px;font-weight:800;">ワークアウトを中断してホームに戻りますか？</h3>
+              <p style="margin:0 0 14px;font-size:12px;color:var(--muted);">現在のセッション（<b>${session.title}</b>）は記録されずに終了します。</p>
+              <button type="button" class="hud-btn stop" id="btnConfirmGoHome" style="width:100%;height:44px;">記録せずにホームへ戻る</button>
+              <button type="button" class="btn-primary" id="btnCancelGoHome" style="margin-top:8px;">ワークアウトに戻る</button>
+            </div>
+          </div>
+        `;
+        const resume = () => { closeModal(); if (session && wasRunning) { session.paused = false; render(); } };
+        document.getElementById('homeConfirmBg').onclick = e => { if (e.target.id === 'homeConfirmBg') resume(); };
+        document.getElementById('btnCancelGoHome').onclick = resume;
+        document.getElementById('btnConfirmGoHome').onclick = () => {
+          clearInterval(timerHandle); timerHandle = null; releaseWakeLock(); session = null;
+          closeModal(); currentTab = 'home'; showBanner('ホーム画面に戻りました'); render();
+        };
+      }
+
+      function stopSessionEarly() {
+        if (!session) return;
+        clearInterval(timerHandle); timerHandle = null; releaseWakeLock();
+        const snap = Object.assign({}, session); session = null;
+        if (snap.mode === 'max') openMaxResultModal(snap);
+        else openCompletionModal(snap, false);
+        render();
+      }
+
+      // =========================================================
+      // 7. COMPLETION, SHARE TEXT, LEAP-FROGGING & TROPHY POPUPS
+      // =========================================================
+      function buildShareText(title, reps, completed) {
+        const total = getTotalReps();
+        const trophies = (state.unlockedTrophies || []).length;
+        return '【IRON EMOM 10×10 ROAD】\n' +
+          '懸垂0回から、10分で100回引ける自分へ。\n' +
+          (completed ? 'CLEAR: ' : 'LOG: ') + title + '（' + reps + '回）\n' +
+          '累計: ' + total.toLocaleString() + '回 / MAX: ' + state.maxRecord + '回 / TROPHY: ' + trophies + '/' + TROPHIES.length + '\n' +
+          '#懸垂100回 #EMOM #自重トレ';
+      }
+
+      function copyShareText(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showBanner('X/LINE用シェア文をコピーしました！');
+      }
+
+      function openCompletionModal(snap, wasFullComplete) {
+        const completedSets = wasFullComplete ? snap.sets : ((snap.standby || snap.prepRemaining > 0) ? 0 : Math.max(0, snap.currentSet - 1));
+        let baseReps = 0;
+        for (let i = 1; i <= completedSets; i++) baseReps += getTargetRepsForSet(snap, i);
+        const displayTitle = snap.addedSets > 0 ? snap.title + ' [+' + snap.addedSets + '延長]' : snap.title;
+        let adjust = 0, kind = snap.kind || 'strict';
+
+        const draw = () => {
+          const finalReps = Math.max(0, baseReps + adjust);
+          document.getElementById('modalRoot').innerHTML = `
+            <div class="modal-backdrop">
+              <div class="modal-sheet">
+                <div class="hud-label"><span>${wasFullComplete ? 'SESSION COMPLETE' : 'SESSION STOPPED'}</span><span class="mono">${completedSets}/${snap.sets} SETS</span></div>
+                <h3 style="margin:6px 0 4px;font-size:16px;font-weight:800;">${displayTitle}</h3>
+                <div class="card" style="padding:12px;margin:10px 0;text-align:center;">
+                  <div class="stepper" style="justify-content:center;">
+                    <button type="button" class="step-btn" id="repM5">-5</button>
+                    <button type="button" class="step-btn" id="repM1">-1</button>
+                    <div class="mono" style="font-size:30px;font-weight:800;min-width:78px;color:var(--emerald);">${finalReps}</div>
+                    <button type="button" class="step-btn" id="repP1">+1</button>
+                    <button type="button" class="step-btn" id="repP5">+5</button>
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;">
+                  <button type="button" data-ck="strict" class="cond-pill ${kind==='strict'?'active':''}">ストリクト</button>
+                  <button type="button" data-ck="negative" class="cond-pill ${kind==='negative'?'active':''}">ネガティブ</button>
+                  <button type="button" data-ck="mixed" class="cond-pill ${kind==='mixed'?'active':''}">補助/反動</button>
+                </div>
+                <button type="button" class="btn-primary" id="btnCommitLog">記録を保存する（+${finalReps}回）</button>
+                <button type="button" class="mini-link" id="btnShareResult" style="width:100%;margin-top:8px;padding:10px;color:var(--cyan);border-color:rgba(6,182,212,0.4);">X / LINE 用に戦績をコピー</button>
+                <button type="button" class="mini-link" id="btnDiscardLog" style="width:100%;margin-top:7px;padding:9px;color:#fb7185;">記録せず破棄</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('repM5').onclick = () => { adjust -= 5; draw(); };
+          document.getElementById('repM1').onclick = () => { adjust -= 1; draw(); };
+          document.getElementById('repP1').onclick = () => { adjust += 1; draw(); };
+          document.getElementById('repP5').onclick = () => { adjust += 5; draw(); };
+          document.querySelectorAll('[data-ck]').forEach(b => b.onclick = () => { kind = b.dataset.ck; draw(); });
+          document.getElementById('btnShareResult').onclick = () => copyShareText(buildShareText(displayTitle, finalReps, wasFullComplete));
+          document.getElementById('btnCommitLog').onclick = () => {
+            if (finalReps > 0 && !snap.isDemo) {
+              recordLog({
+                date: snap.sessionStartDateKey || todayStr(), title: displayTitle, reps: finalReps,
+                sets: completedSets || 1, interval: snap.interval || 60, vest: snap.vest,
+                strict: kind === 'strict', kind, completed: wasFullComplete && adjust >= 0,
+                durationMin: snap.durationMin, isFree: snap.isFree, stageId: snap.stageId, subStepId: snap.subStepId
+              });
             }
-          });
-        });
-        return { highestClearedStage, clearedSubSteps: Array.from(clearedSubSteps), masterCleared: highestClearedStage >= MASTER_STAGE_ID };
+            closeModal(); render();
+          };
+          document.getElementById('btnDiscardLog').onclick = () => { closeModal(); showBanner('記録を破棄しました'); render(); };
+        };
+        draw();
+      }
+
+      function openMaxResultModal(snap) {
+        let count = state.maxRecord > 0 ? state.maxRecord : 1;
+        const draw = () => {
+          const prev = state.maxRecord;
+          const tierCls = count >= 25 ? 'tier-conquered' : (count > prev ? 'tier-newbest' : (count === prev && count > 0 ? 'tier-tied' : ''));
+          document.getElementById('modalRoot').innerHTML = `
+            <div class="modal-backdrop">
+              <div class="modal-sheet">
+                <div class="hud-label"><span>ONE-SHOT MAX</span><span>BEST: ${prev}回</span></div>
+                <div class="card max-result-stage ${tierCls}" style="padding:16px;text-align:center;margin:10px 0;">
+                  <div class="stepper" style="justify-content:center;">
+                    <button type="button" class="step-btn" id="mMinus">-1</button>
+                    <div class="mono" style="font-size:40px;font-weight:800;min-width:92px;color:var(--emerald);">${count}</div>
+                    <button type="button" class="step-btn" id="mPlus">+1</button>
+                  </div>
+                </div>
+                <button type="button" class="btn-primary ${count>=25?'amber':''}" id="btnSaveMax">確定して保存（+${count}回）</button>
+                <button type="button" class="mini-link" id="btnDiscardMax" style="width:100%;margin-top:8px;padding:10px;color:#fb7185;">破棄</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('mMinus').onclick = () => { count = Math.max(0, count - 1); draw(); };
+          document.getElementById('mPlus').onclick = () => { count += 1; draw(); };
+          document.getElementById('btnDiscardMax').onclick = () => { closeModal(); render(); };
+          document.getElementById('btnSaveMax').onclick = () => {
+            if (count > 0) {
+              if (count > state.maxRecord) state.maxRecord = count;
+              recordLog({ date: (snap && snap.sessionStartDateKey) || todayStr(), title: 'MAX一発勝負（' + count + '回）', reps: count, sets: 1, strict: true, kind: 'strict', completed: true, isMaxChallenge: true });
+            }
+            closeModal(); render();
+          };
+        };
+        draw();
       }
 
       function markStagesClearedUpTo(upToId) {
@@ -549,69 +2028,947 @@
         }
       }
 
-      function checkTrophyUnlocks() {
-        if (!hasActualTrainingRecords(state)) return 0;
-        let cnt = 0;
-        TROPHIES.forEach(t => { if (!state.unlockedTrophies.includes(t.id) && t.check(state)) { state.unlockedTrophies.push(t.id); cnt += 1; } });
-        return cnt;
+      function markSubStepsClearedUpTo(subId) {
+        const pos = ALL_SUBSTEP_IDS.indexOf(subId);
+        if (pos >= 0) for (let i = 0; i <= pos; i++) if (!state.clearedSubSteps.includes(ALL_SUBSTEP_IDS[i])) state.clearedSubSteps.push(ALL_SUBSTEP_IDS[i]);
+        const stgNum = Number(subId.split('-')[0]);
+        if (stgNum > 0) markStagesClearedUpTo(stgNum - 1);
       }
 
+      function recordLog(entry) {
+        const now = new Date();
+        const timeStr = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+        state.logs.unshift({
+          id: 'log-' + Date.now() + '-' + Math.random().toString(36).slice(2,6),
+          date: entry.date || todayStr(), time: timeStr, title: entry.title, reps: Number(entry.reps) || 0,
+          sets: entry.sets || 1, interval: entry.interval || 60, vest: !!entry.vest, strict: entry.strict !== false,
+          kind: entry.kind || 'strict', completed: !!entry.completed, durationMin: entry.durationMin || 5,
+          isMaxChallenge: !!entry.isMaxChallenge, isQuick: !!entry.isQuick, isFree: !!entry.isFree,
+          stageId: typeof entry.stageId === 'number' ? entry.stageId : null, subStepId: entry.subStepId || null
+        });
+
+        if (typeof entry.stageId === 'number' && entry.completed) {
+          const clearedId = entry.stageId, prev = state.profile.currentStageIdx, stgObj = ROADMAP_STAGES[clearedId];
+          let fullClear = true;
+          if (entry.subStepId && stgObj && stgObj.subSteps) {
+            markSubStepsClearedUpTo(entry.subStepId);
+            fullClear = entry.subStepId === stgObj.subSteps[stgObj.subSteps.length - 1].subId;
+            if (!fullClear && clearedId > prev) state.profile.currentStageIdx = clearedId;
+          }
+          if (fullClear) {
+            markStagesClearedUpTo(clearedId);
+            if (clearedId >= prev) {
+              if (clearedId < MASTER_STAGE_ID) {
+                state.profile.currentStageIdx = clearedId + 1;
+                expandedRoadmapStageId = state.profile.currentStageIdx >= 7 ? state.profile.currentStageIdx : expandedRoadmapStageId;
+                const t = todayStr(); state.questTier = getTierKey(state.profile.currentStageIdx); state.dailyQuestIds = pickDailyQuests(t, state.profile.currentStageIdx);
+                showBanner('STAGE ' + clearedId + ' クリア！');
+              } else {
+                state.profile.currentStageIdx = MASTER_STAGE_ID; state.masterCleared = true;
+                showBanner('10×10（100回）完全制覇！！');
+              }
+            }
+          }
+        }
+        const newly = checkTrophyUnlocks();
+        saveState();
+        if (newly === 0 && !entry.completed) showBanner('+' + entry.reps + '回 記録完了（' + (entry.date || todayStr()) + '）');
+      }
+
+      let trophyQueue = [], trophyActive = false;
+      function enqueueTrophyPopup(t) { trophyQueue.push(t); if (!trophyActive) showNextTrophy(); }
+      function showNextTrophy() {
+        const root = document.getElementById('trophyPopupRoot'); if (!root) return;
+        if (!trophyQueue.length) { trophyActive = false; root.innerHTML = ''; return; }
+        trophyActive = true;
+        const tr = trophyQueue.shift();
+        playBeep('trophy');
+        root.innerHTML = `
+          <div class="trophy-popup ${tr.secret?'secret':''}" id="activeTrophyToast">
+            <div class="trophy-popup-icon">${tr.secret?'🔮':'🏆'}</div>
+            <div style="min-width:0;flex:1;">
+              <div class="mono" style="font-size:9px;font-weight:800;color:${tr.secret?'#d8b4fe':'var(--emerald)'};">${tr.secret?'★ SECRET UNLOCKED!':'★ TROPHY UNLOCKED!'}</div>
+              <div style="font-size:13px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${tr.title}</div>
+              <div style="font-size:10px;color:#cbd5e1;">${tr.desc}</div>
+            </div>
+          </div>
+        `;
+        const advance = () => { clearTimeout(root._t); showNextTrophy(); };
+        document.getElementById('activeTrophyToast').onclick = advance;
+        root._t = setTimeout(advance, 3000);
+      }
+
+      function checkTrophyUnlocks() {
+        if (!hasActualTrainingRecords(state)) return 0;
+        const newly = [];
+        for (let p = 0; p < 2; p++) {
+          TROPHIES.forEach(t => {
+            if (!state.unlockedTrophies.includes(t.id) && t.check(state)) {
+              state.unlockedTrophies.push(t.id);
+              newly.push(t);
+            }
+          });
+        }
+        newly.forEach(enqueueTrophyPopup);
+        return newly.length;
+      }
+
+      function closeModal() { document.getElementById('modalRoot').innerHTML = ''; }
       function showBanner(msg) {
         const root = document.getElementById('bannerRoot');
         root.innerHTML = '<div class="flash-banner">' + msg + '</div>';
         clearTimeout(root._t);
         root._t = setTimeout(() => { root.innerHTML = ''; }, 2400);
       }
-      function closeModal() { document.getElementById('modalRoot').innerHTML = ''; }
 
-      function importPullUpTrackerEntries(parsed) {
-        const active = (parsed.entries || []).filter(e => e && !e.isSoftDeleted && (Number(e.reps)||0) > 0);
-        if (!active.length) return false;
-        const existingIds = new Set((state.logs || []).map(l => l.externalId).filter(Boolean));
-        const sessions = detectEmomSessions(active);
-        const sessionById = new Map();
-        sessions.forEach((sess, sIdx) => sess.forEach((item, k) => sessionById.set(item.id, { sessionIndex: sIdx, setIndex: k + 1, setCount: sess.length })));
-        let added = 0, maxSingle = state.maxRecord || 0;
-        active.forEach(e => {
-          const reps = Number(e.reps)||0;
-          if (reps <= 30 && reps > maxSingle) maxSingle = reps;
-          if (e.id && existingIds.has(e.id)) return;
-          const ms = parseIsoMs(e.timestamp), jst = Number.isFinite(ms) ? formatJstFromMs(ms) : { date: todayStr(), time: '00:00' };
-          const meta = sessionById.get(e.id), isEmomSet = meta && meta.setCount >= 5;
-          state.logs.push({
-            id: 'pt-' + (e.id || (Date.now() + '-' + Math.random().toString(36).slice(2,7))),
-            externalId: e.id || null, date: jst.date, time: jst.time,
-            title: isEmomSet ? ('EMOM #' + (meta.sessionIndex+1) + ' SET ' + meta.setIndex + '/' + meta.setCount) : ('記録: ' + reps + '回'),
-            reps, sets: 1, interval: 60, vest: false, strict: true, kind: 'strict',
-            completed: isEmomSet && meta.setCount >= 10, durationMin: 1, isMaxChallenge: false, isQuick: !isEmomSet, isFree: false
+      // =========================================================
+      // 8. SAFE DELETE CONFIRMATION MODALS
+      // =========================================================
+      function openDeleteConfirmModal(opts) {
+        let checked = !opts.requireCheckbox;
+        const draw = () => {
+          document.getElementById('modalRoot').innerHTML = `
+            <div class="modal-backdrop top-layer" id="delBg">
+              <div class="modal-sheet">
+                <div class="hud-label"><span style="color:var(--red);">DELETE CONFIRMATION</span><span>誤タップ防止確認</span></div>
+                <h3 style="margin:8px 0 6px;font-size:16px;font-weight:800;">${opts.title}</h3>
+                <p style="margin:0 0 12px;font-size:12px;color:var(--muted);line-height:1.5;">${opts.message}</p>
+                ${opts.requireCheckbox ? `<label class="confirm-check-box"><input type="checkbox" id="delCb" ${checked?'checked':''}/><span>${opts.checkboxText}</span></label>` : ''}
+                <button type="button" class="hud-btn stop" id="btnExecDel" style="width:100%;height:44px;" ${checked?'':'disabled'}>${opts.confirmLabel}</button>
+                <button type="button" class="mini-link" id="btnCancelDel" style="width:100%;margin-top:8px;padding:10px;">キャンセルして戻る</button>
+              </div>
+            </div>
+          `;
+          const cancel = () => opts.onCancel ? opts.onCancel() : closeModal();
+          document.getElementById('delBg').onclick = e => { if (e.target.id === 'delBg') cancel(); };
+          document.getElementById('btnCancelDel').onclick = cancel;
+          if (opts.requireCheckbox) document.getElementById('delCb').onchange = e => { checked = e.target.checked; draw(); };
+          document.getElementById('btnExecDel').onclick = () => { if (checked) opts.onConfirm(); };
+        };
+        draw();
+      }
+
+      // =========================================================
+      // 9. ONBOARDING & GUIDE (Plain-Language 3-Step & 4-Tab Manual)
+      // =========================================================
+      function openOnboardingModal(initialStep) {
+        let step = initialStep || 1;
+        let weightKg = state.profile.weightKg || 65;
+        let selectedLevel = LEVEL_PRESETS.find(p => p.idx === state.profile.currentStageIdx) || LEVEL_PRESETS[0];
+        let weeklyGoal = state.profile.weeklyGoal || 3;
+
+        const draw = () => {
+          document.getElementById('modalRoot').innerHTML = `
+            <div class="modal-backdrop">
+              <div class="modal-sheet">
+                <div class="hud-label"><span style="color:var(--cyan);">ROAD TO 100 REPS</span><span class="mono">${step}/3</span></div>
+                ${step === 1 ? `
+                  <h3 style="margin:8px 0 6px;font-size:17px;font-weight:800;">懸垂0回から、10分で100回引ける自分へ。</h3>
+                  <p style="margin:0 0 10px;font-size:12px;color:#cbd5e1;line-height:1.6;">
+                    いきなり連続100回は無理でも、<b>「1分ごとに10回引いて、残りの秒数は休む」を10回くり返す（＝EMOM / イーモム）</b>なら、誰でも100回に届きます。
+                  </p>
+                  <div class="card" style="padding:11px;margin-bottom:10px;border-color:rgba(16,185,129,0.35);">
+                    <div style="font-size:12px;font-weight:800;color:var(--emerald);">● 1ラウンドの例（10回×10セット時）</div>
+                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:4px;line-height:1.55;">
+                      タイマーが鳴ったら10回引く（約15秒）→ 次の1分が来るまでゆっくり休む（約45秒）。これを10セット続けます。
+                    </div>
+                  </div>
+                  <button type="button" class="btn-primary" id="obN1">次へ：安全な始め方・フォーム基準 ›</button>
+                  <button type="button" class="mini-link" id="obDemo" style="width:100%;margin-top:8px;padding:10px;color:var(--cyan);border-color:rgba(6,182,212,0.4);">⚡ まずは1分だけお試し体験</button>
+                ` : ''}
+                ${step === 2 ? `
+                  <h3 style="margin:8px 0 6px;font-size:17px;font-weight:800;">懸垂0回でも大丈夫！安全な始め方</h3>
+                  <div class="card" style="padding:10px;margin-bottom:7px;">
+                    <div style="font-size:12px;font-weight:800;color:var(--cyan);">① ゆっくり降りる練習（ネガティブ懸垂）</div>
+                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:3px;line-height:1.5;">台やジャンプで<b>アゴがバーより上にくる姿勢になり、3〜4秒かけてゆっくり体を降ろします</b>。上がる時より強い筋肉がつきます。</div>
+                  </div>
+                  <div class="card" style="padding:10px;margin-bottom:7px;">
+                    <div style="font-size:12px;font-weight:800;color:var(--emerald);">② ぶら下がるだけでも合格</div>
+                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:3px;line-height:1.5;">それすらキツい日は、<b>10〜15秒バーにぶら下がるだけ</b>でも握力と背中が鍛えられます。</div>
+                  </div>
+                  <div class="card" style="padding:10px;margin-bottom:10px;">
+                    <div style="font-size:12px;font-weight:800;color:var(--amber);">③ 休むのもトレーニング</div>
+                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:3px;line-height:1.5;">週2〜4回（1日おき）が目安。ヒジや肩に違和感が出たら無理せずお休みしましょう。</div>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:8px;">
+                    <button type="button" class="hud-btn" id="obB2">‹ 戻る</button>
+                    <button type="button" class="hud-btn go" id="obN2">次へ：スタート地点を決める ›</button>
+                  </div>
+                ` : ''}
+                ${step === 3 ? `
+                  <h3 style="margin:8px 0 6px;font-size:17px;font-weight:800;">今の実力に合わせて自動スタート</h3>
+                  <div class="form-row">
+                    <label>体重（kg）— 持ち上げた総重量（○トン）の自動計算に使います</label>
+                    <div class="stepper">
+                      <button type="button" class="step-btn" id="obWm5">-5</button>
+                      <div class="mono" style="flex:1;text-align:center;font-size:20px;font-weight:800;color:var(--cyan);">${weightKg} kg</div>
+                      <button type="button" class="step-btn" id="obWp5">+5</button>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <label>今、連続で何回引ける？（余裕があればいつでも飛び級できます）</label>
+                    <div style="display:flex;flex-direction:column;gap:5px;">
+                      ${LEVEL_PRESETS.map(p => `<button type="button" class="cond-pill ${selectedLevel.idx===p.idx?'active':''}" data-lvl="${p.idx}" style="text-align:left;padding:8px 10px;"><div style="font-size:12px;font-weight:800;">${p.label}</div><div style="font-size:10px;opacity:0.8;">${p.sub}</div></button>`).join('')}
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <label>週間目標</label>
+                    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;">
+                      ${[2,3,4,5,6].map(d => `<button type="button" class="cond-pill ${weeklyGoal===d?'active':''}" data-wg="${d}">週${d}日</button>`).join('')}
+                    </div>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr 1.8fr;gap:8px;">
+                    <button type="button" class="hud-btn" id="obB3">‹ 戻る</button>
+                    <button type="button" class="hud-btn go" id="obFinish">この設定で開始！</button>
+                  </div>
+                ` : ''}
+                <button type="button" class="mini-link" id="obSkip" style="width:100%;margin-top:10px;">あとで設定する</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('obSkip').onclick = () => { state.onboardingCompleted = true; saveState(); closeModal(); render(); };
+          if (step === 1) {
+            document.getElementById('obN1').onclick = () => { step = 2; draw(); };
+            document.getElementById('obDemo').onclick = () => {
+              state.onboardingCompleted = true; saveState(); closeModal();
+              startWorkout({ mode: 'emom', kind: 'negative', title: '1分お試し体験（EMOMデモ）', reps: 3, sets: 1, interval: 60, isDemo: true, durationMin: 1 });
+            };
+          } else if (step === 2) {
+            document.getElementById('obB2').onclick = () => { step = 1; draw(); };
+            document.getElementById('obN2').onclick = () => { step = 3; draw(); };
+          } else {
+            document.getElementById('obB3').onclick = () => { step = 2; draw(); };
+            document.getElementById('obWm5').onclick = () => { weightKg = Math.max(35, weightKg - 5); draw(); };
+            document.getElementById('obWp5').onclick = () => { weightKg = Math.min(150, weightKg + 5); draw(); };
+            document.querySelectorAll('[data-lvl]').forEach(b => b.onclick = () => { selectedLevel = LEVEL_PRESETS.find(p => p.idx === Number(b.dataset.lvl)) || LEVEL_PRESETS[0]; draw(); });
+            document.querySelectorAll('[data-wg]').forEach(b => b.onclick = () => { weeklyGoal = Number(b.dataset.wg); draw(); });
+            document.getElementById('obFinish').onclick = () => {
+              state.onboardingCompleted = true;
+              state.profile.weightKg = weightKg;
+              state.profile.initialLevel = selectedLevel.idx;
+              state.profile.weeklyGoal = weeklyGoal;
+              state.profile.currentStageIdx = selectedLevel.idx;
+              if (state.maxRecord === 0 && selectedLevel.estMax > 0) state.maxRecord = selectedLevel.estMax;
+              const t = todayStr();
+              state.questTier = getTierKey(state.profile.currentStageIdx);
+              state.dailyQuestIds = pickDailyQuests(t, state.profile.currentStageIdx);
+              saveState();
+              closeModal();
+              showBanner('Stage ' + state.profile.currentStageIdx + ' から開始！（記録開始でトロフィー解放）');
+              render();
+            };
+          }
+        };
+        draw();
+      }
+
+      function openGuideModal() {
+        let tab = 1;
+        const draw = () => {
+          document.getElementById('modalRoot').innerHTML = `
+            <div class="modal-backdrop" id="guideBg">
+              <div class="modal-sheet">
+                <div class="hud-label"><span style="color:var(--cyan);">PRACTICAL GUIDE</span><span>懸垂0回→10分で100回</span></div>
+                <div class="guide-tabs">
+                  <button type="button" class="guide-tab-btn ${tab===1?'active':''}" data-gt="1">① 基本・<br>おすすめ</button>
+                  <button type="button" class="guide-tab-btn ${tab===2?'active':''}" data-gt="2">② 0回・<br>フォーム</button>
+                  <button type="button" class="guide-tab-btn ${tab===3?'active':''}" data-gt="3">③ MAX・<br>フリー・操作</button>
+                  <button type="button" class="guide-tab-btn ${tab===4?'active':''}" data-gt="4">④ 実績・<br>引き継ぎ</button>
+                </div>
+
+                ${tab === 1 ? `
+                  <div class="card" style="padding:11px;margin-bottom:8px;border-color:rgba(16,185,129,0.35);">
+                    <div style="font-size:12.5px;font-weight:800;color:var(--emerald);">● 毎日の基本3ステップ</div>
+                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:5px;line-height:1.6;">
+                      <b>1.</b> ホームの緑のボタン（今日のおすすめ）を押す<br>
+                      <b>2.</b> 待機画面（<b>STANDBY</b>）になったら、バーの前に立って <b>START</b> を押す<br>
+                      <b>3.</b> 音が鳴ったら回数ぶん引き、残りの秒数は休憩。終わったら実際の回数を保存
+                    </div>
+                  </div>
+                  <div class="card" style="padding:11px;margin-bottom:8px;">
+                    <div style="font-size:12.5px;font-weight:800;color:var(--cyan);">● 「今日のおすすめメニュー」とは？</div>
+                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:5px;line-height:1.6;">
+                      ・今のレベルにぴったりのメニューを自動表示します。<br>
+                      ・クリアすると次のステージや細分化段階へ自動昇格し、デイリークエストの難易度も連動して上がります。<br>
+                      ・カード右上の <b>「準備:10s」</b> を押すと、バーの前に立つまでの準備時間を <b>10秒・15秒・5秒・0秒</b> に変更できます。
+                    </div>
+                  </div>
+                ` : ''}
+
+                ${tab === 2 ? `
+                  <div class="card" style="padding:11px;margin-bottom:8px;border-color:rgba(6,182,212,0.35);">
+                    <div style="font-size:12.5px;font-weight:800;color:var(--cyan);">● 懸垂0回からのステップアップ</div>
+                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:5px;line-height:1.6;">
+                      最初は台やジャンプでアゴがバーより上にくる姿勢になり、3〜4秒かけて降ろす<b>「ゆっくり降りる練習（ネガティブ懸垂）」</b>や、<b>「10〜15秒ぶら下がる練習」</b>から安全に始めます。
+                    </div>
+                  </div>
+                  <div class="card" style="padding:11px;margin-bottom:8px;">
+                    <div style="font-size:12.5px;font-weight:800;color:var(--amber);">● 途中で力が尽きて引けなくなったら？</div>
+                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:5px;line-height:1.6;">
+                      目標回数に届かなくても大丈夫です。残りは「ゆっくり降りる練習」に切り替えるか、終了画面の <b>-1 / -5</b> ボタンで実際に引けた回数に直して保存できます。
+                    </div>
+                  </div>
+                  <div class="card" style="padding:11px;margin-bottom:8px;">
+                    <div style="font-size:12.5px;font-weight:800;color:var(--emerald);">● フォームのポイントと休養ペース</div>
+                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:5px;line-height:1.6;">
+                      反動で体を大きく振らず、胸をバーに近づけるイメージで引くと背中に効きます。頻度は<b>週2〜4回・1日おき</b>が目安。ヒジや肩に違和感が出たら無理せず休養してください。
+                    </div>
+                  </div>
+                ` : ''}
+
+                ${tab === 3 ? `
+                  <div class="card" style="padding:11px;margin-bottom:8px;border-color:rgba(16,185,129,0.35);">
+                    <div style="font-size:12.5px;font-weight:800;color:var(--emerald);">● 「MAX一発勝負」の使いどころ</div>
+                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:5px;line-height:1.6;">
+                      調子が良い日や週1回の実力テストに、<b>「休憩なしで連続何回引けるか」</b>の自己ベストを測定するモードです。タイル本体でストップウォッチ計測、<b>「直接入力」</b>を押せば公園などで測った回数をすぐ登録できます。
+                    </div>
+                  </div>
+                  <div class="card" style="padding:11px;margin-bottom:8px;border-color:rgba(6,182,212,0.35);">
+                    <div style="font-size:12.5px;font-weight:800;color:var(--cyan);">● 「フリーEMOM」＆マイプリセット</div>
+                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:5px;line-height:1.6;">
+                      ステージ以外の自由メニュー用です。<b>20〜120秒・1〜30セット・1〜30回</b>を自由に設定でき、よく使う組み合わせは<b>「マイプリセット保存」</b>しておけば次回からワンタップで起動できます（累計回数や総挙上トン数にも加算）。
+                    </div>
+                  </div>
+                  <div class="card" style="padding:11px;margin-bottom:8px;">
+                    <div style="font-size:12.5px;font-weight:800;color:#d8b4fe;">● 覚えておくと便利なボタン</div>
+                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:5px;line-height:1.6;">
+                      ・右上 <b>「+ LOG」</b>：日付指定つきでタイマーを使わずに引いた回数を手入力（連続入力も可）<br>
+                      ・タイマー中 <b>「+1 SET / +3 SETS」</b>：余力がある時にセット数を追い込み延長<br>
+                      ・Stage 7〜10右上 <b>「段階選択 ▾」</b>：高負荷ステージを3段階に細かく刻んで挑戦
+                    </div>
+                  </div>
+                ` : ''}
+
+                ${tab === 4 ? `
+                  <div class="card" style="padding:11px;margin-bottom:8px;border-color:rgba(16,185,129,0.35);">
+                    <div style="font-size:12.5px;font-weight:800;color:var(--emerald);">● 実力者は「飛び級」OK</div>
+                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:5px;line-height:1.6;">
+                      <b>ROADMAP</b> タブから好きなステージに直接挑戦できます。上のステージを実際にクリアすると、それより下のステージとトロフィーもまとめて自動クリアになります。
+                    </div>
+                  </div>
+                  <div class="card" style="padding:11px;margin-bottom:8px;border-color:rgba(139,92,246,0.4);">
+                    <div style="font-size:12.5px;font-weight:800;color:#d8b4fe;">● 全108個のトロフィー</div>
+                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:5px;line-height:1.6;">
+                      通常80種＋隠し条件のシークレット28種を収録。最初の1回を記録した瞬間から解放が始まります。
+                    </div>
+                  </div>
+                  <div class="card" style="padding:11px;margin-bottom:8px;">
+                    <div style="font-size:12.5px;font-weight:800;color:var(--cyan);">● BGM・効果音・データ引き継ぎ</div>
+                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:5px;line-height:1.6;">
+                      上部 <b>「BGM」</b> でOFF/FOCUS/DRIVE、<b>「BEEP」</b> で音切替ができます。スマホ変更やデータ消去に備え、<b>STATS</b> タブの <b>「JSON出力」</b> で保存し、<b>「復元」</b>（ファイル選択または貼付）でいつでも元に戻せます。
+                    </div>
+                  </div>
+                ` : ''}
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+                  <button type="button" class="hud-btn" id="btnReWizard">体重・レベル再設定</button>
+                  <button type="button" class="hud-btn go" id="btnCloseG">閉じる</button>
+                </div>
+              </div>
+            </div>
+          `;
+          document.getElementById('guideBg').onclick = e => { if (e.target.id === 'guideBg') closeModal(); };
+          document.querySelectorAll('[data-gt]').forEach(b => b.onclick = () => { tab = Number(b.dataset.gt); draw(); });
+          document.getElementById('btnCloseG').onclick = closeModal;
+          document.getElementById('btnReWizard').onclick = () => openOnboardingModal(3);
+        };
+        draw();
+      }
+
+      // =========================================================
+      // 10. RENDERERS (HUD / HOME / ROADMAP / STATS / TROPHY)
+      // =========================================================
+      function renderHeroArc(stageIdx, totalReps) {
+        const pct = state.masterCleared ? 100 : Math.min(100, Math.round(((stageIdx + (totalReps > 0 ? 0.5 : 0)) / 11) * 100));
+        const r = 48, half = Math.PI * r, off = half * (1 - pct / 100);
+        return `
+          <div class="arc-wrap">
+            <svg width="120" height="74" viewBox="0 0 120 74">
+              <path d="M 12 64 A 48 48 0 0 1 108 64" fill="none" stroke="#1a2230" stroke-width="9" stroke-linecap="round"/>
+              <path d="M 12 64 A 48 48 0 0 1 108 64" fill="none" stroke="#10b981" stroke-width="9" stroke-linecap="round" stroke-dasharray="${half.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/>
+            </svg>
+            <div class="arc-center"><div class="arc-pct">${pct}%</div><div class="arc-sub">TO 10×10</div></div>
+          </div>
+        `;
+      }
+
+      function renderAthleteSvg(phase, secInSet, repsTarget, interval) {
+        const pullDur = Math.min(interval - 6, Math.max(10, Math.round(repsTarget * 2.5)));
+        const chinUp = phase === 'PULL' && secInSet < pullDur && (secInSet % 2) === 0;
+        const bodyY = chinUp ? -10 : (phase === 'READY' ? -2 : 0);
+        const color = phase === 'PULL' ? '#10b981' : (phase === 'READY' ? '#f59e0b' : (phase === 'STANDBY' ? '#94a3b8' : '#06b6d4'));
+        return `
+          <svg class="athlete-stage" viewBox="0 0 96 56" fill="none">
+            <line x1="12" y1="12" x2="84" y2="12" stroke="${color}" stroke-width="3" stroke-linecap="round"/>
+            <g style="transform:translateY(${bodyY}px);transition:transform 0.3s ease;">
+              <path d="${chinUp?'M34 12 L31 23 L40 25 M62 12 L65 23 L56 25':'M34 12 L38 26 M62 12 L58 26'}" stroke="${color}" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="48" cy="20" r="4" fill="#f8fafc"/>
+              <path d="M41 26 H55 L52 40 H44 Z" fill="${color}"/>
+              <path d="M45 40 L43 52 M51 40 L53 52" stroke="#cbd5e1" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+          </svg>
+        `;
+      }
+
+      function renderActiveHud() {
+        const isMax = session.mode === 'max';
+        const isStandby = !!session.standby;
+        const isPrep = !isMax && !isStandby && session.prepRemaining > 0;
+        const rem = isStandby
+          ? (isMax ? 0 : (session.prepRemaining > 0 ? session.prepRemaining : session.interval))
+          : (isPrep ? session.prepRemaining : (session.interval - session.secInSet));
+        const totalWindow = isPrep ? Math.max(1, state.prepSeconds || 10) : session.interval;
+        const targetReps = getTargetRepsForSet(session, session.currentSet);
+
+        let phase = 'PULL', phaseText = session.kind === 'negative' ? 'SLOW NEGATIVE' : 'PULL', cardCls = '', ringColor = '#10b981';
+        if (isStandby) { phase = 'STANDBY'; phaseText = 'STANDBY · 待機中'; cardCls = 'phase-standby'; }
+        else if (isMax) { phaseText = 'ONE-SHOT MAX'; }
+        else if (isPrep) { phase = 'READY'; phaseText = 'GET READY'; cardCls = 'phase-ready'; ringColor = '#f59e0b'; }
+        else if (rem <= 5) { phase = 'READY'; phaseText = 'NEXT SET READY'; cardCls = 'phase-ready'; ringColor = '#f59e0b'; }
+        else if (session.secInSet >= Math.min(session.interval - 6, Math.max(10, targetReps * 2.5))) { phase = 'REST'; phaseText = 'REST'; cardCls = 'phase-rest'; ringColor = '#06b6d4'; }
+
+        const r = 110, circ = 2 * Math.PI * r;
+        const progress = (isMax || isStandby) ? 1 : Math.max(0, Math.min(1, rem / totalWindow));
+        const dashOffset = circ * (1 - progress);
+        const clock = isMax
+          ? String(Math.floor(session.elapsedMax / 60)).padStart(2,'0') + ':' + String(session.elapsedMax % 60).padStart(2,'0')
+          : String(Math.floor(rem / 60)).padStart(2,'0') + ':' + String(rem % 60).padStart(2,'0');
+
+        return `
+          <div class="hud-screen">
+            <div class="hud-top-meta">
+              <span class="awake-pill ${wakeLockActive?'':'off'}" id="btnWakeBadge">${wakeLockActive?'● AWAKE LOCK':'○ TAP AWAKE'}</span>
+              <span class="mono" style="font-size:11px;color:var(--muted);">${isMax?'TARGET '+(state.maxRecord+1):'SET '+String(session.currentSet).padStart(2,'0')+'/'+String(session.sets).padStart(2,'0')}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:8px;">
+              <div style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${session.title}</div>
+              ${!isMax?'<span class="mono" style="font-size:10px;color:var(--cyan);">計'+getPlannedTotalReps(session)+'回</span>':''}
+            </div>
+            <div class="hud-stage-card ${cardCls}">
+              <div class="phase-chip">${phaseText}</div>
+              <div class="chrono-wrap">
+                <div class="ripple-ring ${(!isMax&&!isStandby&&rem<=3&&rem>0)?'fire':''}" style="border-color:${ringColor};"></div>
+                <svg width="256" height="256" viewBox="0 0 256 256" style="transform:rotate(-90deg);">
+                  <circle cx="128" cy="128" r="${r}" fill="none" stroke="#18202c" stroke-width="10"/>
+                  <circle cx="128" cy="128" r="${r}" fill="none" stroke="${ringColor}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset.toFixed(1)}"/>
+                </svg>
+                <div class="chrono-center">
+                  ${renderAthleteSvg(phase, session.secInSet, targetReps, session.interval)}
+                  <div class="chrono-time">${clock}</div>
+                  <div class="chrono-target">
+                    ${isStandby ? (isMax?'STARTで計測開始':'準備 '+(state.prepSeconds||0)+'s · SET1 '+targetReps+'回') : (isPrep?'SET 1: '+targetReps+'回 待機':'TARGET '+targetReps+' REPS')}
+                  </div>
+                </div>
+              </div>
+              ${isStandby ? `<button type="button" class="hud-btn go" id="btnStartStandby" style="width:100%;height:48px;font-size:14px;">▶ ${isMax?'START MAX TIMER':'START WORKOUT'}</button>` : ''}
+            </div>
+            ${!isMax ? `<div class="hud-extend-bar"><div class="mono" style="font-size:9.5px;font-weight:800;color:var(--cyan);">EXTEND</div><button type="button" class="extend-btn" id="btnExtend1">+1 SET</button><button type="button" class="extend-btn" id="btnExtend3">+3 SETS</button></div>` : ''}
+            <div class="hud-controls">
+              <button type="button" class="hud-btn home-exit" id="btnHudHome">HOME</button>
+              <button type="button" class="hud-btn" id="btnPause" ${isStandby?'disabled':''}>${session.paused?'RESUME':'PAUSE'}</button>
+              <button type="button" class="hud-btn warn" id="btnReset">RESET</button>
+              <button type="button" class="hud-btn stop" id="btnStop">FINISH</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderHome() {
+        const totalReps = getTotalReps(), totalDays = getTotalDays(), liftedKg = getTotalLiftedKg(), today = getTodayStats();
+        const curIdx = Math.min(MASTER_STAGE_ID, state.profile.currentStageIdx || 0);
+        const stgObj = ROADMAP_STAGES[curIdx] || ROADMAP_STAGES[0];
+        const nextSub = getNextRecommendedSubStep(stgObj);
+        const quote = getDailyQuote();
+        const activeQuests = state.dailyQuestIds.map(id => QUEST_POOL.find(q => q.id === id)).filter(Boolean);
+        const clearedQ = activeQuests.filter(q => (today[q.metric] || 0) >= q.target).length;
+        const presetCnt = (state.customPresets || []).length;
+
+        return `
+          <div class="quote-ticker" id="btnQuoteTelop">
+            <span class="quote-badge">QUOTE</span>
+            <div class="ticker-viewport"><div class="ticker-track">
+              <span class="ticker-item">「${quote.text}」<span>— ${quote.source}</span></span>
+              <span class="ticker-item" aria-hidden="true">「${quote.text}」<span>— ${quote.source}</span></span>
+            </div></div>
+          </div>
+          ${quoteExpanded ? `<div class="card" style="padding:10px;font-size:12px;">「${quote.text}」— <b>${quote.source}</b></div>` : ''}
+
+          <section class="card">
+            <div class="hud-label"><span>TELEMETRY · ${state.profile.weightKg}kg</span><button type="button" id="btnHomeEditProfile" style="background:none;border:none;color:var(--cyan);font-family:var(--mono);font-size:10px;cursor:pointer;">設定 ▾</button></div>
+            <div class="hero-grid">
+              ${renderHeroArc(curIdx, totalReps)}
+              <div>
+                <div class="hero-reps">${totalReps.toLocaleString()}<small>REPS</small></div>
+                <div class="hero-meta"><span>稼働 <b>${totalDays}日</b></span><span>総挙上 <b>${(liftedKg/1000).toFixed(2)}t</b></span></div>
+                <div class="mass-chip">${getMassComparisonLabel(liftedKg)}</div>
+              </div>
+            </div>
+            <div class="telemetry-strip">
+              <div class="t-badge"><div class="t-badge-k">MAX 1-SET</div><div class="t-badge-v">${state.maxRecord}回</div><div class="t-badge-s">自己ベスト</div></div>
+              <div class="t-badge"><div class="t-badge-k">STAGE</div><div class="t-badge-v" style="color:var(--cyan);">${curIdx}/10</div><div class="t-badge-s">${stgObj.short}</div></div>
+              <div class="t-badge"><div class="t-badge-k">TODAY</div><div class="t-badge-v" style="color:var(--emerald);">${today.repsToday}回</div><div class="t-badge-s">${today.sessionsToday}件</div></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="hud-label"><span style="color:var(--emerald);">NEXT · ${stgObj.tier}</span><button type="button" id="btnPrepCycle" style="background:none;border:none;color:var(--muted);font-family:var(--mono);font-size:10px;cursor:pointer;">準備:${state.prepSeconds}s ▾</button></div>
+            <div style="font-size:15px;font-weight:800;margin-top:5px;">${nextSub ? nextSub.title : stgObj.name}</div>
+            <div style="font-size:12px;color:var(--cyan);margin-top:2px;">${nextSub ? nextSub.spec : stgObj.spec}</div>
+            <button type="button" class="btn-primary" id="btnStartStageOrder">START STAGE ${curIdx}（STANDBY）</button>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px;">
+              <button type="button" class="mini-link" id="btnDemoStart">⚡ 1分お試し体験</button>
+              <button type="button" class="mini-link" id="btnShareStats">📋 戦績コピー</button>
+            </div>
+          </section>
+
+          <section class="card" id="btnGoRoadmap" style="cursor:pointer;">
+            <div class="hud-label"><span>ROADMAP (0–10)</span><span style="color:var(--cyan);">全11段階 ›</span></div>
+            <div class="roadmap-track-11">
+              ${ROADMAP_STAGES.map(s => {
+                const done = isStageCleared(state, s.id), cur = s.id === curIdx && !state.masterCleared;
+                const cls = cur ? 'current' : (done ? 'done' : '');
+                return '<div class="rm-node ' + cls + '"><div class="rm-dot ' + cls + '"></div><span class="rm-lbl">' + s.id + '</span></div>';
+              }).join('')}
+            </div>
+          </section>
+
+          <section class="shortcut-grid">
+            <button type="button" class="tactical-tile" id="btnTileMax"><div class="tile-tag">ONE-SHOT</div><div class="tile-title">MAX一発勝負</div><div class="tile-sub">ベスト ${state.maxRecord}回</div><span class="tile-inline-link" id="btnDirectMaxInput">直接入力</span></button>
+            <button type="button" class="tactical-tile cyan" id="btnTileFree"><div class="tile-tag">CUSTOM${presetCnt > 0 ? ' · ' + presetCnt + ' PRESETS' : ''}</div><div class="tile-title">フリーEMOM</div><div class="tile-sub">自由設定＆プリセット</div></button>
+          </section>
+
+          <section class="card">
+            <div class="hud-label"><span>DAILY QUESTS</span><span class="mono" style="color:var(--amber);">${clearedQ}/${activeQuests.length}</span></div>
+            <div style="display:flex;flex-direction:column;gap:7px;margin-top:8px;">
+              ${activeQuests.map(q => {
+                const cur = Math.min(q.target, today[q.metric] || 0), done = cur >= q.target;
+                return `<div style="display:flex;justify-content:space-between;padding:8px 10px;border-radius:10px;background:rgba(7,9,11,0.65);border:1px solid ${done?'rgba(16,185,129,0.45)':'var(--border)'};"><span style="font-size:12px;font-weight:700;color:${done?'var(--emerald)':'#fff'};">${done?'✓ ':''}${q.title}</span><span class="mono" style="font-size:11px;color:var(--muted);">${cur}/${q.target}</span></div>`;
+              }).join('')}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderRoadmapTab() {
+        const curIdx = Math.min(MASTER_STAGE_ID, state.profile.currentStageIdx || 0);
+        const clearedCount = ROADMAP_STAGES.filter(s => isStageCleared(state, s.id)).length;
+        const presetCnt = (state.customPresets || []).length;
+        return `
+          <section class="card">
+            <div class="hud-label"><span>ROADMAP PROGRESS</span><span class="mono" style="color:var(--emerald);">${clearedCount}/${ROADMAP_STAGES.length} CLEARED</span></div>
+            <button type="button" class="btn-primary" id="btnOpenFreeBuilder" style="margin-top:8px;height:40px;">+ フリーEMOM / マイプリセット${presetCnt > 0 ? '（' + presetCnt + '）' : ''}</button>
+          </section>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${ROADMAP_STAGES.map(s => {
+              const done = isStageCleared(state, s.id), skipOnly = isStageSkipOnly(state, s.id), cur = s.id === curIdx && !state.masterCleared;
+              const hasSubs = Array.isArray(s.subSteps) && s.subSteps.length > 0;
+              const subDoneCnt = hasSubs ? s.subSteps.filter(sub => isSubStepCleared(state, sub.subId)).length : 0;
+              const expanded = hasSubs && expandedRoadmapStageId === s.id;
+              return `
+                <div class="stage-card-wrap ${cur?'recommended':(done?'cleared':'')}">
+                  <div class="menu-item" data-run-stage="${s.id}">
+                    <div style="min-width:0;flex:1;">
+                      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">
+                        <div>
+                          <span class="badge-tag ${s.kind==='negative'?'cyan':''}">${s.code}</span>
+                          ${done ? `<span class="badge-tag">${skipOnly ? '✓ SKIP CLEARED' : '✓ CLEARED'}</span>` : ''}
+                          ${cur ? '<span class="badge-tag amber">CURRENT</span>' : ''}
+                          ${hasSubs ? `<span class="badge-tag purple">${subDoneCnt}/${s.subSteps.length}</span>` : ''}
+                        </div>
+                        ${hasSubs ? `<button type="button" class="accordion-top-btn" data-toggle-stage="${s.id}">段階選択 ${expanded?'▴':'▾'}</button>` : ''}
+                      </div>
+                      <div style="font-size:13px;font-weight:800;">${s.name}</div>
+                      <div style="font-size:11.5px;color:var(--cyan);margin-top:2px;">${s.spec}</div>
+                      <div style="font-size:10.5px;color:var(--muted);margin-top:3px;">${s.desc}</div>
+                    </div>
+                    <button type="button" class="start-sm" data-run-stage="${s.id}">START</button>
+                  </div>
+                  ${expanded ? `
+                    <div class="substep-drawer">
+                      ${s.subSteps.map(sub => {
+                        const subDone = isSubStepCleared(state, sub.subId);
+                        return `<div class="substep-row ${subDone?'done':''}"><div><div style="font-size:11.5px;font-weight:800;color:${subDone?'var(--emerald)':'#fff'};">${subDone?'✓ ':''}${sub.title}</div><div style="font-size:10px;color:var(--muted);">${sub.spec}</div></div><button type="button" class="start-sm" data-run-substep="${sub.subId}">START</button></div>`;
+                      }).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderLog() {
+        const totalReps = getTotalReps(), totalDays = getTotalDays();
+        const months = {};
+        if (state.importedBaseline && state.importedBaseline.months) state.importedBaseline.months.forEach(m => { months[m.key] = { key: m.key, baseReps: Number(m.reps)||0, baseDays: Number(m.days)||0, extra: [] }; });
+        (state.logs || []).forEach(l => { const ym = l.date.slice(0,7); if (!months[ym]) months[ym] = { key: ym, baseReps: 0, baseDays: 0, extra: [] }; months[ym].extra.push(l); });
+        const list = Object.values(months).sort((a,b) => b.key.localeCompare(a.key));
+        return `
+          <section class="card">
+            <div class="hud-label"><span>STATS &amp; BACKUP</span><span class="mono">${totalReps.toLocaleString()}回 / ${totalDays}日</span></div>
+            <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">
+              <button type="button" class="chip" id="btnUndoLog">直前取消</button>
+              <button type="button" class="chip" id="btnExportJson">JSON出力</button>
+              <button type="button" class="chip" id="btnImportJson">復元</button>
+              <button type="button" class="chip" id="btnShareLog">戦績コピー</button>
+            </div>
+          </section>
+          ${list.length === 0 ? `<div class="card" style="text-align:center;color:var(--muted);font-size:12px;">まだ記録がありません</div>` : list.map(m => {
+            const er = m.extra.reduce((a,b)=>a+b.reps,0), ed = new Set(m.extra.map(l=>l.date)).size;
+            return `<div class="month-row" data-month="${m.key}"><div><div style="font-size:14px;font-weight:800;">${m.key}</div><div style="font-size:10px;color:var(--emerald);">${m.extra.length}件</div></div><div class="mono" style="font-weight:800;">${(m.baseReps+er).toLocaleString()}回 · ${m.baseDays+ed}日 ›</div></div>`;
+          }).join('')}
+          <div style="text-align:right;"><button type="button" class="chip" id="btnFactoryReset" style="color:#fb7185;border-color:rgba(244,63,94,0.3);font-size:10px;">全データを初期化（ゼロに戻す）</button></div>
+        `;
+      }
+
+      function renderTrophy() {
+        const set = new Set(state.unlockedTrophies || []);
+        const secTotal = TROPHIES.filter(t => t.secret).length, secUn = TROPHIES.filter(t => t.secret && set.has(t.id)).length;
+        const filtered = TROPHIES.filter(t => trophyFilter==='UNLOCKED'?set.has(t.id):trophyFilter==='LOCKED'?!set.has(t.id):trophyFilter==='SECRET'?t.secret:true);
+        return `
+          <section class="card">
+            <div class="hud-label"><span>TROPHIES</span><span class="mono" style="color:var(--emerald);">${set.size}/${TROPHIES.length}（SECRET ${secUn}/${secTotal}）</span></div>
+            <div class="filter-scroll" style="margin:10px 0;">
+              <button type="button" class="chip ${trophyFilter==='ALL'?'active':''}" data-tf="ALL">ALL</button>
+              <button type="button" class="chip ${trophyFilter==='UNLOCKED'?'active':''}" data-tf="UNLOCKED">UNLOCKED</button>
+              <button type="button" class="chip ${trophyFilter==='LOCKED'?'active':''}" data-tf="LOCKED">LOCKED</button>
+              <button type="button" class="chip ${trophyFilter==='SECRET'?'secret-active':''}" data-tf="SECRET">★ SECRET</button>
+            </div>
+            <div class="trophy-grid">
+              ${filtered.map(t => {
+                const un = set.has(t.id), secLock = t.secret && !un;
+                return `<div class="trophy-card ${secLock?'secret-locked':(t.secret?'secret-unlocked':(un?'unlocked':''))}"><div class="mono" style="font-size:8.5px;font-weight:800;color:${t.secret?'#c084fc':(un?'var(--emerald)':'var(--dim)')};">${secLock?'★ SECRET · ？？？':(t.secret?'★ SECRET':(un?'★ UNLOCKED':'LOCKED'))}</div><div style="font-size:11.5px;font-weight:800;margin:3px 0;">${secLock?'？？？':t.title}</div><div style="font-size:10px;color:var(--muted);">${secLock?'隠し条件を達成すると解放':t.desc}</div></div>`;
+              }).join('')}
+            </div>
+          </section>
+        `;
+      }
+
+      // =========================================================
+      // 11. MANUAL LOG (WITH DATE PICKER), FREE EMOM & JSON BACKUP
+      // =========================================================
+      function openManualLogModal() {
+        let reps = 10, sets = 1, kind = state.profile.currentStageIdx <= 1 ? 'negative' : 'strict', date = todayStr();
+        const save = (keep) => {
+          const validDate = /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : todayStr();
+          recordLog({ title: '手打ち記録: ' + reps + '回', reps, sets, strict: kind === 'strict', kind, completed: false, date: validDate, isQuick: true });
+          if (keep) { render(); draw(); } else { closeModal(); render(); }
+        };
+        const draw = () => {
+          document.getElementById('modalRoot').innerHTML = `
+            <div class="modal-backdrop" id="mlBg"><div class="modal-sheet">
+              <div class="hud-label"><span>MANUAL LOG</span><span class="mono">DEFAULT 10</span></div>
+              <div class="form-row" style="margin-top:10px;margin-bottom:6px;">
+                <label>記録日（過去日のまとめ入力も可）</label>
+                <input type="date" class="input-box" id="mlDate" value="${date}" max="${todayStr()}" />
+              </div>
+              <div class="stepper" style="margin:10px 0;"><button type="button" class="step-btn" id="mlM">-1</button><input type="number" class="input-box" id="mlInp" value="${reps}" style="text-align:center;font-size:20px;font-weight:800;"/><button type="button" class="step-btn" id="mlP">+1</button></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;">
+                <button type="button" class="cond-pill ${kind==='strict'?'active':''}" id="mlStrict">ストリクト</button>
+                <button type="button" class="cond-pill ${kind==='negative'?'active':''}" id="mlNeg">ネガティブ</button>
+              </div>
+              <button type="button" class="btn-primary" id="mlSave">記録して閉じる（+${reps}回）</button>
+              <button type="button" class="mini-link" id="mlNext" style="width:100%;margin-top:8px;padding:10px;color:var(--cyan);">＋ 記録して続けて入力</button>
+              <button type="button" class="mini-link" id="mlClose" style="width:100%;margin-top:7px;padding:9px;">閉じる</button>
+            </div></div>
+          `;
+          document.getElementById('mlBg').onclick = e => { if (e.target.id === 'mlBg') closeModal(); };
+          document.getElementById('mlClose').onclick = closeModal;
+          document.getElementById('mlDate').onchange = e => { if (e.target.value) date = e.target.value; };
+          document.getElementById('mlM').onclick = () => { reps = Math.max(1, reps - 1); draw(); };
+          document.getElementById('mlP').onclick = () => { reps += 1; draw(); };
+          document.getElementById('mlStrict').onclick = () => { kind = 'strict'; draw(); };
+          document.getElementById('mlNeg').onclick = () => { kind = 'negative'; draw(); };
+          document.getElementById('mlInp').onchange = e => { reps = Math.max(1, Number(e.target.value) || 1); draw(); };
+          document.getElementById('mlSave').onclick = () => save(false);
+          document.getElementById('mlNext').onclick = () => save(true);
+        };
+        draw();
+      }
+
+      function openFreeEmomModal() {
+        let interval = 60, sets = 10, reps = 5, presetName = '';
+        const draw = () => {
+          const presets = state.customPresets || [];
+          const autoTitle = reps + '回×' + sets + 'セット (' + interval + 's)';
+          document.getElementById('modalRoot').innerHTML = `
+            <div class="modal-backdrop" id="freeBg"><div class="modal-sheet">
+              <div class="hud-label"><span>FREE EMOM &amp; PRESETS</span><span>計 ${reps * sets}回</span></div>
+
+              ${presets.length > 0 ? `
+                <div style="margin-top:10px;">
+                  <div class="hud-label" style="margin-bottom:6px;"><span style="color:var(--cyan);">MY PRESETS（マイプリセット）</span><span class="mono">${presets.length}件</span></div>
+                  <div style="display:flex;flex-direction:column;gap:6px;max-height:165px;overflow-y:auto;">
+                    ${presets.map(p => `
+                      <div class="substep-row">
+                        <div style="min-width:0;flex:1;">
+                          <div style="font-size:12px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.name}</div>
+                          <div class="mono" style="font-size:10px;color:var(--cyan);">${p.reps}回 × ${p.sets}セット · ${p.interval}秒間隔（計${p.reps * p.sets}回）</div>
+                        </div>
+                        <div style="display:flex;gap:5px;flex-shrink:0;">
+                          <button type="button" class="start-sm" data-run-preset="${p.id}">START</button>
+                          <button type="button" class="del-sm" data-del-preset="${p.id}">削除</button>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              <div class="form-row" style="margin-top:11px;">
+                <label>インターバル秒数（20〜120秒）</label>
+                <div class="stepper"><button type="button" class="step-btn" id="fSM">-5</button><div class="mono" style="flex:1;text-align:center;font-size:16px;font-weight:800;">${interval}s</div><button type="button" class="step-btn" id="fSP">+5</button></div>
+              </div>
+              <div class="form-row">
+                <label>セット数（1〜30セット）</label>
+                <div class="stepper"><button type="button" class="step-btn" id="fSetM">-</button><div class="mono" style="flex:1;text-align:center;font-size:16px;font-weight:800;">${sets}</div><button type="button" class="step-btn" id="fSetP">+</button></div>
+              </div>
+              <div class="form-row">
+                <label>1セット回数（1〜30回）</label>
+                <div class="stepper"><button type="button" class="step-btn" id="fRM">-</button><div class="mono" style="flex:1;text-align:center;font-size:16px;font-weight:800;">${reps}</div><button type="button" class="step-btn" id="fRP">+</button></div>
+              </div>
+
+              <div class="form-row" style="margin-bottom:8px;">
+                <label>マイプリセット名（空欄なら「${autoTitle}」で保存）</label>
+                <input type="text" class="input-box" id="fPresetName" value="${presetName}" placeholder="例: 45秒スピード練習 / 朝サクッと3セット" style="font-family:var(--sans);font-size:12.5px;" />
+              </div>
+
+              <button type="button" class="btn-primary" id="fRun">STANDBY画面へ起動（${autoTitle}）</button>
+              <button type="button" class="mini-link" id="fSavePreset" style="width:100%;margin-top:8px;padding:10px;color:var(--cyan);border-color:rgba(6,182,212,0.45);">＋ この設定をマイプリセット保存</button>
+              <button type="button" class="mini-link" id="fClose" style="width:100%;margin-top:7px;padding:9px;">閉じる</button>
+            </div></div>
+          `;
+          document.getElementById('freeBg').onclick = e => { if (e.target.id === 'freeBg') closeModal(); };
+          document.getElementById('fClose').onclick = closeModal;
+          document.getElementById('fPresetName').oninput = e => { presetName = e.target.value; };
+          document.getElementById('fSM').onclick = () => { interval = Math.max(20, interval - 5); draw(); };
+          document.getElementById('fSP').onclick = () => { interval = Math.min(120, interval + 5); draw(); };
+          document.getElementById('fSetM').onclick = () => { sets = Math.max(1, sets - 1); draw(); };
+          document.getElementById('fSetP').onclick = () => { sets = Math.min(30, sets + 1); draw(); };
+          document.getElementById('fRM').onclick = () => { reps = Math.max(1, reps - 1); draw(); };
+          document.getElementById('fRP').onclick = () => { reps = Math.min(30, reps + 1); draw(); };
+
+          document.getElementById('fSavePreset').onclick = () => {
+            const finalName = (presetName || '').trim() || autoTitle;
+            state.customPresets.unshift({
+              id: 'cp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+              name: finalName,
+              reps,
+              sets,
+              interval,
+              kind: 'strict',
+              vest: false
+            });
+            presetName = '';
+            checkTrophyUnlocks();
+            saveState();
+            showBanner('マイプリセット保存: ' + finalName);
+            render();
+            draw();
+          };
+
+          document.querySelectorAll('[data-run-preset]').forEach(b => b.onclick = () => {
+            const p = (state.customPresets || []).find(x => x.id === b.dataset.runPreset);
+            if (!p) return;
+            closeModal();
+            startWorkout({ mode: 'emom', title: 'PRESET: ' + p.name, reps: p.reps, sets: p.sets, interval: p.interval, isFree: true });
           });
-          added += 1;
+
+          document.querySelectorAll('[data-del-preset]').forEach(b => b.onclick = () => {
+            const p = (state.customPresets || []).find(x => x.id === b.dataset.delPreset);
+            if (!p) return;
+            openDeleteConfirmModal({
+              title: 'マイプリセットを削除しますか？',
+              message: '「' + p.name + '」を削除します。',
+              confirmLabel: '削除する',
+              onConfirm: () => {
+                state.customPresets = (state.customPresets || []).filter(x => x.id !== p.id);
+                saveState();
+                showBanner('プリセットを削除しました');
+                render();
+                openFreeEmomModal();
+              },
+              onCancel: () => openFreeEmomModal()
+            });
+          });
+
+          document.getElementById('fRun').onclick = () => {
+            closeModal();
+            startWorkout({ mode: 'emom', title: 'FREE: ' + autoTitle, reps, sets, interval, isFree: true });
+          };
+        };
+        draw();
+      }
+
+      function openMonthDetailModal(monthKey) {
+        const logs = state.logs.filter(l => l.date.startsWith(monthKey));
+        document.getElementById('modalRoot').innerHTML = `
+          <div class="modal-backdrop" id="mdBg"><div class="modal-sheet">
+            <div class="hud-label"><span>${monthKey}</span><span>${logs.length}件</span></div>
+            <div style="margin-top:10px;display:flex;flex-direction:column;gap:6px;">
+              ${logs.map(l => `<div class="substep-row"><div><div style="font-size:12px;font-weight:700;">${l.title}</div><div style="font-size:10px;color:var(--muted);">${l.date} ${l.time} · +${l.reps}回</div></div><button type="button" class="chip" data-dl="${l.id}" style="color:#fb7185;">削除</button></div>`).join('')}
+            </div>
+            <button type="button" class="mini-link" id="mdClose" style="width:100%;margin-top:10px;padding:10px;">閉じる</button>
+          </div></div>
+        `;
+        document.getElementById('mdBg').onclick = e => { if (e.target.id === 'mdBg') closeModal(); };
+        document.getElementById('mdClose').onclick = closeModal;
+        document.querySelectorAll('[data-dl]').forEach(b => b.onclick = () => {
+          const item = state.logs.find(x => x.id === b.dataset.dl); if (!item) return;
+          openDeleteConfirmModal({
+            title: '記録を削除しますか？', message: item.title + '（+' + item.reps + '回）を削除します。', confirmLabel: '削除する',
+            onConfirm: () => { state.logs = state.logs.filter(x => x.id !== item.id); saveState(); render(); openMonthDetailModal(monthKey); },
+            onCancel: () => openMonthDetailModal(monthKey)
+          });
         });
-        state.logs.sort((a,b) => (b.date + ' ' + b.time).localeCompare(a.date + ' ' + a.time));
-        state.maxRecord = Math.max(state.maxRecord || 0, maxSingle);
-        const evalRes = evaluateStageFromEmomSessions(sessions);
-        state.clearedStages = []; state.clearedSubSteps = []; state.masterCleared = evalRes.masterCleared;
-        if (evalRes.highestClearedStage >= 0) markStagesClearedUpTo(evalRes.highestClearedStage);
-        evalRes.clearedSubSteps.forEach(subId => { if (!state.clearedSubSteps.includes(subId)) state.clearedSubSteps.push(subId); });
-        const nextStage = evalRes.masterCleared ? MASTER_STAGE_ID : Math.min(MASTER_STAGE_ID, Math.max(0, evalRes.highestClearedStage + 1));
-        state.profile.currentStageIdx = nextStage;
-        expandedRoadmapStageId = nextStage >= 7 ? nextStage : null;
-        state.onboardingCompleted = true;
-        state.unlockedTrophies = [];
-        checkTrophyUnlocks();
-        saveState();
-        showBanner('PullUpTracker ' + added + '件取込 · STAGE ' + nextStage + ' 挑戦中 · MAX ' + state.maxRecord + '回');
-        return true;
       }
 
       function applyImportedJson(raw) {
         try {
           const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.entries) && importPullUpTrackerEntries(parsed)) { closeModal(); render(); return; }
+
+          // 1. External PullUpTracker-style JSON ({ entries: [ { id, isSoftDeleted, reps, timestamp, workoutType } ] })
+          if (parsed && Array.isArray(parsed.entries)) {
+            const validEntries = parsed.entries.filter(e => e && e.isSoftDeleted !== true && Number(e.reps) > 0);
+            if (!validEntries.length) {
+              showBanner('有効な記録が見つかりませんでした');
+              return;
+            }
+
+            const existingIds = new Set((state.logs || []).map(l => l.id));
+            let addedCount = 0;
+            let inferredMax = state.maxRecord || 0;
+            const daySets = {};
+
+            validEntries.forEach(entry => {
+              const reps = Math.round(Number(entry.reps) || 0);
+              if (reps <= 0) return;
+
+              const dt = entry.timestamp ? new Date(entry.timestamp) : new Date();
+              const validDt = isNaN(dt.getTime()) ? new Date() : dt;
+              const dateKey = dateToKey(validDt);
+              const timeStr = String(validDt.getHours()).padStart(2, '0') + ':' + String(validDt.getMinutes()).padStart(2, '0');
+              const isNeg = String(entry.workoutType || '').toLowerCase().includes('neg');
+              const logId = entry.id ? 'imp-' + String(entry.id) : 'imp-' + validDt.getTime() + '-' + Math.random().toString(36).slice(2, 6);
+
+              if (!daySets[dateKey]) daySets[dateKey] = [];
+              daySets[dateKey].push(reps);
+
+              // Exclude obvious bulk-day manual logs (>= 50 reps in one entry) when inferring single-set continuous MAX
+              if (!isNeg && reps < 50 && reps > inferredMax) {
+                inferredMax = reps;
+              }
+
+              if (!existingIds.has(logId)) {
+                existingIds.add(logId);
+                state.logs.push({
+                  id: logId,
+                  date: dateKey,
+                  time: timeStr,
+                  title: (isNeg ? 'インポート(ネガティブ): ' : 'インポート記録: ') + reps + '回',
+                  reps,
+                  sets: 1,
+                  interval: 60,
+                  vest: false,
+                  strict: !isNeg,
+                  kind: isNeg ? 'negative' : 'strict',
+                  completed: false,
+                  durationMin: 1,
+                  isMaxChallenge: false,
+                  isQuick: true,
+                  isFree: false,
+                  stageId: null,
+                  subStepId: null
+                });
+                addedCount += 1;
+              }
+            });
+
+            // Sort newest-first by date + time
+            state.logs.sort((a, b) => ((b.date || '') + ' ' + (b.time || '')).localeCompare((a.date || '') + ' ' + (a.time || '')));
+
+            // Infer highest cleared EMOM stage from daily set patterns
+            let highestCleared = -1;
+            Object.values(daySets).forEach(arr => {
+              const cnt = arr.length;
+              const ge10 = arr.filter(r => r >= 10).length;
+              const ge9 = arr.filter(r => r >= 9).length;
+              const ge8 = arr.filter(r => r >= 8).length;
+              const ge7 = arr.filter(r => r >= 7).length;
+              const ge6 = arr.filter(r => r >= 6).length;
+              const ge4 = arr.filter(r => r >= 4).length;
+              const ge3 = arr.filter(r => r >= 3).length;
+              const ge2 = arr.filter(r => r >= 2).length;
+              const ge1 = arr.filter(r => r >= 1).length;
+
+              if (ge10 >= 10) highestCleared = Math.max(highestCleared, 10);
+              else if (ge9 >= 10) highestCleared = Math.max(highestCleared, 9);
+              else if (ge8 >= 10) highestCleared = Math.max(highestCleared, 8);
+              else if (ge7 >= 10) highestCleared = Math.max(highestCleared, 7);
+              else if (ge6 >= 10) highestCleared = Math.max(highestCleared, 6);
+              else if (ge4 >= 10) highestCleared = Math.max(highestCleared, 5);
+              else if (ge3 >= 8) highestCleared = Math.max(highestCleared, 4);
+              else if (ge3 >= 7) highestCleared = Math.max(highestCleared, 3);
+              else if (ge2 >= 7) highestCleared = Math.max(highestCleared, 2);
+              else if (ge1 >= 6) highestCleared = Math.max(highestCleared, 1);
+              else if (cnt >= 5) highestCleared = Math.max(highestCleared, 0);
+            });
+
+            if (inferredMax > state.maxRecord) state.maxRecord = inferredMax;
+            if (highestCleared >= 0) {
+              markStagesClearedUpTo(highestCleared);
+              if (highestCleared >= MASTER_STAGE_ID) {
+                state.profile.currentStageIdx = MASTER_STAGE_ID;
+                state.masterCleared = true;
+              } else if (highestCleared + 1 > (state.profile.currentStageIdx || 0)) {
+                state.profile.currentStageIdx = highestCleared + 1;
+              }
+            }
+
+            state.onboardingCompleted = true;
+            const t = todayStr();
+            state.questTier = getTierKey(state.profile.currentStageIdx);
+            state.dailyQuestIds = pickDailyQuests(t, state.profile.currentStageIdx);
+
+            const newly = checkTrophyUnlocks();
+            saveState();
+            closeModal();
+            showBanner(
+              addedCount > 0
+                ? addedCount + '件インポート完了（累計' + getTotalReps().toLocaleString() + '回' + (newly > 0 ? ' · トロフィー' + newly + '個解放！' : '') + '）'
+                : 'すべて取り込み済みです（重複スキップ · 累計' + getTotalReps().toLocaleString() + '回）'
+            );
+            render();
+            return;
+          }
+
+          // 2. IRON EMOM native backup or legacy { currentStage, logs } format
           const next = defaultState();
-          state = Object.assign(next, parsed);
-          state.onboardingCompleted = true;
-          checkTrophyUnlocks(); saveState(); closeModal(); render();
+          if (typeof parsed.currentStage === 'number' && !parsed.profile && Array.isArray(parsed.logs)) {
+            next.onboardingCompleted = true;
+            next.maxRecord = Math.max(0, Number(parsed.maxRecord) || 0);
+            next.logs = parsed.logs;
+            next.profile.currentStageIdx = Math.min(MASTER_STAGE_ID, Math.max(0, Number(parsed.currentStage) || 0));
+            next.masterCleared = !!parsed.finalCleared;
+            state = next;
+            if (state.profile.currentStageIdx > 0) markStagesClearedUpTo(state.profile.currentStageIdx - 1);
+          } else {
+            state = Object.assign(next, parsed);
+            state.profile = Object.assign(next.profile, parsed.profile || {});
+            state.importedBaseline = Object.assign(next.importedBaseline, parsed.importedBaseline || {});
+            if (!Array.isArray(state.logs)) state.logs = [];
+            if (!Array.isArray(state.clearedStages)) state.clearedStages = [];
+            if (!Array.isArray(state.clearedSubSteps)) state.clearedSubSteps = [];
+            if (!Array.isArray(state.customPresets)) state.customPresets = [];
+            if (!Array.isArray(state.unlockedTrophies)) state.unlockedTrophies = [];
+            state.onboardingCompleted = true;
+          }
+          const newly = checkTrophyUnlocks();
+          saveState();
+          closeModal();
+          showBanner('復元完了（' + getTotalReps().toLocaleString() + '回' + (newly > 0 ? ' · トロフィー' + newly + '個解放！' : '') + '）');
+          render();
         } catch (e) { showBanner('JSON形式エラー'); }
       }
 
@@ -620,7 +2977,12 @@
         document.getElementById('modalRoot').innerHTML = `
           <div class="modal-backdrop" id="jbBg"><div class="modal-sheet">
             <div class="hud-label"><span>JSON BACKUP</span><span>${isImport?'IMPORT':'EXPORT'}</span></div>
-            ${isImport ? `<div style="margin-top:10px;"><label class="mini-link" style="display:block;padding:10px;color:var(--cyan);border-color:rgba(6,182,212,0.45);">📁 JSONファイルを選択して復元<input type="file" id="jbFile" accept=".json,application/json" style="display:none;"/></label></div>` : ''}
+            ${isImport ? `
+              <p style="margin:8px 0 0;font-size:11px;color:var(--muted);line-height:1.45;">
+                本アプリのバックアップJSONおよび外部トラッカー（<b>PullUpTracker</b> の <span class="mono">entries</span> 形式）の両方をファイル選択または貼り付けで復元できます。
+              </p>
+              <div style="margin-top:8px;"><label class="mini-link" style="display:block;padding:10px;color:var(--cyan);border-color:rgba(6,182,212,0.45);">📁 JSONファイルを選択して復元<input type="file" id="jbFile" accept=".json,application/json" style="display:none;"/></label></div>
+            ` : ''}
             <textarea id="jbArea" class="input-box" style="height:130px;margin-top:10px;padding:10px;font-size:11px;" ${isImport?'placeholder="ここにJSONを貼り付けることもできます"':'readonly'}>${isImport?'':jsonStr}</textarea>
             <button type="button" class="btn-primary" id="jbAct">${isImport?'貼り付けたJSONを復元':'コピー'}</button>
             <button type="button" class="mini-link" id="jbClose" style="width:100%;margin-top:8px;padding:10px;">閉じる</button>
@@ -630,7 +2992,8 @@
         document.getElementById('jbClose').onclick = closeModal;
         if (isImport) {
           document.getElementById('jbFile').onchange = e => {
-            const file = e.target.files && e.target.files[0]; if (!file) return;
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
             const reader = new FileReader();
             reader.onload = ev => applyImportedJson(String(ev.target.result || ''));
             reader.readAsText(file);
@@ -642,60 +3005,116 @@
         };
       }
 
-      let currentTab = 'home', session = null, timerHandle = null;
+      // =========================================================
+      // 12. MAIN RENDER & INIT
+      // =========================================================
       function render() {
         const curIdx = Math.min(MASTER_STAGE_ID, state.profile.currentStageIdx || 0);
-        document.getElementById('topStageTag').textContent = 'STAGE ' + curIdx + '/10 · ' + getTotalReps().toLocaleString() + ' REPS';
+        const topTag = document.getElementById('topStageTag');
+        if (topTag) topTag.textContent = session ? (session.standby ? 'HUD · STANDBY' : 'HUD · ACTIVE') : 'STAGE ' + curIdx + '/10 · ' + getTotalReps().toLocaleString() + ' REPS';
+        const bgmBtn = document.getElementById('btnBgmToggle');
+        if (bgmBtn) { bgmBtn.textContent = 'BGM:' + state.bgmMode.toUpperCase(); bgmBtn.classList.toggle('bgm-on', state.bgmMode !== 'off'); }
+        const sfxBtn = document.getElementById('btnSoundToggle');
+        if (sfxBtn) { sfxBtn.textContent = state.sfxMode.toUpperCase(); sfxBtn.classList.toggle('muted', state.sfxMode === 'mute'); }
+
+        const nav = document.getElementById('bottomNav'), main = document.getElementById('appMain');
+        if (session) { nav.classList.add('hidden'); document.body.classList.add('hud-locked'); main.innerHTML = renderActiveHud(); bindHud(); return; }
+        nav.classList.remove('hidden'); document.body.classList.remove('hud-locked');
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === currentTab));
-        const main = document.getElementById('appMain');
-        if (currentTab === 'home') {
-          const stg = ROADMAP_STAGES[curIdx], today = getTodayStats(), q = getDailyQuote();
-          main.innerHTML = `
-            <div class="quote-ticker"><span class="quote-badge">QUOTE</span><div class="ticker-viewport"><div class="ticker-track"><span class="ticker-item">「${q.text}」<span>— ${q.source}</span></span><span class="ticker-item">「${q.text}」<span>— ${q.source}</span></span></div></div></div>
-            <section class="card">
-              <div class="hud-label"><span>TELEMETRY · ${state.profile.weightKg}kg</span><span>MAX ${state.maxRecord}回</span></div>
-              <div class="hero-reps" style="margin-top:8px;">${getTotalReps().toLocaleString()}<small>REPS</small></div>
-              <div class="hero-meta"><span>稼働 <b>${getTotalDays()}日</b></span><span>ステージ <b>${curIdx}/10</b></span><span>本日 <b>${today.repsToday}回</b></span></div>
-              <div class="roadmap-track-11">${ROADMAP_STAGES.map(s => `<div class="rm-node ${s.id===curIdx?'current':''}"><div class="rm-dot ${s.id===curIdx?'current':(isStageCleared(state,s.id)?'done':'')}"></div><span class="rm-lbl">${s.id}</span></div>`).join('')}</div>
-            </section>
-            <section class="card">
-              <div class="hud-label"><span style="color:var(--emerald);">NEXT · ${stg.tier}</span></div>
-              <div style="font-size:15px;font-weight:800;margin-top:5px;">${stg.name}</div>
-              <div style="font-size:12px;color:var(--cyan);margin-top:2px;">${stg.spec}</div>
-            </section>
-          `;
-        } else if (currentTab === 'roadmap') {
-          main.innerHTML = `<div style="display:flex;flex-direction:column;gap:8px;">${ROADMAP_STAGES.map(s => `<div class="stage-card-wrap ${isStageCleared(state,s.id)?'cleared':''}"><div class="menu-item"><div><span class="badge-tag">${s.code}</span>${isStageCleared(state,s.id)?`<span class="badge-tag">${isStageSkipOnly(state,s.id)?'✓ SKIP CLEARED':'✓ CLEARED'}</span>`:''}<div style="font-size:13px;font-weight:800;margin-top:3px;">${s.name}</div><div style="font-size:11px;color:var(--cyan);">${s.spec}</div></div></div></div>`).join('')}</div>`;
-        } else if (currentTab === 'log') {
-          main.innerHTML = `
-            <section class="card">
-              <div class="hud-label"><span>STATS &amp; BACKUP</span><span class="mono">${getTotalReps().toLocaleString()}回 / ${getTotalDays()}日</span></div>
-              <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">
-                <button type="button" class="chip" id="btnExportJson">JSON出力</button>
-                <button type="button" class="chip" id="btnImportJson">復元</button>
-                <button type="button" class="chip" id="btnFactoryReset" style="color:#fb7185;">全データを初期化</button>
-              </div>
-            </section>
-          `;
-          document.getElementById('btnExportJson').onclick = () => openJsonBackupModal(false);
-          document.getElementById('btnImportJson').onclick = () => openJsonBackupModal(true);
-          document.getElementById('btnFactoryReset').onclick = () => { localStorage.removeItem(STORAGE_KEY); state = defaultState(); saveState(); render(); showBanner('初期化しました'); };
-        } else {
-          const set = new Set(state.unlockedTrophies || []);
-          main.innerHTML = `<section class="card"><div class="hud-label"><span>TROPHIES</span><span>${set.size}/108</span></div><div class="trophy-grid" style="margin-top:10px;">${TROPHIES.slice(0,24).map(t => `<div class="trophy-card ${set.has(t.id)?'unlocked':''}"><div style="font-size:11px;font-weight:800;">${t.title}</div><div style="font-size:10px;color:var(--muted);">${t.desc}</div></div>`).join('')}</div></section>`;
-        }
+        if (currentTab === 'home') { main.innerHTML = renderHome(); bindHome(); }
+        else if (currentTab === 'roadmap') { main.innerHTML = renderRoadmapTab(); bindRoadmap(); }
+        else if (currentTab === 'log') { main.innerHTML = renderLog(); bindLog(); }
+        else { main.innerHTML = renderTrophy(); bindTrophy(); }
       }
 
-      function init() {
-        document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => { currentTab = b.dataset.tab; render(); });
-        document.getElementById('btnQuickLog').onclick = () => {
-          state.logs.unshift({ id: 'q-' + Date.now(), date: todayStr(), time: '00:00', title: '手打ち記録: 10回', reps: 10, sets: 1, strict: true, kind: 'strict', completed: false, isQuick: true });
-          checkTrophyUnlocks(); saveState(); render(); showBanner('+10回 記録完了');
-        };
-        document.getElementById('btnOpenGuide').onclick = () => openJsonBackupModal(true);
-        checkTrophyUnlocks(); render();
+      function bindHud() {
+        document.getElementById('btnWakeBadge').onclick = () => { requestWakeLock(); render(); };
+        const stBtn = document.getElementById('btnStartStandby'); if (stBtn) stBtn.onclick = beginStandbySession;
+        const e1 = document.getElementById('btnExtend1'); if (e1) e1.onclick = () => extendActiveSets(1);
+        const e3 = document.getElementById('btnExtend3'); if (e3) e3.onclick = () => extendActiveSets(3);
+        document.getElementById('btnHudHome').onclick = openReturnHomeConfirmModal;
+        document.getElementById('btnPause').onclick = () => { if (!session.standby) { session.paused = !session.paused; render(); } };
+        document.getElementById('btnReset').onclick = resetActiveSession;
+        document.getElementById('btnStop').onclick = stopSessionEarly;
       }
-      init();
+
+      function bindHome() {
+        document.getElementById('btnQuoteTelop').onclick = () => { quoteExpanded = !quoteExpanded; render(); };
+        document.getElementById('btnHomeEditProfile').onclick = () => openOnboardingModal(3);
+        document.getElementById('btnPrepCycle').onclick = () => { const o=[10,15,5,0]; state.prepSeconds=o[(o.indexOf(state.prepSeconds)+1)%o.length]; saveState(); render(); };
+        document.getElementById('btnStartStageOrder').onclick = () => {
+          const stg = ROADMAP_STAGES[Math.min(MASTER_STAGE_ID, state.profile.currentStageIdx || 0)];
+          const sub = getNextRecommendedSubStep(stg);
+          startWorkout({ mode:'emom', kind:sub?sub.kind:stg.kind, title:sub?sub.title:stg.name, reps:sub?sub.reps:stg.reps, repPlan:sub?sub.repPlan:null, sets:sub?sub.sets:stg.sets, interval:sub?sub.interval:stg.interval, stageId:stg.id, subStepId:sub?sub.subId:null });
+        };
+        document.getElementById('btnDemoStart').onclick = () => startWorkout({ mode:'emom', kind:'negative', title:'1分お試し体験（EMOMデモ）', reps:3, sets:1, interval:60, isDemo:true, durationMin:1 });
+        document.getElementById('btnShareStats').onclick = () => copyShareText(buildShareText('Stage ' + state.profile.currentStageIdx + ' 挑戦中', getTodayStats().repsToday, false));
+        document.getElementById('btnGoRoadmap').onclick = () => { currentTab = 'roadmap'; render(); };
+        document.getElementById('btnTileMax').onclick = e => { if (e.target.id === 'btnDirectMaxInput') { e.stopPropagation(); openMaxResultModal({}); return; } startWorkout({ mode:'max', title:'MAX一発勝負' }); };
+        document.getElementById('btnTileFree').onclick = openFreeEmomModal;
+      }
+
+      function bindRoadmap() {
+        document.getElementById('btnOpenFreeBuilder').onclick = openFreeEmomModal;
+        document.querySelectorAll('[data-toggle-stage]').forEach(b => b.onclick = e => { e.stopPropagation(); const id = Number(b.dataset.toggleStage); expandedRoadmapStageId = expandedRoadmapStageId === id ? null : id; render(); });
+        document.querySelectorAll('[data-run-stage]').forEach(el => el.onclick = e => {
+          if (e.target && e.target.closest('[data-toggle-stage]')) return;
+          const stg = ROADMAP_STAGES[Number(el.dataset.runStage)]; if (!stg) return;
+          startWorkout({ mode:'emom', kind:stg.kind, title:stg.name, reps:stg.reps, sets:stg.sets, interval:stg.interval, stageId:stg.id });
+        });
+        document.querySelectorAll('[data-run-substep]').forEach(b => b.onclick = e => {
+          e.stopPropagation();
+          const subId = b.dataset.runSubstep, stg = ROADMAP_STAGES[Number(subId.split('-')[0])];
+          const sub = stg && stg.subSteps && stg.subSteps.find(x => x.subId === subId); if (!sub) return;
+          startWorkout({ mode:'emom', kind:sub.kind, title:sub.title, reps:sub.reps, repPlan:sub.repPlan, sets:sub.sets, interval:sub.interval, stageId:stg.id, subStepId:sub.subId });
+        });
+      }
+
+      function bindLog() {
+        document.querySelectorAll('[data-month]').forEach(r => r.onclick = () => openMonthDetailModal(r.dataset.month));
+        document.getElementById('btnUndoLog').onclick = () => {
+          if (!state.logs.length) return showBanner('取消対象なし');
+          const latest = state.logs[0];
+          openDeleteConfirmModal({ title:'直前の記録を取り消しますか？', message:latest.title+'（+'+latest.reps+'回）を削除します。', confirmLabel:'取り消す', onConfirm:()=>{ state.logs.shift(); saveState(); closeModal(); render(); } });
+        };
+        document.getElementById('btnExportJson').onclick = () => openJsonBackupModal(false);
+        document.getElementById('btnImportJson').onclick = () => openJsonBackupModal(true);
+        document.getElementById('btnShareLog').onclick = () => copyShareText(buildShareText('累計記録', getTotalReps(), false));
+        document.getElementById('btnFactoryReset').onclick = () => {
+          openDeleteConfirmModal({
+            title:'全データを完全に初期化しますか？', message:'すべての記録・プリセット・トロフィー・設定が0に戻ります。', confirmLabel:'完全初期化する',
+            requireCheckbox:true, checkboxText:'復元できないことを理解しました',
+            onConfirm:()=>{ stopBgm(); trophyQueue = []; trophyActive = false; document.getElementById('trophyPopupRoot').innerHTML = ''; localStorage.removeItem(STORAGE_KEY); state=defaultState(); saveState(); closeModal(); render(); openOnboardingModal(1); }
+          });
+        };
+      }
+
+      function bindTrophy() { document.querySelectorAll('[data-tf]').forEach(c => c.onclick = () => { trophyFilter = c.dataset.tf; render(); }); }
+
+      function init() {
+        document.addEventListener('click', e => {
+          const t = e.target.closest('button, .brand, .quote-ticker, .month-row, #btnGoRoadmap');
+          if (!t || t.id === 'btnSoundToggle') return;
+          playUiClick(t.classList.contains('nav-btn') ? 'tab' : (t.classList.contains('btn-primary') || t.classList.contains('go') ? 'confirm' : 'tap'));
+        }, true);
+        document.getElementById('btnBrandProfile').onclick = () => { if (!session) openOnboardingModal(3); };
+        document.getElementById('btnOpenGuide').onclick = () => { if (!session) openGuideModal(); };
+        document.getElementById('btnBgmToggle').onclick = () => {
+          const m = ['off','focus','drive']; state.bgmMode = m[(m.indexOf(state.bgmMode)+1)%m.length]; saveState();
+          if (state.bgmMode === 'off') stopBgm(); else startBgm(state.bgmMode);
+          showBanner('BGM: ' + state.bgmMode.toUpperCase()); render();
+        };
+        document.getElementById('btnSoundToggle').onclick = () => {
+          const m = ['beep','chime','mute']; state.sfxMode = m[(m.indexOf(state.sfxMode)+1)%m.length]; saveState();
+          if (state.sfxMode !== 'mute') playBeep('tick'); showBanner('SOUND: ' + state.sfxMode.toUpperCase()); render();
+        };
+        document.getElementById('btnQuickLog').onclick = openManualLogModal;
+        document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => { currentTab = b.dataset.tab; render(); });
+        checkTrophyUnlocks(); render();
+        if (!state.onboardingCompleted) openOnboardingModal(1);
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
     })();
   </script>
 </body>
