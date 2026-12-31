@@ -1105,6 +1105,7 @@
       font-family: var(--mono);
       font-size: 14px;
       width: 100%;
+      color-scheme: dark;
     }
 
     .stepper {
@@ -1559,7 +1560,7 @@
           ['sec-s14','SECRET: 14日ノンストップ','14日連続', s => getMaxStreak(s) >= 14],
           ['sec-s30','SECRET: 30日連続の狂気','30日連続', s => getMaxStreak(s) >= 30],
           ['sec-m5','SECRET: 限界測定マニア','MAX挑戦5回', s => (s.logs||[]).filter(l=>l.isMaxChallenge).length >= 5],
-          ['sec-cp3','SECRET: マイプリセット職人','フリーEMOMのマイプリセットを1個以上保存', s => (s.customPresets||[]).length >= 1],
+          ['sec-cp3','SECRET: マイプリセット職人','マイプリセット保存またはフリーEMOM完走', s => (s.customPresets||[]).length >= 1 || (s.logs||[]).some(l=>l.isFree && l.completed)],
           ['sec-chime','SECRET: 禅の鐘','CHIMEで記録', s => s.sfxMode === 'chime' && (s.logs||[]).length >= 1],
           ['sec-mute','SECRET: 無音の暗殺者','MUTEでEMOM完走', s => s.sfxMode === 'mute' && (s.logs||[]).some(l=>!l.isQuick && l.completed)],
           ['sec-zero','SECRET: 0回からの下剋上','0回開始→Stage4以上クリア', s => (s.profile && s.profile.initialLevel === 0) && isStageCleared(s, 4)],
@@ -1616,7 +1617,7 @@
       function defaultState() {
         const t = todayStr();
         return {
-          schemaVersion: 5,
+          schemaVersion: 6,
           onboardingCompleted: false,
           profile: { weightKg: 65, initialLevel: 0, weeklyGoal: 3, currentStageIdx: 0 },
           clearedStages: [],
@@ -2071,7 +2072,7 @@
         }
         const newly = checkTrophyUnlocks();
         saveState();
-        if (newly === 0 && !entry.completed) showBanner('+' + entry.reps + '回 記録完了');
+        if (newly === 0 && !entry.completed) showBanner('+' + entry.reps + '回 記録完了（' + (entry.date || todayStr()) + '）');
       }
 
       let trophyQueue = [], trophyActive = false;
@@ -2331,7 +2332,7 @@
                   <div class="card" style="padding:11px;margin-bottom:8px;">
                     <div style="font-size:12.5px;font-weight:800;color:#d8b4fe;">● 覚えておくと便利なボタン</div>
                     <div style="font-size:11.5px;color:#cbd5e1;margin-top:5px;line-height:1.6;">
-                      ・右上 <b>「+ LOG」</b>：タイマーを使わずに引いた回数を手入力（連続入力も可）<br>
+                      ・右上 <b>「+ LOG」</b>：日付指定つきでタイマーを使わずに引いた回数を手入力（連続入力も可）<br>
                       ・タイマー中 <b>「+1 SET / +3 SETS」</b>：余力がある時にセット数を追い込み延長<br>
                       ・Stage 7〜10右上 <b>「段階選択 ▾」</b>：高負荷ステージを3段階に細かく刻んで挑戦
                     </div>
@@ -2645,19 +2646,24 @@
       }
 
       // =========================================================
-      // 11. MANUAL LOG, FREE EMOM (WITH MY PRESETS) & JSON BACKUP
+      // 11. MANUAL LOG (WITH DATE PICKER), FREE EMOM & JSON BACKUP
       // =========================================================
       function openManualLogModal() {
         let reps = 10, sets = 1, kind = state.profile.currentStageIdx <= 1 ? 'negative' : 'strict', date = todayStr();
         const save = (keep) => {
-          recordLog({ title: '手打ち記録: ' + reps + '回', reps, sets, strict: kind === 'strict', kind, completed: false, date, isQuick: true });
+          const validDate = /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : todayStr();
+          recordLog({ title: '手打ち記録: ' + reps + '回', reps, sets, strict: kind === 'strict', kind, completed: false, date: validDate, isQuick: true });
           if (keep) { render(); draw(); } else { closeModal(); render(); }
         };
         const draw = () => {
           document.getElementById('modalRoot').innerHTML = `
             <div class="modal-backdrop" id="mlBg"><div class="modal-sheet">
               <div class="hud-label"><span>MANUAL LOG</span><span class="mono">DEFAULT 10</span></div>
-              <div class="stepper" style="margin:12px 0;"><button type="button" class="step-btn" id="mlM">-1</button><input type="number" class="input-box" id="mlInp" value="${reps}" style="text-align:center;font-size:20px;font-weight:800;"/><button type="button" class="step-btn" id="mlP">+1</button></div>
+              <div class="form-row" style="margin-top:10px;margin-bottom:6px;">
+                <label>記録日（過去日のまとめ入力も可）</label>
+                <input type="date" class="input-box" id="mlDate" value="${date}" max="${todayStr()}" />
+              </div>
+              <div class="stepper" style="margin:10px 0;"><button type="button" class="step-btn" id="mlM">-1</button><input type="number" class="input-box" id="mlInp" value="${reps}" style="text-align:center;font-size:20px;font-weight:800;"/><button type="button" class="step-btn" id="mlP">+1</button></div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;">
                 <button type="button" class="cond-pill ${kind==='strict'?'active':''}" id="mlStrict">ストリクト</button>
                 <button type="button" class="cond-pill ${kind==='negative'?'active':''}" id="mlNeg">ネガティブ</button>
@@ -2669,6 +2675,7 @@
           `;
           document.getElementById('mlBg').onclick = e => { if (e.target.id === 'mlBg') closeModal(); };
           document.getElementById('mlClose').onclick = closeModal;
+          document.getElementById('mlDate').onchange = e => { if (e.target.value) date = e.target.value; };
           document.getElementById('mlM').onclick = () => { reps = Math.max(1, reps - 1); draw(); };
           document.getElementById('mlP').onclick = () => { reps += 1; draw(); };
           document.getElementById('mlStrict').onclick = () => { kind = 'strict'; draw(); };
@@ -2820,6 +2827,123 @@
       function applyImportedJson(raw) {
         try {
           const parsed = JSON.parse(raw);
+
+          // 1. External PullUpTracker-style JSON ({ entries: [ { id, isSoftDeleted, reps, timestamp, workoutType } ] })
+          if (parsed && Array.isArray(parsed.entries)) {
+            const validEntries = parsed.entries.filter(e => e && e.isSoftDeleted !== true && Number(e.reps) > 0);
+            if (!validEntries.length) {
+              showBanner('有効な記録が見つかりませんでした');
+              return;
+            }
+
+            const existingIds = new Set((state.logs || []).map(l => l.id));
+            let addedCount = 0;
+            let inferredMax = state.maxRecord || 0;
+            const daySets = {};
+
+            validEntries.forEach(entry => {
+              const reps = Math.round(Number(entry.reps) || 0);
+              if (reps <= 0) return;
+
+              const dt = entry.timestamp ? new Date(entry.timestamp) : new Date();
+              const validDt = isNaN(dt.getTime()) ? new Date() : dt;
+              const dateKey = dateToKey(validDt);
+              const timeStr = String(validDt.getHours()).padStart(2, '0') + ':' + String(validDt.getMinutes()).padStart(2, '0');
+              const isNeg = String(entry.workoutType || '').toLowerCase().includes('neg');
+              const logId = entry.id ? 'imp-' + String(entry.id) : 'imp-' + validDt.getTime() + '-' + Math.random().toString(36).slice(2, 6);
+
+              if (!daySets[dateKey]) daySets[dateKey] = [];
+              daySets[dateKey].push(reps);
+
+              // Exclude obvious bulk-day manual logs (>= 50 reps in one entry) when inferring single-set continuous MAX
+              if (!isNeg && reps < 50 && reps > inferredMax) {
+                inferredMax = reps;
+              }
+
+              if (!existingIds.has(logId)) {
+                existingIds.add(logId);
+                state.logs.push({
+                  id: logId,
+                  date: dateKey,
+                  time: timeStr,
+                  title: (isNeg ? 'インポート(ネガティブ): ' : 'インポート記録: ') + reps + '回',
+                  reps,
+                  sets: 1,
+                  interval: 60,
+                  vest: false,
+                  strict: !isNeg,
+                  kind: isNeg ? 'negative' : 'strict',
+                  completed: false,
+                  durationMin: 1,
+                  isMaxChallenge: false,
+                  isQuick: true,
+                  isFree: false,
+                  stageId: null,
+                  subStepId: null
+                });
+                addedCount += 1;
+              }
+            });
+
+            // Sort newest-first by date + time
+            state.logs.sort((a, b) => ((b.date || '') + ' ' + (b.time || '')).localeCompare((a.date || '') + ' ' + (a.time || '')));
+
+            // Infer highest cleared EMOM stage from daily set patterns
+            let highestCleared = -1;
+            Object.values(daySets).forEach(arr => {
+              const cnt = arr.length;
+              const ge10 = arr.filter(r => r >= 10).length;
+              const ge9 = arr.filter(r => r >= 9).length;
+              const ge8 = arr.filter(r => r >= 8).length;
+              const ge7 = arr.filter(r => r >= 7).length;
+              const ge6 = arr.filter(r => r >= 6).length;
+              const ge4 = arr.filter(r => r >= 4).length;
+              const ge3 = arr.filter(r => r >= 3).length;
+              const ge2 = arr.filter(r => r >= 2).length;
+              const ge1 = arr.filter(r => r >= 1).length;
+
+              if (ge10 >= 10) highestCleared = Math.max(highestCleared, 10);
+              else if (ge9 >= 10) highestCleared = Math.max(highestCleared, 9);
+              else if (ge8 >= 10) highestCleared = Math.max(highestCleared, 8);
+              else if (ge7 >= 10) highestCleared = Math.max(highestCleared, 7);
+              else if (ge6 >= 10) highestCleared = Math.max(highestCleared, 6);
+              else if (ge4 >= 10) highestCleared = Math.max(highestCleared, 5);
+              else if (ge3 >= 8) highestCleared = Math.max(highestCleared, 4);
+              else if (ge3 >= 7) highestCleared = Math.max(highestCleared, 3);
+              else if (ge2 >= 7) highestCleared = Math.max(highestCleared, 2);
+              else if (ge1 >= 6) highestCleared = Math.max(highestCleared, 1);
+              else if (cnt >= 5) highestCleared = Math.max(highestCleared, 0);
+            });
+
+            if (inferredMax > state.maxRecord) state.maxRecord = inferredMax;
+            if (highestCleared >= 0) {
+              markStagesClearedUpTo(highestCleared);
+              if (highestCleared >= MASTER_STAGE_ID) {
+                state.profile.currentStageIdx = MASTER_STAGE_ID;
+                state.masterCleared = true;
+              } else if (highestCleared + 1 > (state.profile.currentStageIdx || 0)) {
+                state.profile.currentStageIdx = highestCleared + 1;
+              }
+            }
+
+            state.onboardingCompleted = true;
+            const t = todayStr();
+            state.questTier = getTierKey(state.profile.currentStageIdx);
+            state.dailyQuestIds = pickDailyQuests(t, state.profile.currentStageIdx);
+
+            const newly = checkTrophyUnlocks();
+            saveState();
+            closeModal();
+            showBanner(
+              addedCount > 0
+                ? addedCount + '件インポート完了（累計' + getTotalReps().toLocaleString() + '回' + (newly > 0 ? ' · トロフィー' + newly + '個解放！' : '') + '）'
+                : 'すべて取り込み済みです（重複スキップ · 累計' + getTotalReps().toLocaleString() + '回）'
+            );
+            render();
+            return;
+          }
+
+          // 2. IRON EMOM native backup or legacy { currentStage, logs } format
           const next = defaultState();
           if (typeof parsed.currentStage === 'number' && !parsed.profile && Array.isArray(parsed.logs)) {
             next.onboardingCompleted = true;
@@ -2853,7 +2977,12 @@
         document.getElementById('modalRoot').innerHTML = `
           <div class="modal-backdrop" id="jbBg"><div class="modal-sheet">
             <div class="hud-label"><span>JSON BACKUP</span><span>${isImport?'IMPORT':'EXPORT'}</span></div>
-            ${isImport ? `<div style="margin-top:10px;"><label class="mini-link" style="display:block;padding:10px;color:var(--cyan);border-color:rgba(6,182,212,0.45);">📁 JSONファイルを選択して復元<input type="file" id="jbFile" accept=".json,application/json" style="display:none;"/></label></div>` : ''}
+            ${isImport ? `
+              <p style="margin:8px 0 0;font-size:11px;color:var(--muted);line-height:1.45;">
+                本アプリのバックアップJSONおよび外部トラッカー（<b>PullUpTracker</b> の <span class="mono">entries</span> 形式）の両方をファイル選択または貼り付けで復元できます。
+              </p>
+              <div style="margin-top:8px;"><label class="mini-link" style="display:block;padding:10px;color:var(--cyan);border-color:rgba(6,182,212,0.45);">📁 JSONファイルを選択して復元<input type="file" id="jbFile" accept=".json,application/json" style="display:none;"/></label></div>
+            ` : ''}
             <textarea id="jbArea" class="input-box" style="height:130px;margin-top:10px;padding:10px;font-size:11px;" ${isImport?'placeholder="ここにJSONを貼り付けることもできます"':'readonly'}>${isImport?'':jsonStr}</textarea>
             <button type="button" class="btn-primary" id="jbAct">${isImport?'貼り付けたJSONを復元':'コピー'}</button>
             <button type="button" class="mini-link" id="jbClose" style="width:100%;margin-top:8px;padding:10px;">閉じる</button>
