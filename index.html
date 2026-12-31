@@ -1270,9 +1270,10 @@
       'use strict';
 
       // =========================================================
-      // 1. STORAGE KEY & CLEAN 11-STAGE ROADMAP (Stage 0 - 10)
+      // 1. STORAGE KEY & 11-STAGE ROADMAP (Stage 0 - 10)
       // =========================================================
       const STORAGE_KEY = 'iron_emom_10x10_road_v1';
+      const MASTER_STAGE_ID = 10;
 
       const ROADMAP_STAGES = [
         {
@@ -1281,7 +1282,7 @@
           name: 'Stage 0: ぶら下がり＆ネガティブ入門',
           spec: 'ネガティブ懸垂 4回 × 5セット（90秒間隔・計20回）',
           reps: 4, sets: 5, interval: 90, kind: 'negative',
-          desc: 'ジャンプや台を使ってアゴがバーより上にくる高さから、3〜4秒かけてゆっくり降りる。まだ引き上がらない場合は10〜15秒のぶら下がり（デッドハング）でもOK。'
+          desc: '台やジャンプでアゴがバーより上にくる姿勢になり、3〜4秒かけてゆっくり降ろす。難しい日は10〜15秒ぶら下がるだけでもOK。'
         },
         {
           id: 1, code: 'STG 1', short: '1×6',
@@ -1297,7 +1298,7 @@
           name: 'Stage 2: 2回EMOM定着 2×7',
           spec: 'ストリクト懸垂 2回 × 7セット（75秒間隔・計14回）',
           reps: 2, sets: 7, interval: 75, kind: 'strict',
-          desc: '休憩を75秒へ短縮。反動を使わずボトムから丁寧に2回ずつ積み上げる。'
+          desc: '休憩を75秒へ短縮。反動を使わず丁寧に2回ずつ積み上げる。'
         },
         {
           id: 3, code: 'STG 3', short: '3×7',
@@ -1305,7 +1306,7 @@
           name: 'Stage 3: 3回EMOM導入 3×7',
           spec: 'ストリクト懸垂 3回 × 7セット（60秒間隔・計21回）',
           reps: 3, sets: 7, interval: 60, kind: 'strict',
-          desc: '標準の60秒間隔EMOMへ突入。呼吸とグリップの回復リズムを掴む。'
+          desc: '標準の60秒間隔EMOMへ突入。呼吸と握力の回復リズムを掴む。'
         },
         {
           id: 4, code: 'STG 4', short: '3×8',
@@ -1339,7 +1340,7 @@
           reps: 7, sets: 10, interval: 60, kind: 'strict',
           desc: '毎分7回・合計70回。カードタップで即挑戦、右上「段階選択」で細分化も可能。',
           subSteps: [
-            { subId: '7-1', label: '7-1', title: 'Stage 7-1: 6×10 + 7×2相当（計62回）', spec: '60秒間隔・計62回', reps: 6, sets: 10, interval: 60, kind: 'strict', repPlan: [6,6,6,6,6,6,6,6,7,7] },
+            { subId: '7-1', label: '7-1', title: 'Stage 7-1: 6×8 + 7×2（計62回）', spec: '60秒間隔・計62回', reps: 6, sets: 10, interval: 60, kind: 'strict', repPlan: [6,6,6,6,6,6,6,6,7,7] },
             { subId: '7-2', label: '7-2', title: 'Stage 7-2: 7×5 + 6×5（計65回）', spec: '60秒間隔・計65回', reps: 7, sets: 10, interval: 60, kind: 'strict', repPlan: [7,7,7,7,7,6,6,6,6,6] },
             { subId: '7-3', label: '7-3', title: 'Stage 7-3: 7×10 完走（計70回）', spec: '60秒間隔・計70回', reps: 7, sets: 10, interval: 60, kind: 'strict', repPlan: [7,7,7,7,7,7,7,7,7,7] }
           ]
@@ -1385,8 +1386,6 @@
         }
       ];
 
-      const MASTER_STAGE_ID = 10;
-
       const ALL_SUBSTEP_IDS = [];
       ROADMAP_STAGES.forEach(s => {
         if (Array.isArray(s.subSteps)) s.subSteps.forEach(sub => ALL_SUBSTEP_IDS.push(sub.subId));
@@ -1429,7 +1428,6 @@
 
       // =========================================================
       // 2. 108 TROPHIES (80 STANDARD + 28 SECRET)
-      //    Strictly activated only after actual records exist!
       // =========================================================
       function hasActualTrainingRecords(s) {
         const st = s || state;
@@ -1574,7 +1572,7 @@
       const TROPHIES = buildAllTrophies();
 
       // =========================================================
-      // 3. DATE, SEEDED RNG & ZERO-BASELINE STORAGE
+      // 3. DATE, SEEDED RNG & STORAGE
       // =========================================================
       function dateToKey(d) {
         return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -1617,7 +1615,7 @@
       function defaultState() {
         const t = todayStr();
         return {
-          schemaVersion: 6,
+          schemaVersion: 7,
           onboardingCompleted: false,
           profile: { weightKg: 65, initialLevel: 0, weeklyGoal: 3, currentStageIdx: 0 },
           clearedStages: [],
@@ -2149,7 +2147,7 @@
       }
 
       // =========================================================
-      // 9. ONBOARDING & GUIDE (Plain-Language 3-Step & 4-Tab Manual)
+      // 9. ONBOARDING (3-STEP) & GUIDE (4-TAB PLAIN LANGUAGE)
       // =========================================================
       function openOnboardingModal(initialStep) {
         let step = initialStep || 1;
@@ -2254,7 +2252,7 @@
               state.dailyQuestIds = pickDailyQuests(t, state.profile.currentStageIdx);
               saveState();
               closeModal();
-              showBanner('Stage ' + state.profile.currentStageIdx + ' から開始！（記録開始でトロフィー解放）');
+              showBanner('Stage ' + state.profile.currentStageIdx + ' から開始！');
               render();
             };
           }
@@ -2646,7 +2644,7 @@
       }
 
       // =========================================================
-      // 11. MANUAL LOG (WITH DATE PICKER), FREE EMOM & JSON BACKUP
+      // 11. MANUAL LOG (DATE PICKER), FREE EMOM & STRICT JSON IMPORTER
       // =========================================================
       function openManualLogModal() {
         let reps = 10, sets = 1, kind = state.profile.currentStageIdx <= 1 ? 'negative' : 'strict', date = todayStr();
@@ -2824,126 +2822,206 @@
         });
       }
 
+      // Strict EMOM consecutive-session detector (40-120s spacing) for PullUpTracker JSON
+      function parseIsoMs(iso) {
+        if (!iso) return NaN;
+        const ms = Date.parse(iso);
+        return Number.isFinite(ms) ? ms : NaN;
+      }
+
+      function formatJstFromMs(ms) {
+        const jst = new Date(ms + 9 * 3600 * 1000);
+        const y = jst.getUTCFullYear();
+        const m = String(jst.getUTCMonth() + 1).padStart(2, '0');
+        const d = String(jst.getUTCDate()).padStart(2, '0');
+        const hh = String(jst.getUTCHours()).padStart(2, '0');
+        const mm = String(jst.getUTCMinutes()).padStart(2, '0');
+        return { date: y + '-' + m + '-' + d, time: hh + ':' + mm };
+      }
+
+      function detectEmomSessions(activeEntries) {
+        const sorted = activeEntries
+          .map(e => ({
+            id: e.id || '',
+            reps: Number(e.reps) || 0,
+            ms: parseIsoMs(e.timestamp),
+            raw: e
+          }))
+          .filter(x => x.reps > 0 && Number.isFinite(x.ms))
+          .sort((a, b) => a.ms - b.ms);
+
+        const sessions = [];
+        let cur = [];
+        for (let i = 0; i < sorted.length; i++) {
+          const item = sorted[i];
+          if (cur.length === 0) {
+            cur.push(item);
+            continue;
+          }
+          const prev = cur[cur.length - 1];
+          const gapSec = (item.ms - prev.ms) / 1000;
+          if (gapSec >= 40 && gapSec <= 120) {
+            cur.push(item);
+          } else {
+            sessions.push(cur);
+            cur = [item];
+          }
+        }
+        if (cur.length > 0) sessions.push(cur);
+        return sessions;
+      }
+
+      function evaluateStageFromEmomSessions(sessions) {
+        let highestClearedStage = -1;
+        const clearedSubSteps = new Set();
+
+        const subStepDefs = [
+          { subId: '7-1', stageId: 7, sets: 10, minAvg: 6, minTotal: 62 },
+          { subId: '7-2', stageId: 7, sets: 10, minAvg: 6.5, minTotal: 65 },
+          { subId: '7-3', stageId: 7, sets: 10, minAvg: 7, minTotal: 70 },
+          { subId: '8-1', stageId: 8, sets: 10, minAvg: 7.4, minTotal: 74 },
+          { subId: '8-2', stageId: 8, sets: 10, minAvg: 7.6, minTotal: 76 },
+          { subId: '8-3', stageId: 8, sets: 10, minAvg: 8, minTotal: 80 },
+          { subId: '9-1', stageId: 9, sets: 10, minAvg: 8.5, minTotal: 85 },
+          { subId: '9-2', stageId: 9, sets: 10, minAvg: 8.8, minTotal: 88 },
+          { subId: '9-3', stageId: 9, sets: 10, minAvg: 9, minTotal: 90 },
+          { subId: '10-1', stageId: 10, sets: 10, minAvg: 9.5, minTotal: 95 },
+          { subId: '10-2', stageId: 10, sets: 10, minAvg: 9.8, minTotal: 98 },
+          { subId: '10-3', stageId: 10, sets: 10, minAvg: 10, minTotal: 100 }
+        ];
+
+        sessions.forEach(sess => {
+          const sets = sess.length;
+          if (sets < 5) return;
+          const total = sess.reduce((a, b) => a + b.reps, 0);
+          const avg = total / sets;
+          const minReps = sess.reduce((m, b) => Math.min(m, b.reps), Infinity);
+
+          if (sets >= 5 && minReps >= 4 && total >= 20) highestClearedStage = Math.max(highestClearedStage, 0);
+          if (sets >= 6 && minReps >= 1 && total >= 6) highestClearedStage = Math.max(highestClearedStage, 1);
+          if (sets >= 7 && minReps >= 2 && total >= 14) highestClearedStage = Math.max(highestClearedStage, 2);
+          if (sets >= 7 && minReps >= 3 && total >= 21) highestClearedStage = Math.max(highestClearedStage, 3);
+          if (sets >= 8 && minReps >= 3 && total >= 24) highestClearedStage = Math.max(highestClearedStage, 4);
+          if (sets >= 10 && minReps >= 4 && total >= 40) highestClearedStage = Math.max(highestClearedStage, 5);
+          if (sets >= 10 && minReps >= 6 && total >= 60) highestClearedStage = Math.max(highestClearedStage, 6);
+
+          subStepDefs.forEach(def => {
+            if (sets >= def.sets && avg >= def.minAvg && total >= def.minTotal) {
+              clearedSubSteps.add(def.subId);
+              if (def.subId.endsWith('-3')) {
+                highestClearedStage = Math.max(highestClearedStage, def.stageId);
+              }
+            }
+          });
+        });
+
+        return {
+          highestClearedStage,
+          clearedSubSteps: Array.from(clearedSubSteps),
+          masterCleared: highestClearedStage >= MASTER_STAGE_ID
+        };
+      }
+
+      function importPullUpTrackerEntries(parsed) {
+        const rawEntries = Array.isArray(parsed.entries) ? parsed.entries : [];
+        const active = rawEntries.filter(e => e && e.isSoftDeleted !== true && (Number(e.reps) || 0) > 0);
+        if (!active.length) return false;
+
+        const existingIds = new Set((state.logs || []).map(l => l.externalId).filter(Boolean));
+        const sessions = detectEmomSessions(active);
+        const sessionById = new Map();
+        sessions.forEach((sess, sIdx) => {
+          sess.forEach((item, k) => {
+            sessionById.set(item.id, { sessionIndex: sIdx, setIndex: k + 1, setCount: sess.length });
+          });
+        });
+
+        let addedCount = 0;
+        let maxSingle = state.maxRecord || 0;
+
+        active.forEach(e => {
+          const reps = Math.round(Number(e.reps) || 0);
+          if (reps <= 0) return;
+          const isNeg = String(e.workoutType || '').toLowerCase().includes('neg');
+          if (!isNeg && reps <= 30 && reps > maxSingle) maxSingle = reps;
+          if (e.id && existingIds.has(e.id)) return;
+          if (e.id) existingIds.add(e.id);
+
+          const ms = parseIsoMs(e.timestamp);
+          const jst = Number.isFinite(ms) ? formatJstFromMs(ms) : { date: todayStr(), time: '00:00' };
+          const meta = sessionById.get(e.id);
+          const isEmomSet = meta && meta.setCount >= 5;
+
+          state.logs.push({
+            id: 'pt-' + (e.id || (Date.now() + '-' + Math.random().toString(36).slice(2, 7))),
+            externalId: e.id || null,
+            date: jst.date,
+            time: jst.time,
+            title: isEmomSet
+              ? ('EMOM #' + (meta.sessionIndex + 1) + ' SET ' + meta.setIndex + '/' + meta.setCount)
+              : ((isNeg ? 'インポート(ネガティブ): ' : '記録: ') + reps + '回'),
+            reps,
+            sets: 1,
+            interval: 60,
+            vest: false,
+            strict: !isNeg,
+            kind: isNeg ? 'negative' : 'strict',
+            completed: isEmomSet && meta.setCount >= 10,
+            durationMin: 1,
+            isMaxChallenge: false,
+            isQuick: !isEmomSet,
+            isFree: false,
+            stageId: null,
+            subStepId: null
+          });
+          addedCount += 1;
+        });
+
+        state.logs.sort((a, b) => ((b.date || '') + ' ' + (b.time || '')).localeCompare((a.date || '') + ' ' + (a.time || '')));
+        state.maxRecord = Math.max(state.maxRecord || 0, maxSingle);
+
+        const evalRes = evaluateStageFromEmomSessions(sessions);
+        state.clearedStages = [];
+        state.clearedSubSteps = [];
+        state.masterCleared = evalRes.masterCleared;
+        if (evalRes.highestClearedStage >= 0) {
+          markStagesClearedUpTo(evalRes.highestClearedStage);
+        }
+        evalRes.clearedSubSteps.forEach(subId => {
+          if (!state.clearedSubSteps.includes(subId)) state.clearedSubSteps.push(subId);
+        });
+
+        const nextStage = evalRes.masterCleared
+          ? MASTER_STAGE_ID
+          : Math.min(MASTER_STAGE_ID, Math.max(0, evalRes.highestClearedStage + 1));
+        state.profile.currentStageIdx = nextStage;
+        expandedRoadmapStageId = nextStage >= 7 ? nextStage : null;
+        state.onboardingCompleted = true;
+
+        const t = todayStr();
+        state.questTier = getTierKey(nextStage);
+        state.dailyQuestIds = pickDailyQuests(t, nextStage);
+
+        state.unlockedTrophies = [];
+        checkTrophyUnlocks();
+        saveState();
+        showBanner('PullUpTracker ' + addedCount + '件取込 · STAGE ' + nextStage + ' 挑戦中 · MAX ' + state.maxRecord + '回');
+        return true;
+      }
+
       function applyImportedJson(raw) {
         try {
           const parsed = JSON.parse(raw);
-
-          // 1. External PullUpTracker-style JSON ({ entries: [ { id, isSoftDeleted, reps, timestamp, workoutType } ] })
           if (parsed && Array.isArray(parsed.entries)) {
-            const validEntries = parsed.entries.filter(e => e && e.isSoftDeleted !== true && Number(e.reps) > 0);
-            if (!validEntries.length) {
-              showBanner('有効な記録が見つかりませんでした');
+            if (importPullUpTrackerEntries(parsed)) {
+              closeModal();
+              render();
               return;
             }
-
-            const existingIds = new Set((state.logs || []).map(l => l.id));
-            let addedCount = 0;
-            let inferredMax = state.maxRecord || 0;
-            const daySets = {};
-
-            validEntries.forEach(entry => {
-              const reps = Math.round(Number(entry.reps) || 0);
-              if (reps <= 0) return;
-
-              const dt = entry.timestamp ? new Date(entry.timestamp) : new Date();
-              const validDt = isNaN(dt.getTime()) ? new Date() : dt;
-              const dateKey = dateToKey(validDt);
-              const timeStr = String(validDt.getHours()).padStart(2, '0') + ':' + String(validDt.getMinutes()).padStart(2, '0');
-              const isNeg = String(entry.workoutType || '').toLowerCase().includes('neg');
-              const logId = entry.id ? 'imp-' + String(entry.id) : 'imp-' + validDt.getTime() + '-' + Math.random().toString(36).slice(2, 6);
-
-              if (!daySets[dateKey]) daySets[dateKey] = [];
-              daySets[dateKey].push(reps);
-
-              // Exclude obvious bulk-day manual logs (>= 50 reps in one entry) when inferring single-set continuous MAX
-              if (!isNeg && reps < 50 && reps > inferredMax) {
-                inferredMax = reps;
-              }
-
-              if (!existingIds.has(logId)) {
-                existingIds.add(logId);
-                state.logs.push({
-                  id: logId,
-                  date: dateKey,
-                  time: timeStr,
-                  title: (isNeg ? 'インポート(ネガティブ): ' : 'インポート記録: ') + reps + '回',
-                  reps,
-                  sets: 1,
-                  interval: 60,
-                  vest: false,
-                  strict: !isNeg,
-                  kind: isNeg ? 'negative' : 'strict',
-                  completed: false,
-                  durationMin: 1,
-                  isMaxChallenge: false,
-                  isQuick: true,
-                  isFree: false,
-                  stageId: null,
-                  subStepId: null
-                });
-                addedCount += 1;
-              }
-            });
-
-            // Sort newest-first by date + time
-            state.logs.sort((a, b) => ((b.date || '') + ' ' + (b.time || '')).localeCompare((a.date || '') + ' ' + (a.time || '')));
-
-            // Infer highest cleared EMOM stage from daily set patterns
-            let highestCleared = -1;
-            Object.values(daySets).forEach(arr => {
-              const cnt = arr.length;
-              const ge10 = arr.filter(r => r >= 10).length;
-              const ge9 = arr.filter(r => r >= 9).length;
-              const ge8 = arr.filter(r => r >= 8).length;
-              const ge7 = arr.filter(r => r >= 7).length;
-              const ge6 = arr.filter(r => r >= 6).length;
-              const ge4 = arr.filter(r => r >= 4).length;
-              const ge3 = arr.filter(r => r >= 3).length;
-              const ge2 = arr.filter(r => r >= 2).length;
-              const ge1 = arr.filter(r => r >= 1).length;
-
-              if (ge10 >= 10) highestCleared = Math.max(highestCleared, 10);
-              else if (ge9 >= 10) highestCleared = Math.max(highestCleared, 9);
-              else if (ge8 >= 10) highestCleared = Math.max(highestCleared, 8);
-              else if (ge7 >= 10) highestCleared = Math.max(highestCleared, 7);
-              else if (ge6 >= 10) highestCleared = Math.max(highestCleared, 6);
-              else if (ge4 >= 10) highestCleared = Math.max(highestCleared, 5);
-              else if (ge3 >= 8) highestCleared = Math.max(highestCleared, 4);
-              else if (ge3 >= 7) highestCleared = Math.max(highestCleared, 3);
-              else if (ge2 >= 7) highestCleared = Math.max(highestCleared, 2);
-              else if (ge1 >= 6) highestCleared = Math.max(highestCleared, 1);
-              else if (cnt >= 5) highestCleared = Math.max(highestCleared, 0);
-            });
-
-            if (inferredMax > state.maxRecord) state.maxRecord = inferredMax;
-            if (highestCleared >= 0) {
-              markStagesClearedUpTo(highestCleared);
-              if (highestCleared >= MASTER_STAGE_ID) {
-                state.profile.currentStageIdx = MASTER_STAGE_ID;
-                state.masterCleared = true;
-              } else if (highestCleared + 1 > (state.profile.currentStageIdx || 0)) {
-                state.profile.currentStageIdx = highestCleared + 1;
-              }
-            }
-
-            state.onboardingCompleted = true;
-            const t = todayStr();
-            state.questTier = getTierKey(state.profile.currentStageIdx);
-            state.dailyQuestIds = pickDailyQuests(t, state.profile.currentStageIdx);
-
-            const newly = checkTrophyUnlocks();
-            saveState();
-            closeModal();
-            showBanner(
-              addedCount > 0
-                ? addedCount + '件インポート完了（累計' + getTotalReps().toLocaleString() + '回' + (newly > 0 ? ' · トロフィー' + newly + '個解放！' : '') + '）'
-                : 'すべて取り込み済みです（重複スキップ · 累計' + getTotalReps().toLocaleString() + '回）'
-            );
-            render();
+            showBanner('有効な記録が見つかりませんでした');
             return;
           }
 
-          // 2. IRON EMOM native backup or legacy { currentStage, logs } format
           const next = defaultState();
           if (typeof parsed.currentStage === 'number' && !parsed.profile && Array.isArray(parsed.logs)) {
             next.onboardingCompleted = true;
