@@ -737,6 +737,11 @@
       overflow: hidden;
     }
 
+    .hud-stage-card.phase-standby {
+      background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.06), rgba(11, 15, 21, 0.98) 70%);
+      border-color: rgba(16, 185, 129, 0.52);
+    }
+
     .hud-stage-card.phase-ready {
       background: radial-gradient(circle at 50% 35%, rgba(245, 158, 11, 0.13), rgba(11, 15, 21, 0.98) 70%);
       border-color: rgba(245, 158, 11, 0.48);
@@ -757,6 +762,12 @@
       background: var(--emerald-dim);
       color: var(--emerald);
       border: 1px solid rgba(16, 185, 129, 0.42);
+    }
+
+    .phase-standby .phase-chip {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      border-color: rgba(255, 255, 255, 0.28);
     }
 
     .phase-ready .phase-chip {
@@ -902,13 +913,14 @@
       margin-top: 5px;
     }
 
+    .phase-standby .chrono-target { color: #e2e8f0; }
     .phase-ready .chrono-target { color: var(--amber); }
     .phase-rest .chrono-target { color: var(--cyan); }
 
     .hud-controls {
       display: grid;
-      grid-template-columns: 1fr 1fr 1.25fr;
-      gap: 8px;
+      grid-template-columns: 0.82fr 1fr 0.9fr 1.28fr;
+      gap: 6px;
     }
 
     .hud-btn {
@@ -916,12 +928,19 @@
       border-radius: 12px;
       font-family: var(--mono);
       font-weight: 800;
-      font-size: 12px;
-      letter-spacing: 0.05em;
+      font-size: 11px;
+      letter-spacing: 0.03em;
       border: 1px solid var(--border-hi);
       background: var(--surface-2);
       color: var(--text);
       cursor: pointer;
+      padding: 0 4px;
+    }
+
+    .hud-btn.home-exit {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: var(--muted);
     }
 
     .hud-btn.warn {
@@ -936,9 +955,15 @@
     }
 
     .hud-btn.go {
-      background: var(--emerald);
+      background: linear-gradient(180deg, #10b981, #059669);
       border-color: var(--emerald);
       color: #03140d;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.32);
+    }
+
+    .hud-btn:disabled {
+      opacity: 0.38;
+      cursor: default;
     }
 
     /* Filters & Lists */
@@ -1344,7 +1369,7 @@
         { id: 'mc-plus2',   title: '限界突破 ＋2レップ', desc: '最終セットだけ規定回数に＋2回上乗せして絞り出す！' }
       ];
 
-      // 72 Curated Daily Quotes (Original 42 + 30 Humorous/Eccentric Athlete & Sports Manga Quotes)
+      // 72 Curated Daily Quotes (Real Athletes + Sports Manga with Work & Character Attribution)
       const DAILY_QUOTES = [
         { text: '練習は不可能を可能にする。毎日の積み重ねだけが限界の壁を壊す。', source: '室伏広治' },
         { text: '小さいことを重ねることが、とんでもないところに行くただ一つの道。', source: 'イチロー' },
@@ -1388,7 +1413,6 @@
         { text: '才能がないなら、誰よりも走って誰よりもぶら下がるだけだ。', source: 'DAYS / 柄本つくし' },
         { text: '息が切れてからが本当の勝負だ。己の肉体を燃やし尽くせ！', source: '灼熱カバディ / 宵越竜也' },
         { text: '小さな体でも、誰よりも鍛え抜いた背中は誰にも負けない！', source: '火ノ丸相撲 / 潮火ノ丸' },
-
         { text: '何も言えねぇ。', source: '北島康介' },
         { text: 'チョー気持ちいい！', source: '北島康介' },
         { text: '俺か、俺以外か。', source: 'ローランド（帝京高校サッカー部出身）' },
@@ -1742,7 +1766,7 @@
       }
 
       // =========================================================
-      // 5. ULTRA-FOCUS WORKOUT ENGINE
+      // 5. ULTRA-FOCUS WORKOUT ENGINE (STANDBY -> MANUAL START)
       // =========================================================
       let currentTab = 'home';
       let menuFilter = 'all';
@@ -1808,6 +1832,7 @@
           currentSet: 1,
           secInSet: 0,
           elapsedMax: 0,
+          standby: true,
           paused: false,
           microChallenge: micro,
           microAccepted: false
@@ -1828,7 +1853,18 @@
         };
         saveState();
 
-        pulseFeedback(prep === 0 ? 'go' : 'tick');
+        clearInterval(timerHandle);
+        timerHandle = null;
+        render();
+      }
+
+      function beginStandbySession() {
+        if (!session || !session.standby) return;
+        getAudioCtx();
+        requestWakeLock();
+        session.standby = false;
+        session.paused = false;
+        pulseFeedback(session.prepRemaining === 0 ? 'go' : 'tick');
         clearInterval(timerHandle);
         timerHandle = setInterval(tickWorkout, 1000);
         render();
@@ -1865,7 +1901,7 @@
       }
 
       function tickWorkout() {
-        if (!session || session.paused) return;
+        if (!session || session.standby || session.paused) return;
 
         if (session.mode === 'max') {
           session.elapsedMax += 1;
@@ -1894,6 +1930,7 @@
         if (session.secInSet >= session.interval) {
           if (session.currentSet >= session.sets) {
             clearInterval(timerHandle);
+            timerHandle = null;
             releaseWakeLock();
             pulseFeedback('win');
             const finished = Object.assign({}, session);
@@ -1913,13 +1950,68 @@
         if (!session) return;
         const snap = Object.assign({}, session);
         clearInterval(timerHandle);
+        timerHandle = null;
         startWorkout(snap);
-        showBanner('SESSION RESET — 最初からリスタート');
+        showBanner('STANDBY — STARTボタンで任意開始できます');
+      }
+
+      function openReturnHomeConfirmModal() {
+        if (!session) return;
+        const wasRunning = !session.standby && !session.paused;
+        if (wasRunning) {
+          session.paused = true;
+          render();
+        }
+
+        document.getElementById('modalRoot').innerHTML = `
+          <div class="modal-backdrop" id="homeConfirmBg">
+            <div class="modal-sheet">
+              <div class="hud-label">
+                <span style="color:var(--amber);">CONFIRM EXIT</span>
+                <span>誤タップ防止確認</span>
+              </div>
+              <h3 style="margin:8px 0 6px;font-size:16px;font-weight:800;">ホーム画面に戻りますか？</h3>
+              <p style="margin:0 0 14px;font-size:12px;color:var(--muted);line-height:1.5;">
+                現在のセッション（<b>${session.title}</b>）は記録されずに終了し、ホーム画面へ戻ります。
+              </p>
+              <button type="button" class="hud-btn stop" id="btnConfirmGoHome" style="width:100%;height:44px;font-size:12.5px;">
+                記録せずにホームへ戻る
+              </button>
+              <button type="button" class="btn-primary" id="btnCancelGoHome" style="margin-top:8px;">
+                ワークアウトに戻る
+              </button>
+            </div>
+          </div>
+        `;
+
+        const resumeIfNeeded = () => {
+          closeModal();
+          if (session && wasRunning) {
+            session.paused = false;
+            render();
+          }
+        };
+
+        document.getElementById('homeConfirmBg').onclick = (e) => {
+          if (e.target.id === 'homeConfirmBg') resumeIfNeeded();
+        };
+        document.getElementById('btnCancelGoHome').onclick = resumeIfNeeded;
+        document.getElementById('btnConfirmGoHome').onclick = () => {
+          clearInterval(timerHandle);
+          timerHandle = null;
+          releaseWakeLock();
+          session = null;
+          closeModal();
+          currentTab = 'home';
+          showBanner('ホーム画面に戻りました');
+          render();
+        };
       }
 
       function stopSessionEarly() {
         if (!session) return;
         clearInterval(timerHandle);
+        timerHandle = null;
         releaseWakeLock();
         const snap = Object.assign({}, session);
         session = null;
@@ -1939,7 +2031,7 @@
         const addedSets = snap.addedSets || 0;
         const completedSets = wasFullComplete
           ? snap.sets
-          : (snap.prepRemaining > 0 ? 0 : Math.max(0, snap.currentSet - 1));
+          : ((snap.standby || snap.prepRemaining > 0) ? 0 : Math.max(0, snap.currentSet - 1));
 
         let baseReps = 0;
         let scheduledBaseReps = 0;
@@ -2343,7 +2435,7 @@
         const bodyY = chinOverBar ? -11 : (phase === 'READY' ? -2 : 0);
         const armBend = chinOverBar ? 'M38 14 L34 25 L43 27 M66 14 L70 25 L61 27' : 'M38 14 L42 29 M66 14 L62 29';
         const barColor = chinOverBar ? '#10b981' : (phase === 'READY' ? '#f59e0b' : '#94a3b8');
-        const bodyColor = phase === 'PULL' ? '#10b981' : (phase === 'READY' ? '#f59e0b' : '#06b6d4');
+        const bodyColor = phase === 'PULL' ? '#10b981' : (phase === 'READY' ? '#f59e0b' : (phase === 'STANDBY' ? '#94a3b8' : '#06b6d4'));
 
         return `
           <svg class="athlete-stage" viewBox="0 0 104 64" fill="none">
@@ -2367,8 +2459,11 @@
       // =========================================================
       function renderActiveHud() {
         const isMax = session.mode === 'max';
-        const isPrep = !isMax && session.prepRemaining > 0;
-        const rem = isPrep ? session.prepRemaining : (session.interval - session.secInSet);
+        const isStandby = !!session.standby;
+        const isPrep = !isMax && !isStandby && session.prepRemaining > 0;
+        const rem = isStandby
+          ? (isMax ? 0 : (session.prepRemaining > 0 ? session.prepRemaining : session.interval))
+          : (isPrep ? session.prepRemaining : (session.interval - session.secInSet));
         const totalWindow = isPrep ? Math.max(1, state.prepSeconds || 10) : session.interval;
         const targetReps = session.mixed ? (session.mixed[session.currentSet - 1] || session.reps) : session.reps;
         const pullDuration = Math.min(session.interval - 6, Math.max(10, Math.round(targetReps * 2.2)));
@@ -2378,7 +2473,12 @@
         let cardCls = '';
         let ringColor = '#10b981';
 
-        if (isMax) {
+        if (isStandby) {
+          phase = 'STANDBY';
+          phaseText = 'STANDBY · 準備待機';
+          cardCls = 'phase-standby';
+          ringColor = '#10b981';
+        } else if (isMax) {
           phase = 'PULL';
           phaseText = 'ONE-SHOT MAX · 限界挑戦';
         } else if (isPrep) {
@@ -2400,17 +2500,17 @@
 
         const r = 108;
         const circ = 2 * Math.PI * r;
-        const progress = isMax ? 1 : Math.max(0, Math.min(1, rem / totalWindow));
+        const progress = (isMax || isStandby) ? 1 : Math.max(0, Math.min(1, rem / totalWindow));
         const dashOffset = circ * (1 - progress);
 
         const displayClock = isMax
           ? String(Math.floor(session.elapsedMax / 60)).padStart(2, '0') + ':' + String(session.elapsedMax % 60).padStart(2, '0')
           : '00:' + String(rem).padStart(2, '0');
 
-        const fireRipple = (!isMax && rem <= 3 && rem > 0);
+        const fireRipple = (!isMax && !isStandby && rem <= 3 && rem > 0);
         const baseSets = session.baseSets || session.sets;
         const addedSets = session.addedSets || 0;
-        const isFinalSurge = !isMax && !isPrep && (session.sets - session.currentSet) <= 1;
+        const isFinalSurge = !isMax && !isStandby && !isPrep && (session.sets - session.currentSet) <= 1;
 
         let plannedTotalReps = 0;
         if (!isMax) {
@@ -2424,7 +2524,7 @@
           const cols = Math.min(session.sets, 18);
           segHtml = '<div class="set-segments" style="grid-template-columns:repeat(' + cols + ',1fr);">';
           for (let i = 1; i <= session.sets; i++) {
-            const st = i < session.currentSet ? 'done' : (i === session.currentSet && !isPrep ? 'active' : '');
+            const st = i < session.currentSet ? 'done' : (i === session.currentSet && !isPrep && !isStandby ? 'active' : '');
             const ext = i > baseSets ? 'extended' : '';
             segHtml += '<div class="set-seg ' + st + ' ' + ext + '"></div>';
           }
@@ -2467,18 +2567,24 @@
                   ${renderAthleteSvg(phase, session.secInSet, targetReps, session.interval)}
                   <div class="chrono-time">${displayClock}</div>
                   <div class="chrono-target">
-                    ${isMax
-                      ? 'HANDS-FREE · TARGET ' + (state.maxRecord + 1) + ' REPS'
-                      : (isPrep ? 'バーを握って待機' : 'TARGET ' + targetReps + ' REPS')}
+                    ${isStandby
+                      ? (isMax ? '準備ができたらSTART' : (session.prepRemaining > 0 ? '開始後 ' + session.prepRemaining + '秒準備カウント' : 'STARTで即開始'))
+                      : (isMax
+                          ? 'HANDS-FREE · TARGET ' + (state.maxRecord + 1) + ' REPS'
+                          : (isPrep ? 'バーを握って待機' : 'TARGET ' + targetReps + ' REPS'))}
                   </div>
                 </div>
               </div>
 
-              ${isPrep ? `
+              ${isStandby ? `
+                <button type="button" class="hud-btn go" id="btnStartStandby" style="width:100%;height:48px;margin-top:4px;font-size:14px;letter-spacing:0.06em;">
+                  ▶ ${isMax ? 'START MAX TIMER' : 'START WORKOUT'}
+                </button>
+              ` : (isPrep ? `
                 <button type="button" class="hud-btn go" id="btnSkipPrep" style="width:100%;height:40px;margin-top:4px;">
                   SKIP → START NOW
                 </button>
-              ` : ''}
+              ` : '')}
             </div>
 
             ${session.microChallenge ? `
@@ -2510,7 +2616,8 @@
             ` : ''}
 
             <div class="hud-controls">
-              <button type="button" class="hud-btn" id="btnPause">${session.paused ? 'RESUME' : 'PAUSE'}</button>
+              <button type="button" class="hud-btn home-exit" id="btnHudHome">HOME</button>
+              <button type="button" class="hud-btn" id="btnPause" ${isStandby ? 'disabled' : ''}>${session.paused ? 'RESUME' : 'PAUSE'}</button>
               <button type="button" class="hud-btn warn" id="btnReset">RESET</button>
               <button type="button" class="hud-btn stop" id="btnStop">FINISH / STOP</button>
             </div>
@@ -2630,7 +2737,7 @@
             <div class="order-sub-actions">
               <button type="button" class="mini-link" id="btnRerollOrder">↻ 別メニュー提案</button>
               <button type="button" class="mini-link" id="btnLightAlt">⚡ 5分時短代替</button>
-              ${state.lastWorkout ? '<button type="button" class="mini-link" id="btnRepeatLast">↺ 前回と同じメニューで即開始</button>' : ''}
+              ${state.lastWorkout ? '<button type="button" class="mini-link" id="btnRepeatLast">↺ 前回と同じメニューで待機開始</button>' : ''}
             </div>
           </section>
 
@@ -3026,34 +3133,91 @@
       // 10. MODALS
       // =========================================================
       function openManualLogModal() {
-        let reps = 40;
-        let sets = 5;
+        let reps = 10;
+        let sets = 1;
         let vest = false;
         let strict = true;
         let date = todayStr();
 
+        const quickRepOptions = [5, 6, 7, 8, 9, 10, 12];
+
+        const buildTitle = (r, s) => {
+          return s === 1
+            ? '手打ち記録: ' + r + '回（1セット）'
+            : '手打ち記録: ' + s + 'セット（計' + r + '回）';
+        };
+
+        const commitManualEntry = (keepOpen) => {
+          const inpReps = document.getElementById('mRepInput');
+          const inpSets = document.getElementById('mSetInput');
+          const inpDate = document.getElementById('mDateInput');
+          const finalReps = Math.max(1, Number(inpReps ? inpReps.value : reps) || reps);
+          const finalSets = Math.max(1, Number(inpSets ? inpSets.value : sets) || sets);
+          const finalDate = (inpDate && inpDate.value) || date || todayStr();
+
+          reps = finalReps;
+          sets = finalSets;
+          date = finalDate;
+
+          recordLog({
+            title: buildTitle(finalReps, finalSets),
+            reps: finalReps,
+            sets: finalSets,
+            vest: vest,
+            strict: strict,
+            completed: false,
+            date: finalDate,
+            isQuick: true
+          });
+
+          if (keepOpen) {
+            render();
+            draw();
+          } else {
+            closeModal();
+            render();
+          }
+        };
+
         const draw = () => {
+          const todayStats = getTodayStats();
           document.getElementById('modalRoot').innerHTML = `
             <div class="modal-backdrop" id="modalBg">
               <div class="modal-sheet">
-                <div class="hud-label"><span>QUICK MANUAL LOG</span><span>手打ち記録</span></div>
-                <h3 style="margin:6px 0 12px;font-size:16px;font-weight:800;">数セット・短時間トレを即記録</h3>
+                <div class="hud-label">
+                  <span>SINGLE-SET MANUAL LOG</span>
+                  <span class="mono" style="color:var(--emerald);">本日累計 ${todayStats.repsToday}回</span>
+                </div>
+                <h3 style="margin:6px 0 10px;font-size:16px;font-weight:800;">1セットごとの回数を記録</h3>
 
                 <div class="form-row">
-                  <label>合計レップ数（回数）</label>
+                  <label>クイック選択（1セット回数）</label>
+                  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;">
+                    ${quickRepOptions.map(n =>
+                      '<button type="button" class="cond-pill ' + (reps === n ? 'active' : '') + '" data-qrep="' + n + '" style="padding:7px 0;font-family:var(--mono);font-size:12px;">' + n + '</button>'
+                    ).join('')}
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <label>レップ数（回数）</label>
                   <div class="stepper">
-                    <button type="button" class="step-btn" id="mRepM10">-10</button>
+                    <button type="button" class="step-btn" id="mRepM5">-5</button>
                     <button type="button" class="step-btn" id="mRepM1">-1</button>
-                    <input type="number" class="input-box" id="mRepInput" value="${reps}" style="text-align:center;font-size:20px;font-weight:800;"/>
+                    <input type="number" class="input-box" id="mRepInput" value="${reps}" min="1" max="200" style="text-align:center;font-size:20px;font-weight:800;"/>
                     <button type="button" class="step-btn" id="mRepP1">+1</button>
-                    <button type="button" class="step-btn" id="mRepP10">+10</button>
+                    <button type="button" class="step-btn" id="mRepP5">+5</button>
                   </div>
                 </div>
 
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
                   <div class="form-row">
-                    <label>セット数</label>
-                    <input type="number" class="input-box" id="mSetInput" value="${sets}" min="1" max="50"/>
+                    <label>セット数（基本 1）</label>
+                    <div class="stepper">
+                      <button type="button" class="step-btn" id="mSetM1" style="width:36px;">-</button>
+                      <input type="number" class="input-box" id="mSetInput" value="${sets}" min="1" max="50" style="text-align:center;font-weight:800;"/>
+                      <button type="button" class="step-btn" id="mSetP1" style="width:36px;">+</button>
+                    </div>
                   </div>
                   <div class="form-row">
                     <label>日付</label>
@@ -3077,40 +3241,55 @@
                   </div>
                 </div>
 
-                <button type="button" class="btn-primary" id="btnSaveManual">記録を追加する</button>
-                <button type="button" class="mini-link" id="btnCancelManual" style="width:100%;margin-top:8px;padding:10px;">キャンセル</button>
+                <button type="button" class="btn-primary" id="btnSaveManual">
+                  ${sets === 1 ? '1セット記録して閉じる（+' + reps + '回）' : sets + 'セット記録して閉じる（+' + reps + '回）'}
+                </button>
+                <button type="button" class="mini-link" id="btnSaveAndNext" style="width:100%;margin-top:8px;padding:10px;color:var(--cyan);border-color:rgba(6,182,212,0.42);">
+                  ＋ 記録して続けて入力（次のセットへ）
+                </button>
+                <button type="button" class="mini-link" id="btnCancelManual" style="width:100%;margin-top:7px;padding:9px;">閉じる</button>
               </div>
             </div>
           `;
 
           document.getElementById('modalBg').onclick = (e) => { if (e.target.id === 'modalBg') closeModal(); };
           document.getElementById('btnCancelManual').onclick = closeModal;
-          document.getElementById('mRepM10').onclick = () => { reps = Math.max(1, reps - 10); draw(); };
+
+          document.querySelectorAll('[data-qrep]').forEach(btn => {
+            btn.onclick = () => {
+              reps = Number(btn.dataset.qrep);
+              draw();
+            };
+          });
+
+          const repInputEl = document.getElementById('mRepInput');
+          repInputEl.onchange = () => {
+            reps = Math.max(1, Number(repInputEl.value) || 1);
+            draw();
+          };
+          const setInputEl = document.getElementById('mSetInput');
+          setInputEl.onchange = () => {
+            sets = Math.max(1, Number(setInputEl.value) || 1);
+            draw();
+          };
+          const dateInputEl = document.getElementById('mDateInput');
+          dateInputEl.onchange = () => {
+            date = dateInputEl.value || todayStr();
+          };
+
+          document.getElementById('mRepM5').onclick = () => { reps = Math.max(1, reps - 5); draw(); };
           document.getElementById('mRepM1').onclick = () => { reps = Math.max(1, reps - 1); draw(); };
           document.getElementById('mRepP1').onclick = () => { reps += 1; draw(); };
-          document.getElementById('mRepP10').onclick = () => { reps += 10; draw(); };
+          document.getElementById('mRepP5').onclick = () => { reps += 5; draw(); };
+          document.getElementById('mSetM1').onclick = () => { sets = Math.max(1, sets - 1); draw(); };
+          document.getElementById('mSetP1').onclick = () => { sets = Math.min(50, sets + 1); draw(); };
           document.getElementById('mStrictOn').onclick = () => { strict = true; draw(); };
           document.getElementById('mStrictOff').onclick = () => { strict = false; draw(); };
           document.getElementById('mVestOff').onclick = () => { vest = false; draw(); };
           document.getElementById('mVestOn').onclick = () => { vest = true; draw(); };
 
-          document.getElementById('btnSaveManual').onclick = () => {
-            const finalReps = Math.max(1, Number(document.getElementById('mRepInput').value) || reps);
-            const finalSets = Math.max(1, Number(document.getElementById('mSetInput').value) || sets);
-            const finalDate = document.getElementById('mDateInput').value || todayStr();
-            recordLog({
-              title: '手打ち記録: ' + finalSets + 'セット（計' + finalReps + '回）',
-              reps: finalReps,
-              sets: finalSets,
-              vest: vest,
-              strict: strict,
-              completed: false,
-              date: finalDate,
-              isQuick: true
-            });
-            closeModal();
-            render();
-          };
+          document.getElementById('btnSaveManual').onclick = () => commitManualEntry(false);
+          document.getElementById('btnSaveAndNext').onclick = () => commitManualEntry(true);
         };
         draw();
       }
@@ -3175,7 +3354,7 @@
 
                 <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:8px;margin-top:8px;">
                   <button type="button" class="hud-btn" id="btnSavePreset">プリセット保存</button>
-                  <button type="button" class="hud-btn go" id="btnRunFree">START（約${totalMin}分）</button>
+                  <button type="button" class="hud-btn go" id="btnRunFree">準備画面へ（約${totalMin}分）</button>
                 </div>
 
                 ${state.customPresets.length > 0 ? `
@@ -3323,6 +3502,7 @@
         const extraReps = monthLogs.reduce((s, l) => s + l.reps, 0);
         const totalMonthReps = (base ? base.reps : 0) + extraReps;
         const totalMonthDays = (base ? base.days : 0) + new Set(monthLogs.map(l => l.date)).size;
+        const headerLabel = base ? ('2026年 ' + base.label) : (monthKey.slice(0, 4) + '年 ' + Number(monthKey.slice(5, 7)) + '月');
 
         const grouped = {};
         monthLogs.forEach(l => {
@@ -3336,7 +3516,7 @@
             <div class="modal-sheet">
               <div class="hud-label"><span>MONTHLY LOG DETAIL</span><span>${monthKey}</span></div>
               <h3 style="margin:6px 0 4px;font-size:17px;font-weight:800;">
-                ${base ? '2026年 ' + base.label : monthKey} 合計 ${totalMonthReps.toLocaleString()}回（${totalMonthDays}日）
+                ${headerLabel} 合計 ${totalMonthReps.toLocaleString()}回（${totalMonthDays}日）
               </h3>
               ${base ? '<p style="font-size:11px;color:var(--muted);margin:0 0 12px;">2026年ベースライン集計: ' + base.reps.toLocaleString() + '回 / ' + base.days + '日</p>' : ''}
 
@@ -3387,23 +3567,41 @@
         });
       }
 
+      function applyImportedJson(rawText) {
+        try {
+          const parsed = JSON.parse(rawText);
+          if (!parsed || typeof parsed !== 'object') throw new Error();
+          state = Object.assign(defaultState(), parsed);
+          state.schemaVersion = 5;
+          if (!Array.isArray(state.logs)) state.logs = [];
+          saveState();
+          closeModal();
+          showBanner('データを復元しました（累計 ' + getTotalReps().toLocaleString() + '回）');
+          render();
+        } catch (e) {
+          showBanner('JSON形式が正しくありません');
+        }
+      }
+
       function openJsonBackupModal(isImport) {
         const jsonStr = JSON.stringify(state, null, 2);
         document.getElementById('modalRoot').innerHTML = `
           <div class="modal-backdrop" id="jbBg">
             <div class="modal-sheet">
-              <div class="hud-label"><span>MULTI-YEAR BACKUP</span><span>JSON v5</span></div>
+              <div class="hud-label"><span>DATA BACKUP (MULTI-YEAR v5)</span><span>JSON</span></div>
               <h3 style="margin:6px 0 8px;font-size:15px;font-weight:800;">${isImport ? 'JSONデータ復元' : 'JSONバックアップ書き出し'}</h3>
+              <textarea id="jsonArea" class="input-box" style="height:150px;padding:10px;font-size:11px;line-height:1.4;" ${isImport ? 'placeholder="バックアップJSONを貼り付け、または下のファイルから読込"' : 'readonly'}>${isImport ? '' : jsonStr}</textarea>
+              <button type="button" class="btn-primary" id="btnJsonAction">${isImport ? '貼り付けJSONから復元する' : 'クリップボードにコピー'}</button>
               ${isImport ? `
-                <div style="margin-bottom:8px;">
-                  <input type="file" id="jsonFileInput" accept=".json,application/json" class="input-box" style="padding:8px;font-size:12px;"/>
-                </div>
-              ` : ''}
-              <textarea id="jsonArea" class="input-box" style="height:150px;padding:10px;font-size:11px;line-height:1.4;" ${isImport ? 'placeholder="バックアップJSONを貼り付け、または上のファイルを選択"' : 'readonly'}>${isImport ? '' : jsonStr}</textarea>
-              <div style="display:grid;grid-template-columns:${isImport ? '1fr' : '1fr 1fr'};gap:8px;margin-top:10px;">
-                ${!isImport ? '<button type="button" class="hud-btn" id="btnDownloadJson" style="margin-top:0;height:44px;">.json 保存</button>' : ''}
-                <button type="button" class="btn-primary" id="btnJsonAction" style="margin-top:0;">${isImport ? '復元を実行する' : 'クリップボードにコピー'}</button>
-              </div>
+                <input type="file" id="jsonFileInput" accept=".json,application/json" style="display:none;" />
+                <button type="button" class="mini-link" id="btnJsonFilePick" style="width:100%;margin-top:8px;padding:10px;color:var(--cyan);border-color:rgba(6,182,212,0.4);">
+                  .json ファイルを選択して復元
+                </button>
+              ` : `
+                <button type="button" class="mini-link" id="btnJsonDownload" style="width:100%;margin-top:8px;padding:10px;color:var(--cyan);border-color:rgba(6,182,212,0.4);">
+                  .json ファイルとして保存（推奨）
+                </button>
+              `}
               <button type="button" class="mini-link" id="btnCloseJb" style="width:100%;margin-top:8px;padding:9px;">閉じる</button>
             </div>
           </div>
@@ -3411,23 +3609,15 @@
         document.getElementById('jbBg').onclick = (e) => { if (e.target.id === 'jbBg') closeModal(); };
         document.getElementById('btnCloseJb').onclick = closeModal;
 
-        const fileInput = document.getElementById('jsonFileInput');
-        if (fileInput) {
-          fileInput.onchange = () => {
-            const file = fileInput.files && fileInput.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-              const area = document.getElementById('jsonArea');
-              if (area && typeof reader.result === 'string') area.value = reader.result;
-            };
-            reader.readAsText(file);
+        if (!isImport) {
+          document.getElementById('btnJsonAction').onclick = () => {
+            const area = document.getElementById('jsonArea');
+            area.select();
+            document.execCommand('copy');
+            showBanner('JSONをコピーしました');
+            closeModal();
           };
-        }
-
-        const dlBtn = document.getElementById('btnDownloadJson');
-        if (dlBtn) {
-          dlBtn.onclick = () => {
+          document.getElementById('btnJsonDownload').onclick = () => {
             try {
               const blob = new Blob([jsonStr], { type: 'application/json' });
               const url = URL.createObjectURL(blob);
@@ -3437,37 +3627,26 @@
               document.body.appendChild(a);
               a.click();
               document.body.removeChild(a);
-              URL.revokeObjectURL(url);
-              showBanner('.json バックアップをダウンロードしました');
+              setTimeout(() => URL.revokeObjectURL(url), 1000);
+              showBanner('バックアップファイルを保存しました');
             } catch (e) {
-              showBanner('ファイル保存に失敗しました');
+              showBanner('ファイル保存に失敗しました（コピーをご利用ください）');
             }
           };
+        } else {
+          document.getElementById('btnJsonAction').onclick = () => {
+            applyImportedJson(document.getElementById('jsonArea').value);
+          };
+          const fileInput = document.getElementById('jsonFileInput');
+          document.getElementById('btnJsonFilePick').onclick = () => fileInput.click();
+          fileInput.onchange = (ev) => {
+            const file = ev.target.files && ev.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => applyImportedJson(String(reader.result || ''));
+            reader.readAsText(file);
+          };
         }
-
-        document.getElementById('btnJsonAction').onclick = () => {
-          const area = document.getElementById('jsonArea');
-          if (!isImport) {
-            area.select();
-            document.execCommand('copy');
-            showBanner('JSONをコピーしました');
-            closeModal();
-          } else {
-            try {
-              const parsed = JSON.parse(area.value);
-              if (!parsed || typeof parsed !== 'object') throw new Error();
-              state = Object.assign(defaultState(), parsed);
-              state.schemaVersion = 5;
-              if (!Array.isArray(state.logs)) state.logs = [];
-              saveState();
-              closeModal();
-              showBanner('データを復元しました（v5）');
-              render();
-            } catch (e) {
-              showBanner('JSON形式が正しくありません');
-            }
-          }
-        };
       }
 
       // =========================================================
@@ -3477,7 +3656,7 @@
         const topTag = document.getElementById('topStageTag');
         if (topTag) {
           topTag.textContent = session
-            ? 'ULTRA-FOCUS HUD · ACTIVE'
+            ? (session.standby ? 'ULTRA-FOCUS HUD · STANDBY' : 'ULTRA-FOCUS HUD · ACTIVE')
             : 'STAGE ' + state.currentStage + '/9 · ' + getTotalReps().toLocaleString() + ' REPS';
         }
 
@@ -3524,6 +3703,9 @@
         const wakeBtn = document.getElementById('btnWakeBadge');
         if (wakeBtn) wakeBtn.onclick = () => { requestWakeLock(); render(); };
 
+        const startStandbyBtn = document.getElementById('btnStartStandby');
+        if (startStandbyBtn) startStandbyBtn.onclick = beginStandbySession;
+
         const skipBtn = document.getElementById('btnSkipPrep');
         if (skipBtn) skipBtn.onclick = skipPrep;
 
@@ -3535,16 +3717,24 @@
           };
         }
 
-        const ext1Btn = document.getElementById('btnExtend1');
-        if (ext1Btn) ext1Btn.onclick = () => extendActiveSets(1);
+        const ext1 = document.getElementById('btnExtend1');
+        if (ext1) ext1.onclick = () => extendActiveSets(1);
 
-        const ext3Btn = document.getElementById('btnExtend3');
-        if (ext3Btn) ext3Btn.onclick = () => extendActiveSets(3);
+        const ext3 = document.getElementById('btnExtend3');
+        if (ext3) ext3.onclick = () => extendActiveSets(3);
 
-        document.getElementById('btnPause').onclick = () => {
-          session.paused = !session.paused;
-          render();
-        };
+        const homeBtn = document.getElementById('btnHudHome');
+        if (homeBtn) homeBtn.onclick = openReturnHomeConfirmModal;
+
+        const pauseBtn = document.getElementById('btnPause');
+        if (pauseBtn) {
+          pauseBtn.onclick = () => {
+            if (session.standby) return;
+            session.paused = !session.paused;
+            render();
+          };
+        }
+
         document.getElementById('btnReset').onclick = resetActiveSession;
         document.getElementById('btnStop').onclick = stopSessionEarly;
       }
@@ -3617,14 +3807,12 @@
         }
 
         document.getElementById('btnOpenRoadmap').onclick = openRoadmapModal;
-        const directMax = document.getElementById('btnDirectMaxInput');
-        if (directMax) {
-          directMax.onclick = (e) => {
+        document.getElementById('btnTileMax').onclick = (e) => {
+          if (e.target && e.target.id === 'btnDirectMaxInput') {
             e.stopPropagation();
             openMaxResultModal({ sessionStartDateKey: todayStr() });
-          };
-        }
-        document.getElementById('btnTileMax').onclick = () => {
+            return;
+          }
           startWorkout({
             mode: 'max',
             title: 'MAX一発勝負チャレンジ（目標 ' + (state.maxRecord + 1) + '回）'
@@ -3658,8 +3846,11 @@
       }
 
       function bindLogEvents() {
-        document.querySelectorAll('[data-year]').forEach(btn => {
-          btn.onclick = () => { selectedLogYear = btn.dataset.year; render(); };
+        document.querySelectorAll('[data-year]').forEach(chip => {
+          chip.onclick = () => {
+            selectedLogYear = chip.dataset.year;
+            render();
+          };
         });
         document.querySelectorAll('[data-month]').forEach(row => {
           row.onclick = () => openMonthDetailModal(row.dataset.month);
