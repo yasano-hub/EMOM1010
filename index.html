@@ -1455,6 +1455,10 @@
         return false;
       }
 
+      /**
+       * Counts unique completed EMOM sessions.
+       * Imported sessions are deduplicated by emomSessionKey so 10-set logs count as 1 completion.
+       */
       function getCompletedEmomCount(s) {
         const st = s || state;
         const seenImportedSessions = new Set();
@@ -1471,6 +1475,21 @@
           }
         });
         return count;
+      }
+
+      /**
+       * Removes 'tr-emom-30' when completed EMOM sessions < 30,
+       * and removes 'tr-emom-10' when completed EMOM sessions < 10.
+       */
+      function enforceEmomTrophyConsistency(st) {
+        if (!st || !Array.isArray(st.unlockedTrophies)) return;
+        const completedCount = getCompletedEmomCount(st);
+        if (completedCount < 30) {
+          st.unlockedTrophies = st.unlockedTrophies.filter(id => id !== 'tr-emom-30');
+        }
+        if (completedCount < 10) {
+          st.unlockedTrophies = st.unlockedTrophies.filter(id => id !== 'tr-emom-10');
+        }
       }
 
       function getMaxStreak(s) {
@@ -1667,6 +1686,7 @@
           if (merged.questDate !== t || merged.questTier !== tier || !Array.isArray(merged.dailyQuestIds) || merged.dailyQuestIds.length !== 3) {
             merged.questDate = t; merged.questTier = tier; merged.dailyQuestIds = pickDailyQuests(t, merged.profile.currentStageIdx);
           }
+          enforceEmomTrophyConsistency(merged);
           return merged;
         } catch (e) {
           return defaultState();
@@ -1936,7 +1956,7 @@
         ta.value = text;
         document.body.appendChild(ta);
         ta.select();
-        document.execCommand('copy');
+        try { document.execCommand('copy'); } catch (e) {}
         document.body.removeChild(ta);
         showBanner('X/LINE用シェア文をコピーしました！');
       }
@@ -2083,6 +2103,7 @@
           }
         }
         const newly = checkTrophyUnlocks();
+        enforceEmomTrophyConsistency(state);
         saveState();
         if (newly === 0 && !entry.completed) showBanner('+' + entry.reps + '回 記録完了');
       }
@@ -2200,10 +2221,12 @@
                 ${step === 3 ? `
                   <h3 style="margin:8px 0 6px;font-size:17px;font-weight:800;">今の実力に合わせたスタート地点設定</h3>
                   <div class="form-row">
-                    <label>体重（kg）</label>
+                    <label>体重（kg・1kg刻み／直接入力対応）</label>
                     <div class="stepper">
                       <button type="button" class="step-btn" id="obWm5">-5</button>
-                      <div class="mono" style="flex:1;text-align:center;font-size:20px;font-weight:800;color:var(--cyan);">${weightKg} kg</div>
+                      <button type="button" class="step-btn" id="obWm1">-1</button>
+                      <input type="number" class="input-box" id="obWInp" min="35" max="150" step="1" value="${weightKg}" style="flex:1;text-align:center;font-size:19px;font-weight:800;color:var(--cyan);" aria-label="体重 (kg)" />
+                      <button type="button" class="step-btn" id="obWp1">+1</button>
                       <button type="button" class="step-btn" id="obWp5">+5</button>
                     </div>
                   </div>
@@ -2239,9 +2262,17 @@
             document.getElementById('obB2').onclick = () => { step = 1; draw(); };
             document.getElementById('obN2').onclick = () => { step = 3; draw(); };
           } else {
+            const setWeight = val => {
+              const num = Number(val);
+              weightKg = Number.isFinite(num) ? Math.min(150, Math.max(35, Math.round(num))) : 65;
+            };
             document.getElementById('obB3').onclick = () => { step = 2; draw(); };
-            document.getElementById('obWm5').onclick = () => { weightKg = Math.max(35, weightKg - 5); draw(); };
-            document.getElementById('obWp5').onclick = () => { weightKg = Math.min(150, weightKg + 5); draw(); };
+            document.getElementById('obWm5').onclick = () => { setWeight(weightKg - 5); draw(); };
+            document.getElementById('obWm1').onclick = () => { setWeight(weightKg - 1); draw(); };
+            document.getElementById('obWp1').onclick = () => { setWeight(weightKg + 1); draw(); };
+            document.getElementById('obWp5').onclick = () => { setWeight(weightKg + 5); draw(); };
+            const wInp = document.getElementById('obWInp');
+            wInp.onchange = e => { setWeight(e.target.value); draw(); };
             document.querySelectorAll('[data-lvl]').forEach(b => b.onclick = () => { selectedLevel = LEVEL_PRESETS.find(p => p.idx === Number(b.dataset.lvl)) || LEVEL_PRESETS[0]; draw(); });
             document.querySelectorAll('[data-wg]').forEach(b => b.onclick = () => { weeklyGoal = Number(b.dataset.wg); draw(); });
             document.getElementById('obFinish').onclick = () => {
@@ -2693,7 +2724,7 @@
           const item = state.logs.find(x => x.id === b.dataset.dl); if (!item) return;
           openDeleteConfirmModal({
             title: '記録を削除しますか？', message: item.title + '（+' + item.reps + '回）を削除します。', confirmLabel: '削除する',
-            onConfirm: () => { state.logs = state.logs.filter(x => x.id !== item.id); saveState(); render(); openMonthDetailModal(monthKey); },
+            onConfirm: () => { state.logs = state.logs.filter(x => x.id !== item.id); enforceEmomTrophyConsistency(state); saveState(); render(); openMonthDetailModal(monthKey); },
             onCancel: () => openMonthDetailModal(monthKey)
           });
         });
@@ -2701,7 +2732,6 @@
 
       // =========================================================
       // 11B. PULLUPTRACKER / EXTERNAL JSON STRICT EMOM IMPORTER
-      //      (Session-based completion & strict 40-120s grouping)
       // =========================================================
       function parseIsoMs(iso) {
         if (!iso) return NaN;
@@ -2886,6 +2916,7 @@
 
         state.unlockedTrophies = [];
         checkTrophyUnlocks();
+        enforceEmomTrophyConsistency(state);
         saveState();
         showBanner('PullUpTracker ' + addedCount + '件取込 · STAGE ' + nextStage + ' 挑戦中 · EMOM完走' + getCompletedEmomCount() + '回');
         return true;
@@ -2922,6 +2953,7 @@
             state.onboardingCompleted = true;
           }
           const newly = checkTrophyUnlocks();
+          enforceEmomTrophyConsistency(state);
           saveState();
           closeModal();
           showBanner('復元完了（' + getTotalReps().toLocaleString() + '回' + (newly > 0 ? ' · トロフィー' + newly + '個解放！' : '') + '）');
@@ -2952,7 +2984,7 @@
           };
         }
         document.getElementById('jbAct').onclick = () => {
-          if (!isImport) { const a = document.getElementById('jbArea'); a.select(); document.execCommand('copy'); showBanner('コピーしました'); closeModal(); }
+          if (!isImport) { const a = document.getElementById('jbArea'); a.select(); try { document.execCommand('copy'); } catch (e) {} showBanner('コピーしました'); closeModal(); }
           else applyImportedJson(document.getElementById('jbArea').value);
         };
       }
@@ -3027,7 +3059,7 @@
         document.getElementById('btnUndoLog').onclick = () => {
           if (!state.logs.length) return showBanner('取消対象なし');
           const latest = state.logs[0];
-          openDeleteConfirmModal({ title:'直前の記録を取り消しますか？', message:latest.title+'（+'+latest.reps+'回）を削除します。', confirmLabel:'取り消す', onConfirm:()=>{ state.logs.shift(); saveState(); closeModal(); render(); } });
+          openDeleteConfirmModal({ title:'直前の記録を取り消しますか？', message:latest.title+'（+'+latest.reps+'回）を削除します。', confirmLabel:'取り消す', onConfirm:()=>{ state.logs.shift(); enforceEmomTrophyConsistency(state); saveState(); closeModal(); render(); } });
         };
         document.getElementById('btnExportJson').onclick = () => openJsonBackupModal(false);
         document.getElementById('btnImportJson').onclick = () => openJsonBackupModal(true);
@@ -3062,7 +3094,10 @@
         };
         document.getElementById('btnQuickLog').onclick = openManualLogModal;
         document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => { currentTab = b.dataset.tab; render(); });
-        checkTrophyUnlocks(); render();
+        checkTrophyUnlocks();
+        enforceEmomTrophyConsistency(state);
+        saveState();
+        render();
         if (!state.onboardingCompleted) openOnboardingModal(1);
       }
 
