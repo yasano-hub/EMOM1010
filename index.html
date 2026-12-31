@@ -844,33 +844,6 @@
       cursor: default;
     }
 
-    /* Guide Tabs */
-    .guide-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      margin: 8px 0 10px;
-    }
-
-    .guide-tab-btn {
-      padding: 7px 3px;
-      border-radius: 8px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-      line-height: 1.25;
-    }
-
-    .guide-tab-btn.active {
-      background: var(--cyan-dim);
-      border-color: rgba(6, 182, 212, 0.55);
-      color: var(--cyan);
-    }
-
     /* Stage Cards & Top-Right Accordion Button */
     .filter-scroll {
       display: flex;
@@ -995,19 +968,6 @@
       font-family: var(--mono);
       font-weight: 800;
       font-size: 11px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .del-sm {
-      padding: 9px 9px;
-      border-radius: 10px;
-      border: 1px solid rgba(244, 63, 94, 0.4);
-      background: var(--red-dim);
-      color: #fb7185;
-      font-family: var(--mono);
-      font-weight: 800;
-      font-size: 10px;
       cursor: pointer;
       flex-shrink: 0;
     }
@@ -1209,6 +1169,40 @@
     .max-result-stage.tier-conquered { border-color: rgba(245, 158, 11, 0.85) !important; }
     .max-result-stage.tier-newbest { border-color: rgba(16, 185, 129, 0.8) !important; }
     .max-result-stage.tier-tied { border-color: rgba(245, 158, 11, 0.65) !important; }
+
+    /* Guide Tabs & Free EMOM Presets */
+    .guide-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin: 10px 0;
+    }
+    .guide-tab-btn {
+      padding: 7px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .guide-tab-btn.active {
+      background: var(--cyan-dim);
+      border-color: rgba(6, 182, 212, 0.55);
+      color: var(--cyan);
+    }
+    .preset-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
   </style>
 </head>
 <body>
@@ -1270,10 +1264,9 @@
       'use strict';
 
       // =========================================================
-      // 1. STORAGE KEY & 11-STAGE ROADMAP (Stage 0 - 10)
+      // 1. STORAGE KEY & CLEAN 11-STAGE ROADMAP (Stage 0 - 10)
       // =========================================================
       const STORAGE_KEY = 'iron_emom_10x10_road_v1';
-      const MASTER_STAGE_ID = 10;
 
       const ROADMAP_STAGES = [
         {
@@ -1282,7 +1275,7 @@
           name: 'Stage 0: ぶら下がり＆ネガティブ入門',
           spec: 'ネガティブ懸垂 4回 × 5セット（90秒間隔・計20回）',
           reps: 4, sets: 5, interval: 90, kind: 'negative',
-          desc: '台やジャンプでアゴがバーより上にくる姿勢になり、3〜4秒かけてゆっくり降ろす。難しい日は10〜15秒ぶら下がるだけでもOK。'
+          desc: 'ジャンプや台を使ってアゴがバーより上にくる高さから、3〜4秒かけてゆっくり降りる。まだ引き上がらない場合は10〜15秒のぶら下がり（デッドハング）でもOK。'
         },
         {
           id: 1, code: 'STG 1', short: '1×6',
@@ -1298,7 +1291,7 @@
           name: 'Stage 2: 2回EMOM定着 2×7',
           spec: 'ストリクト懸垂 2回 × 7セット（75秒間隔・計14回）',
           reps: 2, sets: 7, interval: 75, kind: 'strict',
-          desc: '休憩を75秒へ短縮。反動を使わず丁寧に2回ずつ積み上げる。'
+          desc: '休憩を75秒へ短縮。反動を使わずボトムから丁寧に2回ずつ積み上げる。'
         },
         {
           id: 3, code: 'STG 3', short: '3×7',
@@ -1306,7 +1299,7 @@
           name: 'Stage 3: 3回EMOM導入 3×7',
           spec: 'ストリクト懸垂 3回 × 7セット（60秒間隔・計21回）',
           reps: 3, sets: 7, interval: 60, kind: 'strict',
-          desc: '標準の60秒間隔EMOMへ突入。呼吸と握力の回復リズムを掴む。'
+          desc: '標準の60秒間隔EMOMへ突入。呼吸とグリップの回復リズムを掴む。'
         },
         {
           id: 4, code: 'STG 4', short: '3×8',
@@ -1340,7 +1333,7 @@
           reps: 7, sets: 10, interval: 60, kind: 'strict',
           desc: '毎分7回・合計70回。カードタップで即挑戦、右上「段階選択」で細分化も可能。',
           subSteps: [
-            { subId: '7-1', label: '7-1', title: 'Stage 7-1: 6×8 + 7×2（計62回）', spec: '60秒間隔・計62回', reps: 6, sets: 10, interval: 60, kind: 'strict', repPlan: [6,6,6,6,6,6,6,6,7,7] },
+            { subId: '7-1', label: '7-1', title: 'Stage 7-1: 6×10 + 7×2相当（計62回）', spec: '60秒間隔・計62回', reps: 6, sets: 10, interval: 60, kind: 'strict', repPlan: [6,6,6,6,6,6,6,6,7,7] },
             { subId: '7-2', label: '7-2', title: 'Stage 7-2: 7×5 + 6×5（計65回）', spec: '60秒間隔・計65回', reps: 7, sets: 10, interval: 60, kind: 'strict', repPlan: [7,7,7,7,7,6,6,6,6,6] },
             { subId: '7-3', label: '7-3', title: 'Stage 7-3: 7×10 完走（計70回）', spec: '60秒間隔・計70回', reps: 7, sets: 10, interval: 60, kind: 'strict', repPlan: [7,7,7,7,7,7,7,7,7,7] }
           ]
@@ -1386,6 +1379,8 @@
         }
       ];
 
+      const MASTER_STAGE_ID = 10;
+
       const ALL_SUBSTEP_IDS = [];
       ROADMAP_STAGES.forEach(s => {
         if (Array.isArray(s.subSteps)) s.subSteps.forEach(sub => ALL_SUBSTEP_IDS.push(sub.subId));
@@ -1428,6 +1423,7 @@
 
       // =========================================================
       // 2. 108 TROPHIES (80 STANDARD + 28 SECRET)
+      //    Strictly activated only after actual records exist!
       // =========================================================
       function hasActualTrainingRecords(s) {
         const st = s || state;
@@ -1457,6 +1453,24 @@
         if (isStageCleared(s, stgNum)) return true;
         if (Array.isArray(s.clearedSubSteps) && s.clearedSubSteps.includes(subId)) return true;
         return false;
+      }
+
+      function getCompletedEmomCount(s) {
+        const st = s || state;
+        const seenImportedSessions = new Set();
+        let count = 0;
+        (st.logs || []).forEach(l => {
+          if (!l || l.isQuick || l.isMaxChallenge || !l.completed) return;
+          if (l.emomSessionKey) {
+            if (!seenImportedSessions.has(l.emomSessionKey)) {
+              seenImportedSessions.add(l.emomSessionKey);
+              count += 1;
+            }
+          } else {
+            count += 1;
+          }
+        });
+        return count;
       }
 
       function getMaxStreak(s) {
@@ -1524,9 +1538,9 @@
           { id: 'tr-neg-1', secret: false, title: 'NEGATIVE PIONEER', desc: 'ネガティブ懸垂を記録', check: s => (s.logs || []).some(l => l.kind === 'negative') },
           { id: 'tr-neg-50', secret: false, title: 'GRAVITY BRAKE 50', desc: 'ネガティブ累計50回', check: s => (s.logs || []).filter(l => l.kind === 'negative').reduce((a,b)=>a+(b.reps||0),0) >= 50 },
           { id: 'tr-neg-150', secret: false, title: 'ECCENTRIC MASTER 150', desc: 'ネガティブ累計150回', check: s => (s.logs || []).filter(l => l.kind === 'negative').reduce((a,b)=>a+(b.reps||0),0) >= 150 },
-          { id: 'tr-emom-1', secret: false, title: 'CLOCKWORK FIRST', desc: 'EMOM初完走', check: s => (s.logs || []).some(l => !l.isQuick && !l.isMaxChallenge && l.completed) },
-          { id: 'tr-emom-10', secret: false, title: 'CLOCKWORK 10', desc: 'EMOM10回完走', check: s => (s.logs || []).filter(l => !l.isQuick && !l.isMaxChallenge && l.completed).length >= 10 },
-          { id: 'tr-emom-30', secret: false, title: 'METRONOME 30', desc: 'EMOM30回完走', check: s => (s.logs || []).filter(l => !l.isQuick && !l.isMaxChallenge && l.completed).length >= 30 },
+          { id: 'tr-emom-1', secret: false, title: 'CLOCKWORK FIRST', desc: 'EMOM初完走', check: s => getCompletedEmomCount(s) >= 1 },
+          { id: 'tr-emom-10', secret: false, title: 'CLOCKWORK 10', desc: 'EMOM10回完走', check: s => getCompletedEmomCount(s) >= 10 },
+          { id: 'tr-emom-30', secret: false, title: 'METRONOME 30', desc: 'EMOM30回完走', check: s => getCompletedEmomCount(s) >= 30 },
           { id: 'tr-dv-30', secret: false, title: 'DAILY 30 SURGE', desc: '1日30回達成', check: s => getBestSingleDayReps(s) >= 30 },
           { id: 'tr-dv-50', secret: false, title: 'DAILY 50 HALF-TON', desc: '1日50回達成', check: s => getBestSingleDayReps(s) >= 50 },
           { id: 'tr-dv-80', secret: false, title: 'DAILY 80 STORM', desc: '1日80回達成', check: s => getBestSingleDayReps(s) >= 80 },
@@ -1534,7 +1548,6 @@
           { id: 'tr-dv-120', secret: false, title: 'OVER 100 CLUB', desc: '1日120回達成', check: s => getBestSingleDayReps(s) >= 120 }
         );
 
-        // 28 Secret Trophies
         const secrets = [
           ['sec-05','SECRET: 夜明けの鉄棒番長','05時台に記録', s => (s.logs||[]).some(l => l.time && l.time.startsWith('05:'))],
           ['sec-00','SECRET: 真夜中の重力反逆者','00時台に記録', s => (s.logs||[]).some(l => l.time && l.time.startsWith('00:'))],
@@ -1558,7 +1571,7 @@
           ['sec-s14','SECRET: 14日ノンストップ','14日連続', s => getMaxStreak(s) >= 14],
           ['sec-s30','SECRET: 30日連続の狂気','30日連続', s => getMaxStreak(s) >= 30],
           ['sec-m5','SECRET: 限界測定マニア','MAX挑戦5回', s => (s.logs||[]).filter(l=>l.isMaxChallenge).length >= 5],
-          ['sec-cp3','SECRET: マイプリセット職人','マイプリセット保存またはフリーEMOM完走', s => (s.customPresets||[]).length >= 1 || (s.logs||[]).some(l=>l.isFree && l.completed)],
+          ['sec-cp3','SECRET: フリーEMOM開拓者','フリーEMOMを1回完走', s => (s.logs||[]).some(l=>l.isFree && l.completed)],
           ['sec-chime','SECRET: 禅の鐘','CHIMEで記録', s => s.sfxMode === 'chime' && (s.logs||[]).length >= 1],
           ['sec-mute','SECRET: 無音の暗殺者','MUTEでEMOM完走', s => s.sfxMode === 'mute' && (s.logs||[]).some(l=>!l.isQuick && l.completed)],
           ['sec-zero','SECRET: 0回からの下剋上','0回開始→Stage4以上クリア', s => (s.profile && s.profile.initialLevel === 0) && isStageCleared(s, 4)],
@@ -1572,7 +1585,7 @@
       const TROPHIES = buildAllTrophies();
 
       // =========================================================
-      // 3. DATE, SEEDED RNG & STORAGE
+      // 3. DATE, SEEDED RNG & ZERO-BASELINE STORAGE
       // =========================================================
       function dateToKey(d) {
         return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -1615,7 +1628,7 @@
       function defaultState() {
         const t = todayStr();
         return {
-          schemaVersion: 7,
+          schemaVersion: 5,
           onboardingCompleted: false,
           profile: { weightKg: 65, initialLevel: 0, weeklyGoal: 3, currentStageIdx: 0 },
           clearedStages: [],
@@ -1625,9 +1638,9 @@
           prepSeconds: 10,
           sfxMode: 'beep',
           bgmMode: 'off',
+          freePresets: [],
           importedBaseline: { totalReps: 0, totalDays: 0, months: [] },
           logs: [],
-          customPresets: [],
           unlockedTrophies: [],
           questDate: t,
           questTier: 'beg',
@@ -1646,8 +1659,8 @@
           if (!Array.isArray(merged.logs)) merged.logs = [];
           if (!Array.isArray(merged.clearedStages)) merged.clearedStages = [];
           if (!Array.isArray(merged.clearedSubSteps)) merged.clearedSubSteps = [];
-          if (!Array.isArray(merged.customPresets)) merged.customPresets = [];
           if (!Array.isArray(merged.unlockedTrophies)) merged.unlockedTrophies = [];
+          if (!Array.isArray(merged.freePresets)) merged.freePresets = [];
           if (merged.profile.currentStageIdx > MASTER_STAGE_ID) merged.profile.currentStageIdx = MASTER_STAGE_ID;
           const t = todayStr();
           const tier = getTierKey(merged.profile.currentStageIdx);
@@ -1662,6 +1675,7 @@
 
       let state = loadState();
       let trophyFilter = 'ALL';
+      let guideTab = 0;
       let expandedRoadmapStageId = state.profile.currentStageIdx >= 7 ? state.profile.currentStageIdx : null;
 
       function saveState() {
@@ -2070,7 +2084,7 @@
         }
         const newly = checkTrophyUnlocks();
         saveState();
-        if (newly === 0 && !entry.completed) showBanner('+' + entry.reps + '回 記録完了（' + (entry.date || todayStr()) + '）');
+        if (newly === 0 && !entry.completed) showBanner('+' + entry.reps + '回 記録完了');
       }
 
       let trophyQueue = [], trophyActive = false;
@@ -2147,7 +2161,7 @@
       }
 
       // =========================================================
-      // 9. ONBOARDING (3-STEP) & GUIDE (4-TAB PLAIN LANGUAGE)
+      // 9. ONBOARDING & 4-TAB GUIDE
       // =========================================================
       function openOnboardingModal(initialStep) {
         let step = initialStep || 1;
@@ -2159,44 +2173,34 @@
           document.getElementById('modalRoot').innerHTML = `
             <div class="modal-backdrop">
               <div class="modal-sheet">
-                <div class="hud-label"><span style="color:var(--cyan);">ROAD TO 100 REPS</span><span class="mono">${step}/3</span></div>
+                <div class="hud-label"><span style="color:var(--cyan);">CONCEPT · ROAD TO 100 REPS</span><span class="mono">${step}/3</span></div>
                 ${step === 1 ? `
                   <h3 style="margin:8px 0 6px;font-size:17px;font-weight:800;">懸垂0回から、10分で100回引ける自分へ。</h3>
-                  <p style="margin:0 0 10px;font-size:12px;color:#cbd5e1;line-height:1.6;">
-                    いきなり連続100回は無理でも、<b>「1分ごとに10回引いて、残りの秒数は休む」を10回くり返す（＝EMOM / イーモム）</b>なら、誰でも100回に届きます。
+                  <p style="margin:0 0 10px;font-size:12px;color:#cbd5e1;line-height:1.55;">
+                    <b>EMOM（イーモム）</b>とは「1分ごとに10回引いて残りの秒数は休む」を繰り返すシンプルなトレーニング法です。10セット続ければ合計100回に到達します。
                   </p>
                   <div class="card" style="padding:11px;margin-bottom:10px;border-color:rgba(16,185,129,0.35);">
-                    <div style="font-size:12px;font-weight:800;color:var(--emerald);">● 1ラウンドの例（10回×10セット時）</div>
-                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:4px;line-height:1.55;">
-                      タイマーが鳴ったら10回引く（約15秒）→ 次の1分が来るまでゆっくり休む（約45秒）。これを10セット続けます。
+                    <div style="font-size:12px;font-weight:800;color:var(--emerald);">● 1ラウンドの仕組み</div>
+                    <div style="font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5;">
+                      0:00にスタートして規定回数を引き、余った秒数は休憩。0回スタートは90秒間隔のネガティブ懸垂から安全に始めます。
                     </div>
                   </div>
                   <button type="button" class="btn-primary" id="obN1">次へ：安全な始め方・フォーム基準 ›</button>
-                  <button type="button" class="mini-link" id="obDemo" style="width:100%;margin-top:8px;padding:10px;color:var(--cyan);border-color:rgba(6,182,212,0.4);">⚡ まずは1分だけお試し体験</button>
+                  <button type="button" class="mini-link" id="obDemo" style="width:100%;margin-top:8px;padding:10px;color:var(--cyan);border-color:rgba(6,182,212,0.4);">⚡ 1分お試し体験（デモ1セット）</button>
                 ` : ''}
                 ${step === 2 ? `
-                  <h3 style="margin:8px 0 6px;font-size:17px;font-weight:800;">懸垂0回でも大丈夫！安全な始め方</h3>
-                  <div class="card" style="padding:10px;margin-bottom:7px;">
-                    <div style="font-size:12px;font-weight:800;color:var(--cyan);">① ゆっくり降りる練習（ネガティブ懸垂）</div>
-                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:3px;line-height:1.5;">台やジャンプで<b>アゴがバーより上にくる姿勢になり、3〜4秒かけてゆっくり体を降ろします</b>。上がる時より強い筋肉がつきます。</div>
-                  </div>
-                  <div class="card" style="padding:10px;margin-bottom:7px;">
-                    <div style="font-size:12px;font-weight:800;color:var(--emerald);">② ぶら下がるだけでも合格</div>
-                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:3px;line-height:1.5;">それすらキツい日は、<b>10〜15秒バーにぶら下がるだけ</b>でも握力と背中が鍛えられます。</div>
-                  </div>
-                  <div class="card" style="padding:10px;margin-bottom:10px;">
-                    <div style="font-size:12px;font-weight:800;color:var(--amber);">③ 休むのもトレーニング</div>
-                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:3px;line-height:1.5;">週2〜4回（1日おき）が目安。ヒジや肩に違和感が出たら無理せずお休みしましょう。</div>
-                  </div>
+                  <h3 style="margin:8px 0 6px;font-size:17px;font-weight:800;">0回からの安全な始め方・フォーム基準</h3>
+                  <div class="card" style="padding:10px;margin-bottom:8px;"><div style="font-size:12px;font-weight:800;color:var(--cyan);">① ネガティブ懸垂・ぶら下がり（0〜2回）</div><div style="font-size:11px;color:var(--muted);">台やジャンプでアゴがバーより上にくる姿勢になり、3〜4秒かけてゆっくり降ろします。難しい日は10〜15秒のぶら下がりからでもOK。</div></div>
+                  <div class="card" style="padding:10px;margin-bottom:10px;"><div style="font-size:12px;font-weight:800;color:var(--emerald);">② 週2〜4回・1日置きが基本</div><div style="font-size:11px;color:var(--muted);">肘・肩に違和感が出たら休息日へ。記録はいつでも「+ LOG」から日付指定で手打ちできます。</div></div>
                   <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:8px;">
                     <button type="button" class="hud-btn" id="obB2">‹ 戻る</button>
-                    <button type="button" class="hud-btn go" id="obN2">次へ：スタート地点を決める ›</button>
+                    <button type="button" class="hud-btn go" id="obN2">次へ：体重・レベル設定 ›</button>
                   </div>
                 ` : ''}
                 ${step === 3 ? `
-                  <h3 style="margin:8px 0 6px;font-size:17px;font-weight:800;">今の実力に合わせて自動スタート</h3>
+                  <h3 style="margin:8px 0 6px;font-size:17px;font-weight:800;">今の実力に合わせたスタート地点設定</h3>
                   <div class="form-row">
-                    <label>体重（kg）— 持ち上げた総重量（○トン）の自動計算に使います</label>
+                    <label>体重（kg）</label>
                     <div class="stepper">
                       <button type="button" class="step-btn" id="obWm5">-5</button>
                       <div class="mono" style="flex:1;text-align:center;font-size:20px;font-weight:800;color:var(--cyan);">${weightKg} kg</div>
@@ -2204,7 +2208,7 @@
                     </div>
                   </div>
                   <div class="form-row">
-                    <label>今、連続で何回引ける？（余裕があればいつでも飛び級できます）</label>
+                    <label>現在の連続懸垂MAX（10回以上はStage 4推奨）</label>
                     <div style="display:flex;flex-direction:column;gap:5px;">
                       ${LEVEL_PRESETS.map(p => `<button type="button" class="cond-pill ${selectedLevel.idx===p.idx?'active':''}" data-lvl="${p.idx}" style="text-align:left;padding:8px 10px;"><div style="font-size:12px;font-weight:800;">${p.label}</div><div style="font-size:10px;opacity:0.8;">${p.sub}</div></button>`).join('')}
                     </div>
@@ -2252,7 +2256,7 @@
               state.dailyQuestIds = pickDailyQuests(t, state.profile.currentStageIdx);
               saveState();
               closeModal();
-              showBanner('Stage ' + state.profile.currentStageIdx + ' から開始！');
+              showBanner('Stage ' + state.profile.currentStageIdx + ' から開始！（記録開始でトロフィー解放）');
               render();
             };
           }
@@ -2261,103 +2265,33 @@
       }
 
       function openGuideModal() {
-        let tab = 1;
         const draw = () => {
           document.getElementById('modalRoot').innerHTML = `
             <div class="modal-backdrop" id="guideBg">
               <div class="modal-sheet">
-                <div class="hud-label"><span style="color:var(--cyan);">PRACTICAL GUIDE</span><span>懸垂0回→10分で100回</span></div>
+                <div class="hud-label"><span style="color:var(--cyan);">GUIDE · MANUAL</span><span>4 TABS</span></div>
                 <div class="guide-tabs">
-                  <button type="button" class="guide-tab-btn ${tab===1?'active':''}" data-gt="1">① 基本・<br>おすすめ</button>
-                  <button type="button" class="guide-tab-btn ${tab===2?'active':''}" data-gt="2">② 0回・<br>フォーム</button>
-                  <button type="button" class="guide-tab-btn ${tab===3?'active':''}" data-gt="3">③ MAX・<br>フリー・操作</button>
-                  <button type="button" class="guide-tab-btn ${tab===4?'active':''}" data-gt="4">④ 実績・<br>引き継ぎ</button>
+                  <button type="button" class="guide-tab-btn ${guideTab===0?'active':''}" data-gt="0">①基本・おすすめ</button>
+                  <button type="button" class="guide-tab-btn ${guideTab===1?'active':''}" data-gt="1">②0回・フォーム</button>
+                  <button type="button" class="guide-tab-btn ${guideTab===2?'active':''}" data-gt="2">③MAX・操作</button>
+                  <button type="button" class="guide-tab-btn ${guideTab===3?'active':''}" data-gt="3">④実績・引継</button>
                 </div>
-
-                ${tab === 1 ? `
-                  <div class="card" style="padding:11px;margin-bottom:8px;border-color:rgba(16,185,129,0.35);">
-                    <div style="font-size:12.5px;font-weight:800;color:var(--emerald);">● 毎日の基本3ステップ</div>
-                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:5px;line-height:1.6;">
-                      <b>1.</b> ホームの緑のボタン（今日のおすすめ）を押す<br>
-                      <b>2.</b> 待機画面（<b>STANDBY</b>）になったら、バーの前に立って <b>START</b> を押す<br>
-                      <b>3.</b> 音が鳴ったら回数ぶん引き、残りの秒数は休憩。終わったら実際の回数を保存
-                    </div>
-                  </div>
-                  <div class="card" style="padding:11px;margin-bottom:8px;">
-                    <div style="font-size:12.5px;font-weight:800;color:var(--cyan);">● 「今日のおすすめメニュー」とは？</div>
-                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:5px;line-height:1.6;">
-                      ・今のレベルにぴったりのメニューを自動表示します。<br>
-                      ・クリアすると次のステージや細分化段階へ自動昇格し、デイリークエストの難易度も連動して上がります。<br>
-                      ・カード右上の <b>「準備:10s」</b> を押すと、バーの前に立つまでの準備時間を <b>10秒・15秒・5秒・0秒</b> に変更できます。
-                    </div>
-                  </div>
+                ${guideTab === 0 ? `
+                  <div class="card" style="padding:10px;margin-bottom:7px;"><div style="font-size:12px;font-weight:800;color:var(--emerald);">毎日の基本3ステップ</div><div style="font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5;">① HOMEの「今日のおすすめメニュー」を押して待機画面へ移動。<br>② STARTを押して各セットの頭で規定回数を引き、余った時間は休憩。<br>③ 全セット完了で自動記録＆次のステージへ昇格します。</div></div>
+                  <div class="card" style="padding:10px;"><div style="font-size:12px;font-weight:800;color:var(--cyan);">準備秒数の調整</div><div style="font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5;">HOMEの「準備:10s ▾」をタップすると、スタート前のカウントダウンを 10秒 / 15秒 / 5秒 / 0秒 で切り替えられます。</div></div>
                 ` : ''}
-
-                ${tab === 2 ? `
-                  <div class="card" style="padding:11px;margin-bottom:8px;border-color:rgba(6,182,212,0.35);">
-                    <div style="font-size:12.5px;font-weight:800;color:var(--cyan);">● 懸垂0回からのステップアップ</div>
-                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:5px;line-height:1.6;">
-                      最初は台やジャンプでアゴがバーより上にくる姿勢になり、3〜4秒かけて降ろす<b>「ゆっくり降りる練習（ネガティブ懸垂）」</b>や、<b>「10〜15秒ぶら下がる練習」</b>から安全に始めます。
-                    </div>
-                  </div>
-                  <div class="card" style="padding:11px;margin-bottom:8px;">
-                    <div style="font-size:12.5px;font-weight:800;color:var(--amber);">● 途中で力が尽きて引けなくなったら？</div>
-                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:5px;line-height:1.6;">
-                      目標回数に届かなくても大丈夫です。残りは「ゆっくり降りる練習」に切り替えるか、終了画面の <b>-1 / -5</b> ボタンで実際に引けた回数に直して保存できます。
-                    </div>
-                  </div>
-                  <div class="card" style="padding:11px;margin-bottom:8px;">
-                    <div style="font-size:12.5px;font-weight:800;color:var(--emerald);">● フォームのポイントと休養ペース</div>
-                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:5px;line-height:1.6;">
-                      反動で体を大きく振らず、胸をバーに近づけるイメージで引くと背中に効きます。頻度は<b>週2〜4回・1日おき</b>が目安。ヒジや肩に違和感が出たら無理せず休養してください。
-                    </div>
-                  </div>
+                ${guideTab === 1 ? `
+                  <div class="card" style="padding:10px;margin-bottom:7px;"><div style="font-size:12px;font-weight:800;color:var(--cyan);">懸垂0回からのステップアップ</div><div style="font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5;">Stage 0では台やジャンプでアゴがバーより上にくる姿勢になり、3〜4秒かけてゆっくり降ろす「ネガティブ懸垂」を行います。難しい日は10〜15秒のぶら下がりでもOKです。</div></div>
+                  <div class="card" style="padding:10px;"><div style="font-size:12px;font-weight:800;color:var(--emerald);">フォーム基準と休養ペース</div><div style="font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5;">反動を使わず肘を伸ばした位置からアゴがバーを越えるまで引き上げます。週2〜4回・1日置きを基本とし、途中で引けなくなったらネガティブに切り替えて完走しましょう。</div></div>
                 ` : ''}
-
-                ${tab === 3 ? `
-                  <div class="card" style="padding:11px;margin-bottom:8px;border-color:rgba(16,185,129,0.35);">
-                    <div style="font-size:12.5px;font-weight:800;color:var(--emerald);">● 「MAX一発勝負」の使いどころ</div>
-                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:5px;line-height:1.6;">
-                      調子が良い日や週1回の実力テストに、<b>「休憩なしで連続何回引けるか」</b>の自己ベストを測定するモードです。タイル本体でストップウォッチ計測、<b>「直接入力」</b>を押せば公園などで測った回数をすぐ登録できます。
-                    </div>
-                  </div>
-                  <div class="card" style="padding:11px;margin-bottom:8px;border-color:rgba(6,182,212,0.35);">
-                    <div style="font-size:12.5px;font-weight:800;color:var(--cyan);">● 「フリーEMOM」＆マイプリセット</div>
-                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:5px;line-height:1.6;">
-                      ステージ以外の自由メニュー用です。<b>20〜120秒・1〜30セット・1〜30回</b>を自由に設定でき、よく使う組み合わせは<b>「マイプリセット保存」</b>しておけば次回からワンタップで起動できます（累計回数や総挙上トン数にも加算）。
-                    </div>
-                  </div>
-                  <div class="card" style="padding:11px;margin-bottom:8px;">
-                    <div style="font-size:12.5px;font-weight:800;color:#d8b4fe;">● 覚えておくと便利なボタン</div>
-                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:5px;line-height:1.6;">
-                      ・右上 <b>「+ LOG」</b>：日付指定つきでタイマーを使わずに引いた回数を手入力（連続入力も可）<br>
-                      ・タイマー中 <b>「+1 SET / +3 SETS」</b>：余力がある時にセット数を追い込み延長<br>
-                      ・Stage 7〜10右上 <b>「段階選択 ▾」</b>：高負荷ステージを3段階に細かく刻んで挑戦
-                    </div>
-                  </div>
+                ${guideTab === 2 ? `
+                  <div class="card" style="padding:10px;margin-bottom:7px;"><div style="font-size:12px;font-weight:800;color:var(--amber);">MAX一発勝負とフリーEMOM</div><div style="font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5;">「MAX一発勝負」は連続限界回数の計測と直接入力の両方に対応。「フリーEMOM」では秒数・セット数・回数を自由に組み、マイプリセットとして保存できます。</div></div>
+                  <div class="card" style="padding:10px;"><div style="font-size:12px;font-weight:800;color:var(--cyan);">+ LOG（日付指定）・延長・段階選択</div><div style="font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5;">右上の「+ LOG」から過去の日付指定や連続入力が可能。タイマー中は +1 SET / +3 SETS で延長でき、Stage 7〜10は「段階選択 ▾」で細かく刻めます。</div></div>
                 ` : ''}
-
-                ${tab === 4 ? `
-                  <div class="card" style="padding:11px;margin-bottom:8px;border-color:rgba(16,185,129,0.35);">
-                    <div style="font-size:12.5px;font-weight:800;color:var(--emerald);">● 実力者は「飛び級」OK</div>
-                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:5px;line-height:1.6;">
-                      <b>ROADMAP</b> タブから好きなステージに直接挑戦できます。上のステージを実際にクリアすると、それより下のステージとトロフィーもまとめて自動クリアになります。
-                    </div>
-                  </div>
-                  <div class="card" style="padding:11px;margin-bottom:8px;border-color:rgba(139,92,246,0.4);">
-                    <div style="font-size:12.5px;font-weight:800;color:#d8b4fe;">● 全108個のトロフィー</div>
-                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:5px;line-height:1.6;">
-                      通常80種＋隠し条件のシークレット28種を収録。最初の1回を記録した瞬間から解放が始まります。
-                    </div>
-                  </div>
-                  <div class="card" style="padding:11px;margin-bottom:8px;">
-                    <div style="font-size:12.5px;font-weight:800;color:var(--cyan);">● BGM・効果音・データ引き継ぎ</div>
-                    <div style="font-size:11.5px;color:#cbd5e1;margin-top:5px;line-height:1.6;">
-                      上部 <b>「BGM」</b> でOFF/FOCUS/DRIVE、<b>「BEEP」</b> で音切替ができます。スマホ変更やデータ消去に備え、<b>STATS</b> タブの <b>「JSON出力」</b> で保存し、<b>「復元」</b>（ファイル選択または貼付）でいつでも元に戻せます。
-                    </div>
-                  </div>
+                ${guideTab === 3 ? `
+                  <div class="card" style="padding:10px;margin-bottom:7px;"><div style="font-size:12px;font-weight:800;color:#d8b4fe;">飛び級クリアと全108トロフィー</div><div style="font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5;">上位ステージを完走すると下位ステージと関連トロフィーも飛び級で解放されます（通常80＋シークレット28＝全108個）。</div></div>
+                  <div class="card" style="padding:10px;"><div style="font-size:12px;font-weight:800;color:var(--emerald);">BGM/効果音・JSON引き継ぎ</div><div style="font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5;">上部ボタンでBGM（OFF/FOCUS/DRIVE）と効果音（BEEP/CHIME/MUTE）を切替可能。STATSタブからJSON出力およびファイル／貼付復元に対応します。</div></div>
                 ` : ''}
-
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
                   <button type="button" class="hud-btn" id="btnReWizard">体重・レベル再設定</button>
                   <button type="button" class="hud-btn go" id="btnCloseG">閉じる</button>
@@ -2366,9 +2300,9 @@
             </div>
           `;
           document.getElementById('guideBg').onclick = e => { if (e.target.id === 'guideBg') closeModal(); };
-          document.querySelectorAll('[data-gt]').forEach(b => b.onclick = () => { tab = Number(b.dataset.gt); draw(); });
           document.getElementById('btnCloseG').onclick = closeModal;
           document.getElementById('btnReWizard').onclick = () => openOnboardingModal(3);
+          document.querySelectorAll('[data-gt]').forEach(b => b.onclick = () => { guideTab = Number(b.dataset.gt); draw(); });
         };
         draw();
       }
@@ -2479,7 +2413,6 @@
         const quote = getDailyQuote();
         const activeQuests = state.dailyQuestIds.map(id => QUEST_POOL.find(q => q.id === id)).filter(Boolean);
         const clearedQ = activeQuests.filter(q => (today[q.metric] || 0) >= q.target).length;
-        const presetCnt = (state.customPresets || []).length;
 
         return `
           <div class="quote-ticker" id="btnQuoteTelop">
@@ -2509,7 +2442,7 @@
           </section>
 
           <section class="card">
-            <div class="hud-label"><span style="color:var(--emerald);">NEXT · ${stgObj.tier}</span><button type="button" id="btnPrepCycle" style="background:none;border:none;color:var(--muted);font-family:var(--mono);font-size:10px;cursor:pointer;">準備:${state.prepSeconds}s ▾</button></div>
+            <div class="hud-label"><span style="color:var(--emerald);">今日のおすすめ · ${stgObj.tier}</span><button type="button" id="btnPrepCycle" style="background:none;border:none;color:var(--muted);font-family:var(--mono);font-size:10px;cursor:pointer;">準備:${state.prepSeconds}s ▾</button></div>
             <div style="font-size:15px;font-weight:800;margin-top:5px;">${nextSub ? nextSub.title : stgObj.name}</div>
             <div style="font-size:12px;color:var(--cyan);margin-top:2px;">${nextSub ? nextSub.spec : stgObj.spec}</div>
             <button type="button" class="btn-primary" id="btnStartStageOrder">START STAGE ${curIdx}（STANDBY）</button>
@@ -2532,7 +2465,7 @@
 
           <section class="shortcut-grid">
             <button type="button" class="tactical-tile" id="btnTileMax"><div class="tile-tag">ONE-SHOT</div><div class="tile-title">MAX一発勝負</div><div class="tile-sub">ベスト ${state.maxRecord}回</div><span class="tile-inline-link" id="btnDirectMaxInput">直接入力</span></button>
-            <button type="button" class="tactical-tile cyan" id="btnTileFree"><div class="tile-tag">CUSTOM${presetCnt > 0 ? ' · ' + presetCnt + ' PRESETS' : ''}</div><div class="tile-title">フリーEMOM</div><div class="tile-sub">自由設定＆プリセット</div></button>
+            <button type="button" class="tactical-tile cyan" id="btnTileFree"><div class="tile-tag">CUSTOM</div><div class="tile-title">フリーEMOM</div><div class="tile-sub">秒数・セット自由</div></button>
           </section>
 
           <section class="card">
@@ -2550,11 +2483,10 @@
       function renderRoadmapTab() {
         const curIdx = Math.min(MASTER_STAGE_ID, state.profile.currentStageIdx || 0);
         const clearedCount = ROADMAP_STAGES.filter(s => isStageCleared(state, s.id)).length;
-        const presetCnt = (state.customPresets || []).length;
         return `
           <section class="card">
             <div class="hud-label"><span>ROADMAP PROGRESS</span><span class="mono" style="color:var(--emerald);">${clearedCount}/${ROADMAP_STAGES.length} CLEARED</span></div>
-            <button type="button" class="btn-primary" id="btnOpenFreeBuilder" style="margin-top:8px;height:40px;">+ フリーEMOM / マイプリセット${presetCnt > 0 ? '（' + presetCnt + '）' : ''}</button>
+            <button type="button" class="btn-primary" id="btnOpenFreeBuilder" style="margin-top:8px;height:40px;">+ フリーEMOM</button>
           </section>
           <div style="display:flex;flex-direction:column;gap:8px;">
             ${ROADMAP_STAGES.map(s => {
@@ -2597,14 +2529,14 @@
       }
 
       function renderLog() {
-        const totalReps = getTotalReps(), totalDays = getTotalDays();
+        const totalReps = getTotalReps(), totalDays = getTotalDays(), emomDone = getCompletedEmomCount();
         const months = {};
         if (state.importedBaseline && state.importedBaseline.months) state.importedBaseline.months.forEach(m => { months[m.key] = { key: m.key, baseReps: Number(m.reps)||0, baseDays: Number(m.days)||0, extra: [] }; });
         (state.logs || []).forEach(l => { const ym = l.date.slice(0,7); if (!months[ym]) months[ym] = { key: ym, baseReps: 0, baseDays: 0, extra: [] }; months[ym].extra.push(l); });
         const list = Object.values(months).sort((a,b) => b.key.localeCompare(a.key));
         return `
           <section class="card">
-            <div class="hud-label"><span>STATS &amp; BACKUP</span><span class="mono">${totalReps.toLocaleString()}回 / ${totalDays}日</span></div>
+            <div class="hud-label"><span>STATS &amp; BACKUP</span><span class="mono">${totalReps.toLocaleString()}回 / ${totalDays}日 · EMOM完走${emomDone}回</span></div>
             <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">
               <button type="button" class="chip" id="btnUndoLog">直前取消</button>
               <button type="button" class="chip" id="btnExportJson">JSON出力</button>
@@ -2644,23 +2576,19 @@
       }
 
       // =========================================================
-      // 11. MANUAL LOG (DATE PICKER), FREE EMOM & STRICT JSON IMPORTER
+      // 11. MANUAL LOG (WITH DATE), FREE EMOM PRESETS & JSON BACKUP
       // =========================================================
       function openManualLogModal() {
         let reps = 10, sets = 1, kind = state.profile.currentStageIdx <= 1 ? 'negative' : 'strict', date = todayStr();
         const save = (keep) => {
-          const validDate = /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : todayStr();
-          recordLog({ title: '手打ち記録: ' + reps + '回', reps, sets, strict: kind === 'strict', kind, completed: false, date: validDate, isQuick: true });
+          recordLog({ title: '手打ち記録: ' + reps + '回', reps, sets, strict: kind === 'strict', kind, completed: false, date, isQuick: true });
           if (keep) { render(); draw(); } else { closeModal(); render(); }
         };
         const draw = () => {
           document.getElementById('modalRoot').innerHTML = `
             <div class="modal-backdrop" id="mlBg"><div class="modal-sheet">
-              <div class="hud-label"><span>MANUAL LOG</span><span class="mono">DEFAULT 10</span></div>
-              <div class="form-row" style="margin-top:10px;margin-bottom:6px;">
-                <label>記録日（過去日のまとめ入力も可）</label>
-                <input type="date" class="input-box" id="mlDate" value="${date}" max="${todayStr()}" />
-              </div>
+              <div class="hud-label"><span>MANUAL LOG</span><span class="mono">${date}</span></div>
+              <div class="form-row" style="margin-top:10px;"><label>記録日付</label><input type="date" class="input-box" id="mlDate" value="${date}"/></div>
               <div class="stepper" style="margin:10px 0;"><button type="button" class="step-btn" id="mlM">-1</button><input type="number" class="input-box" id="mlInp" value="${reps}" style="text-align:center;font-size:20px;font-weight:800;"/><button type="button" class="step-btn" id="mlP">+1</button></div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;">
                 <button type="button" class="cond-pill ${kind==='strict'?'active':''}" id="mlStrict">ストリクト</button>
@@ -2673,7 +2601,7 @@
           `;
           document.getElementById('mlBg').onclick = e => { if (e.target.id === 'mlBg') closeModal(); };
           document.getElementById('mlClose').onclick = closeModal;
-          document.getElementById('mlDate').onchange = e => { if (e.target.value) date = e.target.value; };
+          document.getElementById('mlDate').onchange = e => { date = e.target.value || todayStr(); draw(); };
           document.getElementById('mlM').onclick = () => { reps = Math.max(1, reps - 1); draw(); };
           document.getElementById('mlP').onclick = () => { reps += 1; draw(); };
           document.getElementById('mlStrict').onclick = () => { kind = 'strict'; draw(); };
@@ -2688,113 +2616,62 @@
       function openFreeEmomModal() {
         let interval = 60, sets = 10, reps = 5, presetName = '';
         const draw = () => {
-          const presets = state.customPresets || [];
-          const autoTitle = reps + '回×' + sets + 'セット (' + interval + 's)';
+          const presets = Array.isArray(state.freePresets) ? state.freePresets : [];
           document.getElementById('modalRoot').innerHTML = `
             <div class="modal-backdrop" id="freeBg"><div class="modal-sheet">
-              <div class="hud-label"><span>FREE EMOM &amp; PRESETS</span><span>計 ${reps * sets}回</span></div>
-
-              ${presets.length > 0 ? `
-                <div style="margin-top:10px;">
-                  <div class="hud-label" style="margin-bottom:6px;"><span style="color:var(--cyan);">MY PRESETS（マイプリセット）</span><span class="mono">${presets.length}件</span></div>
-                  <div style="display:flex;flex-direction:column;gap:6px;max-height:165px;overflow-y:auto;">
+              <div class="hud-label"><span>FREE EMOM</span><span>${reps}×${sets} (${interval}s)</span></div>
+              ${presets.length ? `
+                <div class="form-row" style="margin-top:10px;">
+                  <label>マイプリセット（タップで即起動）</label>
+                  <div style="display:flex;flex-direction:column;gap:6px;">
                     ${presets.map(p => `
-                      <div class="substep-row">
-                        <div style="min-width:0;flex:1;">
-                          <div style="font-size:12px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.name}</div>
-                          <div class="mono" style="font-size:10px;color:var(--cyan);">${p.reps}回 × ${p.sets}セット · ${p.interval}秒間隔（計${p.reps * p.sets}回）</div>
+                      <div class="preset-row">
+                        <div style="min-width:0;flex:1;cursor:pointer;" data-run-preset="${p.id}">
+                          <div style="font-size:12px;font-weight:800;color:var(--cyan);">${p.name}</div>
+                          <div style="font-size:10px;color:var(--muted);">${p.reps}回 × ${p.sets}セット（${p.interval}s間隔）</div>
                         </div>
-                        <div style="display:flex;gap:5px;flex-shrink:0;">
-                          <button type="button" class="start-sm" data-run-preset="${p.id}">START</button>
-                          <button type="button" class="del-sm" data-del-preset="${p.id}">削除</button>
-                        </div>
+                        <button type="button" class="start-sm" data-run-preset="${p.id}">START</button>
+                        <button type="button" class="chip" data-del-preset="${p.id}" style="color:#fb7185;padding:5px 8px;">削除</button>
                       </div>
                     `).join('')}
                   </div>
                 </div>
               ` : ''}
-
-              <div class="form-row" style="margin-top:11px;">
-                <label>インターバル秒数（20〜120秒）</label>
-                <div class="stepper"><button type="button" class="step-btn" id="fSM">-5</button><div class="mono" style="flex:1;text-align:center;font-size:16px;font-weight:800;">${interval}s</div><button type="button" class="step-btn" id="fSP">+5</button></div>
-              </div>
-              <div class="form-row">
-                <label>セット数（1〜30セット）</label>
-                <div class="stepper"><button type="button" class="step-btn" id="fSetM">-</button><div class="mono" style="flex:1;text-align:center;font-size:16px;font-weight:800;">${sets}</div><button type="button" class="step-btn" id="fSetP">+</button></div>
-              </div>
-              <div class="form-row">
-                <label>1セット回数（1〜30回）</label>
-                <div class="stepper"><button type="button" class="step-btn" id="fRM">-</button><div class="mono" style="flex:1;text-align:center;font-size:16px;font-weight:800;">${reps}</div><button type="button" class="step-btn" id="fRP">+</button></div>
-              </div>
-
-              <div class="form-row" style="margin-bottom:8px;">
-                <label>マイプリセット名（空欄なら「${autoTitle}」で保存）</label>
-                <input type="text" class="input-box" id="fPresetName" value="${presetName}" placeholder="例: 45秒スピード練習 / 朝サクッと3セット" style="font-family:var(--sans);font-size:12.5px;" />
-              </div>
-
-              <button type="button" class="btn-primary" id="fRun">STANDBY画面へ起動（${autoTitle}）</button>
-              <button type="button" class="mini-link" id="fSavePreset" style="width:100%;margin-top:8px;padding:10px;color:var(--cyan);border-color:rgba(6,182,212,0.45);">＋ この設定をマイプリセット保存</button>
-              <button type="button" class="mini-link" id="fClose" style="width:100%;margin-top:7px;padding:9px;">閉じる</button>
+              <div class="form-row" style="margin-top:10px;"><label>インターバル秒数</label><div class="stepper"><button type="button" class="step-btn" id="fSM">-5</button><div class="mono" style="flex:1;text-align:center;">${interval}s</div><button type="button" class="step-btn" id="fSP">+5</button></div></div>
+              <div class="form-row"><label>セット数</label><div class="stepper"><button type="button" class="step-btn" id="fSetM">-</button><div class="mono" style="flex:1;text-align:center;">${sets}</div><button type="button" class="step-btn" id="fSetP">+</button></div></div>
+              <div class="form-row"><label>1セット回数</label><div class="stepper"><button type="button" class="step-btn" id="fRM">-</button><div class="mono" style="flex:1;text-align:center;">${reps}</div><button type="button" class="step-btn" id="fRP">+</button></div></div>
+              <div class="form-row"><label>プリセット名（空欄なら自動命名）</label><input type="text" class="input-box" id="fPName" value="${presetName}" placeholder="例: 朝の軽めEMOM"/></div>
+              <button type="button" class="mini-link" id="fSavePreset" style="width:100%;padding:10px;color:var(--cyan);border-color:rgba(6,182,212,0.45);">＋ この設定をマイプリセット保存</button>
+              <button type="button" class="btn-primary" id="fRun">STANDBY画面へ起動</button>
             </div></div>
           `;
           document.getElementById('freeBg').onclick = e => { if (e.target.id === 'freeBg') closeModal(); };
-          document.getElementById('fClose').onclick = closeModal;
-          document.getElementById('fPresetName').oninput = e => { presetName = e.target.value; };
           document.getElementById('fSM').onclick = () => { interval = Math.max(20, interval - 5); draw(); };
           document.getElementById('fSP').onclick = () => { interval = Math.min(120, interval + 5); draw(); };
           document.getElementById('fSetM').onclick = () => { sets = Math.max(1, sets - 1); draw(); };
           document.getElementById('fSetP').onclick = () => { sets = Math.min(30, sets + 1); draw(); };
           document.getElementById('fRM').onclick = () => { reps = Math.max(1, reps - 1); draw(); };
           document.getElementById('fRP').onclick = () => { reps = Math.min(30, reps + 1); draw(); };
-
+          document.getElementById('fPName').oninput = e => { presetName = e.target.value; };
           document.getElementById('fSavePreset').onclick = () => {
-            const finalName = (presetName || '').trim() || autoTitle;
-            state.customPresets.unshift({
-              id: 'cp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
-              name: finalName,
-              reps,
-              sets,
-              interval,
-              kind: 'strict',
-              vest: false
-            });
-            presetName = '';
-            checkTrophyUnlocks();
-            saveState();
-            showBanner('マイプリセット保存: ' + finalName);
-            render();
-            draw();
+            const label = (presetName || '').trim() || ('FREE ' + reps + '×' + sets + ' (' + interval + 's)');
+            state.freePresets.push({ id: 'fp-' + Date.now(), name: label, reps, sets, interval });
+            saveState(); presetName = ''; showBanner('マイプリセットを保存しました'); draw();
           };
-
-          document.querySelectorAll('[data-run-preset]').forEach(b => b.onclick = () => {
-            const p = (state.customPresets || []).find(x => x.id === b.dataset.runPreset);
-            if (!p) return;
+          document.querySelectorAll('[data-run-preset]').forEach(el => el.onclick = () => {
+            const p = state.freePresets.find(x => x.id === el.dataset.runPreset); if (!p) return;
             closeModal();
-            startWorkout({ mode: 'emom', title: 'PRESET: ' + p.name, reps: p.reps, sets: p.sets, interval: p.interval, isFree: true });
+            startWorkout({ mode: 'emom', title: 'FREE: ' + p.name, reps: p.reps, sets: p.sets, interval: p.interval, isFree: true });
           });
-
-          document.querySelectorAll('[data-del-preset]').forEach(b => b.onclick = () => {
-            const p = (state.customPresets || []).find(x => x.id === b.dataset.delPreset);
-            if (!p) return;
+          document.querySelectorAll('[data-del-preset]').forEach(el => el.onclick = () => {
+            const p = state.freePresets.find(x => x.id === el.dataset.delPreset); if (!p) return;
             openDeleteConfirmModal({
-              title: 'マイプリセットを削除しますか？',
-              message: '「' + p.name + '」を削除します。',
-              confirmLabel: '削除する',
-              onConfirm: () => {
-                state.customPresets = (state.customPresets || []).filter(x => x.id !== p.id);
-                saveState();
-                showBanner('プリセットを削除しました');
-                render();
-                openFreeEmomModal();
-              },
+              title: 'マイプリセットを削除しますか？', message: '「' + p.name + '」を削除します。', confirmLabel: '削除する',
+              onConfirm: () => { state.freePresets = state.freePresets.filter(x => x.id !== p.id); saveState(); openFreeEmomModal(); },
               onCancel: () => openFreeEmomModal()
             });
           });
-
-          document.getElementById('fRun').onclick = () => {
-            closeModal();
-            startWorkout({ mode: 'emom', title: 'FREE: ' + autoTitle, reps, sets, interval, isFree: true });
-          };
+          document.getElementById('fRun').onclick = () => { closeModal(); startWorkout({ mode: 'emom', title: 'FREE: ' + reps + '×' + sets + ' (' + interval + 's)', reps, sets, interval, isFree: true }); };
         };
         draw();
       }
@@ -2822,7 +2699,10 @@
         });
       }
 
-      // Strict EMOM consecutive-session detector (40-120s spacing) for PullUpTracker JSON
+      // =========================================================
+      // 11B. PULLUPTRACKER / EXTERNAL JSON STRICT EMOM IMPORTER
+      //      (Session-based completion & strict 40-120s grouping)
+      // =========================================================
       function parseIsoMs(iso) {
         if (!iso) return NaN;
         const ms = Date.parse(iso);
@@ -2924,15 +2804,22 @@
 
       function importPullUpTrackerEntries(parsed) {
         const rawEntries = Array.isArray(parsed.entries) ? parsed.entries : [];
-        const active = rawEntries.filter(e => e && e.isSoftDeleted !== true && (Number(e.reps) || 0) > 0);
+        const active = rawEntries.filter(e => e && !e.isSoftDeleted && (Number(e.reps) || 0) > 0);
         if (!active.length) return false;
 
         const existingIds = new Set((state.logs || []).map(l => l.externalId).filter(Boolean));
         const sessions = detectEmomSessions(active);
         const sessionById = new Map();
         sessions.forEach((sess, sIdx) => {
+          const sessionKey = 'pt-sess-' + (sess[0] ? sess[0].ms : sIdx);
           sess.forEach((item, k) => {
-            sessionById.set(item.id, { sessionIndex: sIdx, setIndex: k + 1, setCount: sess.length });
+            sessionById.set(item.id, {
+              sessionIndex: sIdx,
+              sessionKey,
+              setIndex: k + 1,
+              setCount: sess.length,
+              isFinalSet: k === sess.length - 1
+            });
           });
         });
 
@@ -2940,33 +2827,29 @@
         let maxSingle = state.maxRecord || 0;
 
         active.forEach(e => {
-          const reps = Math.round(Number(e.reps) || 0);
-          if (reps <= 0) return;
-          const isNeg = String(e.workoutType || '').toLowerCase().includes('neg');
-          if (!isNeg && reps <= 30 && reps > maxSingle) maxSingle = reps;
+          const reps = Number(e.reps) || 0;
+          if (reps <= 30 && reps > maxSingle) maxSingle = reps;
           if (e.id && existingIds.has(e.id)) return;
-          if (e.id) existingIds.add(e.id);
-
           const ms = parseIsoMs(e.timestamp);
           const jst = Number.isFinite(ms) ? formatJstFromMs(ms) : { date: todayStr(), time: '00:00' };
           const meta = sessionById.get(e.id);
           const isEmomSet = meta && meta.setCount >= 5;
-
+          // Only mark the final set of a >=10-set EMOM session as completed so 1 session = 1 completion
+          const isSessionCompletion = !!(isEmomSet && meta.setCount >= 10 && meta.isFinalSet);
           state.logs.push({
             id: 'pt-' + (e.id || (Date.now() + '-' + Math.random().toString(36).slice(2, 7))),
             externalId: e.id || null,
+            emomSessionKey: isEmomSet ? meta.sessionKey : null,
             date: jst.date,
             time: jst.time,
-            title: isEmomSet
-              ? ('EMOM #' + (meta.sessionIndex + 1) + ' SET ' + meta.setIndex + '/' + meta.setCount)
-              : ((isNeg ? 'インポート(ネガティブ): ' : '記録: ') + reps + '回'),
+            title: isEmomSet ? ('EMOM #' + (meta.sessionIndex + 1) + ' SET ' + meta.setIndex + '/' + meta.setCount) : ('記録: ' + reps + '回'),
             reps,
             sets: 1,
             interval: 60,
             vest: false,
-            strict: !isNeg,
-            kind: isNeg ? 'negative' : 'strict',
-            completed: isEmomSet && meta.setCount >= 10,
+            strict: true,
+            kind: 'strict',
+            completed: isSessionCompletion,
             durationMin: 1,
             isMaxChallenge: false,
             isQuick: !isEmomSet,
@@ -2977,7 +2860,7 @@
           addedCount += 1;
         });
 
-        state.logs.sort((a, b) => ((b.date || '') + ' ' + (b.time || '')).localeCompare((a.date || '') + ' ' + (a.time || '')));
+        state.logs.sort((a, b) => (b.date + ' ' + b.time).localeCompare(a.date + ' ' + a.time));
         state.maxRecord = Math.max(state.maxRecord || 0, maxSingle);
 
         const evalRes = evaluateStageFromEmomSessions(sessions);
@@ -2990,7 +2873,6 @@
         evalRes.clearedSubSteps.forEach(subId => {
           if (!state.clearedSubSteps.includes(subId)) state.clearedSubSteps.push(subId);
         });
-
         const nextStage = evalRes.masterCleared
           ? MASTER_STAGE_ID
           : Math.min(MASTER_STAGE_ID, Math.max(0, evalRes.highestClearedStage + 1));
@@ -3005,7 +2887,7 @@
         state.unlockedTrophies = [];
         checkTrophyUnlocks();
         saveState();
-        showBanner('PullUpTracker ' + addedCount + '件取込 · STAGE ' + nextStage + ' 挑戦中 · MAX ' + state.maxRecord + '回');
+        showBanner('PullUpTracker ' + addedCount + '件取込 · STAGE ' + nextStage + ' 挑戦中 · EMOM完走' + getCompletedEmomCount() + '回');
         return true;
       }
 
@@ -3018,10 +2900,7 @@
               render();
               return;
             }
-            showBanner('有効な記録が見つかりませんでした');
-            return;
           }
-
           const next = defaultState();
           if (typeof parsed.currentStage === 'number' && !parsed.profile && Array.isArray(parsed.logs)) {
             next.onboardingCompleted = true;
@@ -3038,8 +2917,8 @@
             if (!Array.isArray(state.logs)) state.logs = [];
             if (!Array.isArray(state.clearedStages)) state.clearedStages = [];
             if (!Array.isArray(state.clearedSubSteps)) state.clearedSubSteps = [];
-            if (!Array.isArray(state.customPresets)) state.customPresets = [];
             if (!Array.isArray(state.unlockedTrophies)) state.unlockedTrophies = [];
+            if (!Array.isArray(state.freePresets)) state.freePresets = [];
             state.onboardingCompleted = true;
           }
           const newly = checkTrophyUnlocks();
@@ -3055,12 +2934,7 @@
         document.getElementById('modalRoot').innerHTML = `
           <div class="modal-backdrop" id="jbBg"><div class="modal-sheet">
             <div class="hud-label"><span>JSON BACKUP</span><span>${isImport?'IMPORT':'EXPORT'}</span></div>
-            ${isImport ? `
-              <p style="margin:8px 0 0;font-size:11px;color:var(--muted);line-height:1.45;">
-                本アプリのバックアップJSONおよび外部トラッカー（<b>PullUpTracker</b> の <span class="mono">entries</span> 形式）の両方をファイル選択または貼り付けで復元できます。
-              </p>
-              <div style="margin-top:8px;"><label class="mini-link" style="display:block;padding:10px;color:var(--cyan);border-color:rgba(6,182,212,0.45);">📁 JSONファイルを選択して復元<input type="file" id="jbFile" accept=".json,application/json" style="display:none;"/></label></div>
-            ` : ''}
+            ${isImport ? `<div style="margin-top:10px;"><label class="mini-link" style="display:block;padding:10px;color:var(--cyan);border-color:rgba(6,182,212,0.45);">📁 JSONファイルを選択して復元<input type="file" id="jbFile" accept=".json,application/json" style="display:none;"/></label></div>` : ''}
             <textarea id="jbArea" class="input-box" style="height:130px;margin-top:10px;padding:10px;font-size:11px;" ${isImport?'placeholder="ここにJSONを貼り付けることもできます"':'readonly'}>${isImport?'':jsonStr}</textarea>
             <button type="button" class="btn-primary" id="jbAct">${isImport?'貼り付けたJSONを復元':'コピー'}</button>
             <button type="button" class="mini-link" id="jbClose" style="width:100%;margin-top:8px;padding:10px;">閉じる</button>
@@ -3160,7 +3034,7 @@
         document.getElementById('btnShareLog').onclick = () => copyShareText(buildShareText('累計記録', getTotalReps(), false));
         document.getElementById('btnFactoryReset').onclick = () => {
           openDeleteConfirmModal({
-            title:'全データを完全に初期化しますか？', message:'すべての記録・プリセット・トロフィー・設定が0に戻ります。', confirmLabel:'完全初期化する',
+            title:'全データを完全に初期化しますか？', message:'すべての記録・トロフィー・設定が0に戻ります。', confirmLabel:'完全初期化する',
             requireCheckbox:true, checkboxText:'復元できないことを理解しました',
             onConfirm:()=>{ stopBgm(); trophyQueue = []; trophyActive = false; document.getElementById('trophyPopupRoot').innerHTML = ''; localStorage.removeItem(STORAGE_KEY); state=defaultState(); saveState(); closeModal(); render(); openOnboardingModal(1); }
           });
