@@ -93,7 +93,7 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       min-width: 0;
       flex: 1 1 auto;
       cursor: pointer;
@@ -144,7 +144,7 @@
 
     .hdr-pill {
       height: 25px;
-      padding: 0 5px;
+      padding: 0 4.5px;
       border-radius: 6px;
       background: var(--surface-2);
       border: 1px solid var(--border-hi);
@@ -1067,6 +1067,17 @@
       width: 100%;
     }
 
+    input[type="date"].input-box {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      -webkit-appearance: none;
+      appearance: none;
+      text-align: center;
+    }
+
     .stepper {
       display: flex;
       align-items: center;
@@ -1278,7 +1289,7 @@
       'use strict';
 
       // =========================================================
-      // 1. STORAGE KEY, ROADMAP (0-10) & URA ROAD (11-15)
+      // 1. STORAGE KEY & CLEAN 11-STAGE ROADMAP (Stage 0 - 10)
       // =========================================================
       const STORAGE_KEY = 'iron_emom_10x10_road_v1';
 
@@ -1618,6 +1629,7 @@
 
       // =========================================================
       // 2. 138 TROPHIES (100 STANDARD + 38 SECRET)
+      //    Strictly activated only after actual records exist!
       // =========================================================
       function hasActualTrainingRecords(s) {
         const st = s || state;
@@ -1818,7 +1830,7 @@
       const TROPHIES = buildAllTrophies();
 
       // =========================================================
-      // 3. DATE, SEEDED RNG & STORAGE
+      // 3. DATE, SEEDED RNG & ZERO-BASELINE STORAGE
       // =========================================================
       function dateToKey(d) {
         return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -1877,7 +1889,7 @@
           freePresets: [
             { id: 'pre-default-1', name: '基本ボリューム 5×10 (60s)', reps: 5, sets: 10, interval: 60 },
             { id: 'pre-default-2', name: '高密度スピード 8×6 (45s)', reps: 8, sets: 6, interval: 45 },
-            { id: 'pre-default-3', name: '持久エンデュランス 4×15 (60s)', reps: 4, sets: 15, interval: 60 }
+            { id: 'pre-default-3', name: '持久 endurance 4×15 (60s)', reps: 4, sets: 15, interval: 60 }
           ],
           importedBaseline: { totalReps: 0, totalDays: 0, months: [] },
           logs: [],
@@ -1908,18 +1920,6 @@
             st.unlockedTrophies = st.unlockedTrophies.filter(id => id !== 'tr-emom-10');
           }
         }
-      }
-
-      function enforceEmomTrophyConsistency(st) {
-        const target = st || state;
-        if (!target || !Array.isArray(target.unlockedTrophies)) return;
-        const emomCnt = getCompletedEmomCount(target);
-        if (emomCnt < 100) target.unlockedTrophies = target.unlockedTrophies.filter(id => id !== 'tr-emom-100');
-        if (emomCnt < 75) target.unlockedTrophies = target.unlockedTrophies.filter(id => id !== 'tr-emom-75');
-        if (emomCnt < 50) target.unlockedTrophies = target.unlockedTrophies.filter(id => id !== 'tr-emom-50');
-        if (emomCnt < 30) target.unlockedTrophies = target.unlockedTrophies.filter(id => id !== 'tr-emom-30');
-        if (emomCnt < 10) target.unlockedTrophies = target.unlockedTrophies.filter(id => id !== 'tr-emom-10');
-        if (emomCnt < 1) target.unlockedTrophies = target.unlockedTrophies.filter(id => id !== 'tr-emom-1');
       }
 
       function loadState() {
@@ -2433,6 +2433,19 @@
         root._t = setTimeout(advance, 3000);
       }
 
+      // Strictly evaluates trophies ONLY when actual training logs/baseline exist
+      function enforceEmomTrophyConsistency(st) {
+        const target = st || state;
+        if (!target || !Array.isArray(target.unlockedTrophies)) return;
+        const emomCnt = getCompletedEmomCount(target);
+        if (emomCnt < 100) target.unlockedTrophies = target.unlockedTrophies.filter(id => id !== 'tr-emom-100');
+        if (emomCnt < 75) target.unlockedTrophies = target.unlockedTrophies.filter(id => id !== 'tr-emom-75');
+        if (emomCnt < 50) target.unlockedTrophies = target.unlockedTrophies.filter(id => id !== 'tr-emom-50');
+        if (emomCnt < 30) target.unlockedTrophies = target.unlockedTrophies.filter(id => id !== 'tr-emom-30');
+        if (emomCnt < 10) target.unlockedTrophies = target.unlockedTrophies.filter(id => id !== 'tr-emom-10');
+        if (emomCnt < 1) target.unlockedTrophies = target.unlockedTrophies.filter(id => id !== 'tr-emom-1');
+      }
+
       function checkTrophyUnlocks() {
         if (!hasActualTrainingRecords(state)) {
           state.unlockedTrophies = [];
@@ -2613,7 +2626,7 @@
               <div class="card" style="padding:10px;margin-bottom:7px;"><div style="font-size:12px;font-weight:800;color:var(--emerald);">1. HOMEトレーニング（3体調×4枠）とROADMAP昇格試験</div><div style="font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45;">HOMEでは「🔥 絶好調」「⚡ 普通」「🌿 疲労・軽め」ごとに4種類（全16ステージ個別・計192通り）の練習メニューを回せます。本番の昇格判定はROADMAPタブから行います。</div></div>
               <div class="card" style="padding:10px;margin-bottom:7px;"><div style="font-size:12px;font-weight:800;color:var(--cyan);">2. HUD操作（STANDBY・準備スキップ・延長・MAX）</div><div style="font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45;">起動直後はSTANDBY待機。STARTや「⏭ 準備スキップ」で即時開始でき、途中で+1 SET / +3 SETS延長、RESETで待機復帰、HOMEは誤タップ防止確認付きです。</div></div>
               <div class="card" style="padding:10px;margin-bottom:7px;"><div style="font-size:12px;font-weight:800;color:#d8b4fe;">3. ロードマップ・段階選択・裏ステージ・138トロフィー</div><div style="font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45;">Stage 7〜10は「段階選択」で細分化も可能。10×10完全達成後にはさらなる未踏ステージが解放されます。トロフィーは通常100＋シークレット38の計138個です。</div></div>
-              <div class="card" style="padding:10px;margin-bottom:8px;"><div style="font-size:12px;font-weight:800;color:var(--amber);">4. 手打ち記録・音・JSONバックアップ</div><div style="font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45;">「+ LOG」から連続入力可能。BGM（OFF/FOCUS/DRIVE）と効果音（BEEP/CHIME/MUTE）切替、STATSタブからのJSON出力・ファイル復元に対応しています。</div></div>
+              <div class="card" style="padding:10px;margin-bottom:8px;"><div style="font-size:12px;font-weight:800;color:var(--amber);">4. 手打ち記録・音・JSONバックアップ</div><div style="font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45;">「+ LOG」から日付指定・連続入力可能。BGM（OFF/FOCUS/DRIVE）と効果音（BEEP/CHIME/MUTE）切替、STATSタブからの日付編集・JSON出力・復元に対応しています。</div></div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
                 <button type="button" class="hud-btn" id="btnReWizard">体重・レベル再設定</button>
                 <button type="button" class="hud-btn go" id="btnCloseG">閉じる</button>
@@ -2839,8 +2852,8 @@
         const clearedCount = ROADMAP_STAGES.filter(s => isStageCleared(state, s.id)).length;
         return `
           <section class="card">
-            <div class="hud-label"><span>ROADMAP PROGRESS · 昇格試験</span><span class="mono" style="color:var(--emerald);">${clearedCount}/${ROADMAP_STAGES.length} CLEARED</span></div>
-            <button type="button" class="btn-primary" id="btnOpenFreeBuilder" style="margin-top:8px;height:40px;">+ フリーEMOM / プリセット</button>
+            <div class="hud-label"><span>ROADMAP PROGRESS</span><span class="mono" style="color:var(--emerald);">${clearedCount}/${ROADMAP_STAGES.length} CLEARED</span></div>
+            <button type="button" class="btn-primary" id="btnOpenFreeBuilder" style="margin-top:8px;height:40px;">+ フリーEMOM</button>
           </section>
           <div style="display:flex;flex-direction:column;gap:8px;">
             ${ROADMAP_STAGES.map(s => {
@@ -2960,7 +2973,11 @@
           document.getElementById('modalRoot').innerHTML = `
             <div class="modal-backdrop" id="mlBg"><div class="modal-sheet">
               <div class="hud-label"><span>MANUAL LOG</span><span class="mono">DEFAULT 10</span></div>
-              <div class="stepper" style="margin:12px 0;"><button type="button" class="step-btn" id="mlM">-1</button><input type="number" class="input-box" id="mlInp" value="${reps}" style="text-align:center;font-size:20px;font-weight:800;"/><button type="button" class="step-btn" id="mlP">+1</button></div>
+              <div class="form-row" style="margin-top:10px;margin-bottom:4px;">
+                <label>日付</label>
+                <input type="date" class="input-box" id="mlDate" value="${date}" style="color-scheme:dark;" />
+              </div>
+              <div class="stepper" style="margin:10px 0;"><button type="button" class="step-btn" id="mlM">-1</button><input type="number" class="input-box" id="mlInp" value="${reps}" style="text-align:center;font-size:20px;font-weight:800;"/><button type="button" class="step-btn" id="mlP">+1</button></div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;">
                 <button type="button" class="cond-pill ${kind==='strict'?'active':''}" id="mlStrict">ストリクト</button>
                 <button type="button" class="cond-pill ${kind==='negative'?'active':''}" id="mlNeg">ネガティブ</button>
@@ -2972,6 +2989,7 @@
           `;
           document.getElementById('mlBg').onclick = e => { if (e.target.id === 'mlBg') closeModal(); };
           document.getElementById('mlClose').onclick = closeModal;
+          document.getElementById('mlDate').onchange = e => { if (e.target.value) date = e.target.value; };
           document.getElementById('mlM').onclick = () => { reps = Math.max(1, reps - 1); draw(); };
           document.getElementById('mlP').onclick = () => { reps += 1; draw(); };
           document.getElementById('mlStrict').onclick = () => { kind = 'strict'; draw(); };
@@ -3055,6 +3073,50 @@
         draw();
       }
 
+      function openEditLogModal(item, returnMonthKey) {
+        let editDate = item.date || todayStr();
+        let editReps = Number(item.reps) || 0;
+        const draw = () => {
+          document.getElementById('modalRoot').innerHTML = `
+            <div class="modal-backdrop top-layer" id="edBg"><div class="modal-sheet">
+              <div class="hud-label"><span>EDIT LOG</span><span>記録の編集</span></div>
+              <h3 style="margin:8px 0 10px;font-size:15px;font-weight:800;">${item.title}</h3>
+              <div class="form-row">
+                <label>日付</label>
+                <input type="date" class="input-box" id="edDate" value="${editDate}" style="color-scheme:dark;" />
+              </div>
+              <div class="form-row">
+                <label>回数（レップ数）</label>
+                <div class="stepper">
+                  <button type="button" class="step-btn" id="edM1">-1</button>
+                  <input type="number" class="input-box" id="edReps" value="${editReps}" style="text-align:center;font-size:18px;font-weight:800;" />
+                  <button type="button" class="step-btn" id="edP1">+1</button>
+                </div>
+              </div>
+              <button type="button" class="btn-primary" id="edSave">変更を保存する</button>
+              <button type="button" class="mini-link" id="edCancel" style="width:100%;margin-top:8px;padding:10px;">キャンセル</button>
+            </div></div>
+          `;
+          document.getElementById('edBg').onclick = e => { if (e.target.id === 'edBg') openMonthDetailModal(returnMonthKey, item.date); };
+          document.getElementById('edCancel').onclick = () => openMonthDetailModal(returnMonthKey, item.date);
+          document.getElementById('edDate').onchange = e => { if (e.target.value) editDate = e.target.value; };
+          document.getElementById('edM1').onclick = () => { editReps = Math.max(0, editReps - 1); draw(); };
+          document.getElementById('edP1').onclick = () => { editReps += 1; draw(); };
+          document.getElementById('edReps').onchange = e => { editReps = Math.max(0, Number(e.target.value) || 0); draw(); };
+          document.getElementById('edSave').onclick = () => {
+            item.date = editDate;
+            item.reps = editReps;
+            state.logs.sort((a, b) => (b.date + ' ' + b.time).localeCompare(a.date + ' ' + a.time));
+            saveState();
+            render();
+            showBanner('記録を更新しました');
+            const targetMonth = editDate.slice(0, 7);
+            openMonthDetailModal(targetMonth, editDate);
+          };
+        };
+        draw();
+      }
+
       const expandedDaysByMonth = {};
       function openMonthDetailModal(monthKey, focusDate) {
         const logs = state.logs.filter(l => l.date.startsWith(monthKey));
@@ -3096,11 +3158,14 @@
                       <div class="day-acc-body">
                         ${dLogs.map(l => `
                           <div class="substep-row">
-                            <div>
+                            <div style="min-width:0;flex:1;">
                               <div style="font-size:12px;font-weight:700;">${l.title}</div>
                               <div style="font-size:10px;color:var(--muted);">${l.time} · +${l.reps}回</div>
                             </div>
-                            <button type="button" class="chip" data-dl="${l.id}" style="color:#fb7185;">削除</button>
+                            <div style="display:flex;gap:5px;flex-shrink:0;">
+                              <button type="button" class="chip" data-ed="${l.id}" style="color:var(--cyan);">編集</button>
+                              <button type="button" class="chip" data-dl="${l.id}" style="color:#fb7185;">削除</button>
+                            </div>
                           </div>
                         `).join('')}
                       </div>
@@ -3119,6 +3184,11 @@
             if (openSet.has(d)) openSet.delete(d); else openSet.add(d);
             openMonthDetailModal(monthKey);
           };
+        });
+        document.querySelectorAll('[data-ed]').forEach(b => b.onclick = e => {
+          e.stopPropagation();
+          const item = state.logs.find(x => x.id === b.dataset.ed); if (!item) return;
+          openEditLogModal(item, monthKey);
         });
         document.querySelectorAll('[data-dl]').forEach(b => b.onclick = e => {
           e.stopPropagation();
@@ -3361,6 +3431,23 @@
         } catch (e) { showBanner('JSON形式エラー'); }
       }
 
+      function downloadJsonFile(jsonStr) {
+        try {
+          const blob = new Blob([jsonStr], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'iron-emom-road-' + todayStr() + '.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          showBanner('JSONファイルを保存しました');
+        } catch (e) {
+          showBanner('保存に失敗しました。コピーをお試しください');
+        }
+      }
+
       function openJsonBackupModal(isImport) {
         const jsonStr = JSON.stringify(state, null, 2);
         document.getElementById('modalRoot').innerHTML = `
@@ -3368,7 +3455,13 @@
             <div class="hud-label"><span>JSON BACKUP</span><span>${isImport?'IMPORT':'EXPORT'}</span></div>
             ${isImport ? `<div style="margin-top:10px;"><label class="mini-link" style="display:block;padding:10px;color:var(--cyan);border-color:rgba(6,182,212,0.45);">📁 JSONファイルを選択して復元<input type="file" id="jbFile" accept=".json,application/json" style="display:none;"/></label></div>` : ''}
             <textarea id="jbArea" class="input-box" style="height:130px;margin-top:10px;padding:10px;font-size:11px;" ${isImport?'placeholder="ここにJSONを貼り付けることもできます"':'readonly'}>${isImport?'':jsonStr}</textarea>
-            <button type="button" class="btn-primary" id="jbAct">${isImport?'貼り付けたJSONを復元':'コピー'}</button>
+            ${isImport
+              ? `<button type="button" class="btn-primary" id="jbAct">貼り付けたJSONを復元</button>`
+              : `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px;">
+                   <button type="button" class="btn-primary" id="jbDl" style="margin-top:0;">⬇ JSON保存</button>
+                   <button type="button" class="hud-btn warn" id="jbAct" style="height:46px;font-size:12px;">📋 コピー</button>
+                 </div>`
+            }
             <button type="button" class="mini-link" id="jbClose" style="width:100%;margin-top:8px;padding:10px;">閉じる</button>
           </div></div>
         `;
@@ -3382,6 +3475,8 @@
             reader.onload = ev => applyImportedJson(String(ev.target.result || ''));
             reader.readAsText(file);
           };
+        } else {
+          document.getElementById('jbDl').onclick = () => downloadJsonFile(jsonStr);
         }
         document.getElementById('jbAct').onclick = () => {
           if (!isImport) { const a = document.getElementById('jbArea'); a.select(); document.execCommand('copy'); showBanner('コピーしました'); closeModal(); }
